@@ -1,0 +1,1378 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>لوحة متابعة المبيعات — فرع الشرق</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#F6F2FB;--card:#fff;--tx:#2A1A3F;--mu:#6E5C8A;--p:#4B2A7B;--pm:#7B4FB0;--ln:#E6DBF3;--g1:#1B5E20;--g2:#7CB342;--y:#F2C230;--r:#D32F2F;--nor:#7B4FB0;--thu:#F28C28;--fri:#E0457B;--sh:0 6px 24px rgba(75,42,123,.10);--ty:#14A3A3}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140D20;--card:#1F1631;--tx:#F2ECFA;--mu:#B3A3CC;--p:#CDB6F2;--pm:#A184D6;--ln:#33264C;--nor:#9A78D8;--ty:#3CCFCF;--sh:0 6px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--ty:#3CCFCF;--bg:#140D20;--card:#1F1631;--tx:#F2ECFA;--mu:#B3A3CC;--p:#CDB6F2;--pm:#A184D6;--ln:#33264C;--nor:#9A78D8;--sh:0 6px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,Arial,sans-serif;line-height:1.5}
+.hero{background:linear-gradient(135deg,#2E1650,#4B2A7B 45%,#8A5BC8);color:#fff;padding:28px 18px 70px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero:before{width:260px;height:260px;left:-80px;top:-90px}.hero:after{width:180px;height:180px;right:-50px;bottom:-60px}
+.wrap{max-width:1040px;margin:0 auto;position:relative}
+.chip{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:99px;font-size:13px}
+h1{margin:10px 0 4px;font-size:clamp(26px,5vw,40px)}.sub{margin:0;opacity:.85;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.k{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);border-radius:16px;padding:14px;min-height:104px}
+.k small{display:block;opacity:.85;font-size:12.5px}.k b{display:block;font-size:30px;line-height:1.2;margin-top:4px}.k em{font-style:normal;font-size:12px;opacity:.8}
+.ring{width:62px;height:62px;border-radius:50%;background:conic-gradient(#B7F08A calc(var(--v)*1%),rgba(255,255,255,.2) 0);display:grid;place-items:center;float:left}
+.ring:after{content:"";width:46px;height:46px;border-radius:50%;background:#4a2b7c;grid-area:1/1}
+main{max-width:1040px;margin:-46px auto 40px;padding:0 14px;display:grid;gap:16px;position:relative}
+.card,.two>*{min-width:0}.card{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:18px;border:1px solid var(--ln)}
+.card h2{margin:0 0 4px;font-size:19px;color:var(--p)}.card p.n{margin:0 0 14px;color:var(--mu);font-size:13px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+.sc{overflow-x:auto;padding-bottom:6px}.bars{display:flex;gap:6px;align-items:flex-end;height:230px;min-width:620px;border-bottom:2px solid var(--ln)}
+.b{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:none;border:0;padding:0;color:var(--tx);cursor:pointer;font:inherit}
+.b i{font-style:normal;font-size:11px;color:var(--mu);margin-bottom:3px}.b u{width:100%;max-width:26px;border-radius:7px 7px 0 0;height:0;transition:height .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d);background:var(--nor)}
+.go .b u{height:var(--h)}.b[data-t="خميس"] u{background:var(--thu)}.b[data-t="جمعة"] u{background:var(--fri)}.b:hover u,.b.on u{filter:brightness(1.18);box-shadow:0 0 0 3px var(--ln)}
+.lb{display:flex;gap:6px;min-width:620px;padding-top:5px}.lb s{flex:1;text-align:center;font-size:11px;color:var(--mu);text-decoration:none}
+.lg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:13px;color:var(--mu)}.lg span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-left:6px;background:var(--c)}
+#tip{margin:0 0 10px;min-height:22px;font-size:14px;font-weight:700;color:var(--p)}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;margin-bottom:12px}.seg button{border:0;background:none;color:var(--mu);padding:7px 14px;border-radius:10px;font:inherit;font-size:13px;cursor:pointer}.seg .on{background:var(--pm);color:#fff}
+.r{display:grid;grid-template-columns:minmax(96px,150px) 1fr 46px;align-items:center;gap:10px;margin:8px 0;font-size:13.5px}.r b{text-align:left}
+.t{height:14px;background:var(--bg);border-radius:99px;overflow:hidden}.t i{display:block;height:100%;width:0;border-radius:99px;transition:width 1s cubic-bezier(.2,.8,.2,1)}.go .t i{width:var(--w)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.it{display:flex;gap:10px;align-items:center;margin:9px 0}.no{flex:none;width:28px;height:28px;border-radius:9px;background:var(--bg);color:var(--p);display:grid;place-items:center;font-weight:700;font-size:13px}
+.it div{flex:1;min-width:0}.it strong{display:block;font-size:14px}.it small{color:var(--mu);font-size:12px}.it .t{height:9px;margin-top:5px}.it em{flex:none;font-style:normal;font-size:12.5px;font-weight:700;color:var(--mu)}
+.ov{background:var(--bg);border-radius:14px;padding:12px}.ov strong{font-size:14px}.ov small{display:block;color:var(--mu);font-size:12px;margin-bottom:8px}.ov .t{height:12px;background:var(--r);opacity:.9}.ov .t i{background:var(--g2)}.ov p{margin:6px 0 0;font-size:12.5px;color:var(--mu)}.ov p b{color:var(--r)}
+.nw{width:100%;border-collapse:collapse;font-size:13.5px}.nw th{color:var(--mu);font-weight:400;text-align:right;padding:6px 4px;border-bottom:1px solid var(--ln)}.nw td{padding:8px 4px;border-bottom:1px solid var(--ln)}.nw td:first-child{font-weight:700}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;color:#fff;background:var(--r)}.pill.ok{background:var(--g1)}
+.dec{margin:0;padding:0;list-style:none;display:grid;gap:10px}.dec li{padding:12px 14px;border-radius:14px;background:var(--bg);border-right:5px solid var(--c);font-size:14px}
+.ft{max-width:1040px;margin:0 auto;padding:0 14px 30px;color:var(--mu);font-size:12px}
+.lk{cursor:pointer}.ty .b u{background:var(--ty)}.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px}.chips button{flex:none;border:1px solid var(--ln);background:var(--bg);color:var(--tx);padding:7px 14px;border-radius:99px;font:inherit;font-size:13px;cursor:pointer}.chips .on{background:var(--pm);border-color:var(--pm);color:#fff}
+.exk{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:2px 0 14px}.exk div{background:var(--bg);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--mu)}.exk b{display:block;font-size:20px;color:var(--p)}
+.lst{background:var(--bg);border-radius:14px;padding:12px}.lst h3{margin:0 0 6px;font-size:14px;color:var(--p)}.lst div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:13px;border-bottom:1px dashed var(--ln)}.lst div:last-child{border:0}.lst span{color:var(--mu);white-space:nowrap}
+.tb{width:100%;min-width:820px;border-collapse:collapse;font-size:13px}.tb th{background:var(--card);color:var(--mu);font-weight:700;padding:8px 6px;border-bottom:2px solid var(--ln);cursor:pointer;white-space:nowrap}.tb th.on{color:var(--p)}.tb td{padding:8px 6px;border-bottom:1px solid var(--ln);text-align:center;white-space:nowrap}
+.tb td:first-child,.tb th:first-child{text-align:right;position:sticky;right:0;background:var(--card);font-weight:700;z-index:1;box-shadow:-6px 0 8px -8px rgba(0,0,0,.25)}
+.sp{display:inline-flex;gap:1px;align-items:flex-end;height:26px}.sp i{width:4px;background:var(--pm);border-radius:2px;display:block}.sp i.so{background:var(--r)}.sp i.na{background:var(--ln)}
+.pl{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;color:#fff;margin:0 2px;font-weight:400}.pl.g{background:var(--g1)}.pl.r{background:var(--r)}.pl.w{background:#8E6BB5}.pl.m{background:var(--mu)}.pl.z{background:#777}
+.rb{display:inline-block;width:44px;height:8px;background:var(--bg);border-radius:9px;vertical-align:middle;margin-left:6px;overflow:hidden}.rb i{display:block;height:100%}
+@media(max-width:600px){.k:last-child:nth-child(odd){grid-column:1/-1}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.card,.hero{scroll-margin-top:64px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--ln);box-shadow:0 4px 14px rgba(75,42,123,.07)}
+.nav button{flex:none;border:0;background:none;color:var(--mu);font:inherit;font-size:13.5px;padding:7px 14px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
+.nav button.on{background:var(--pm);color:#fff}.nav #th{font-size:16px;padding:4px 11px;border:1px solid var(--ln);color:var(--p)}
+.srch{margin:2px 0 12px}.srch input{width:100%;padding:11px 14px;border-radius:14px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-size:14px;outline:none}.srch input:focus{border-color:var(--pm)}
+#qr{display:grid;gap:6px;margin-top:8px}#qr button{display:flex;justify-content:space-between;gap:10px;text-align:right;border:0;background:var(--bg);color:var(--tx);padding:9px 12px;border-radius:12px;font:inherit;font-size:13px;cursor:pointer}#qr small{color:var(--mu)}
+.rw{cursor:pointer}.rw:hover td{background:var(--bg)}.rw.op td{background:var(--ln)}
+.tb tr.dtl td{position:static;box-shadow:none;text-align:right;background:var(--bg);padding:12px 14px;white-space:normal}
+.dh{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--mu);margin-bottom:10px}.dh b{color:var(--p);margin-right:5px}
+.db{display:flex;gap:6px;align-items:flex-end;height:96px;min-width:620px}.db span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:9.5px;color:var(--mu)}.db u{display:block;width:100%;max-width:22px;border-radius:5px 5px 0 0;background:var(--pm)}.db .so u{background:var(--r)}.db .na u{background:var(--ln)}
+.wd{display:flex;gap:10px;align-items:flex-end;height:190px;border-bottom:2px solid var(--ln)}.wd div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11.5px;color:var(--mu)}.wd u{display:block;width:100%;max-width:46px;border-radius:9px 9px 0 0;background:var(--pm);height:0;transition:height .9s cubic-bezier(.2,.8,.2,1)}.wd.go u{height:var(--h)}
+.wl{display:flex;gap:10px}.wl s{flex:1;text-align:center;font-size:12px;color:var(--mu);text-decoration:none;padding-top:6px}
+.tr{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;background:rgba(255,255,255,.22);margin-right:4px}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}.hero:before{animation:fl 9s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+
+/* Added for Period Comparison & Daily Excel Report Upload */
+.hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.add-btn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.18);color:#fff;padding:7px 14px;border-radius:99px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s}
+.add-btn:hover{background:rgba(255,255,255,.28)}
+.nav .nav-add{margin-right:auto;background:var(--pm);color:#fff;font-weight:700;border-radius:99px;padding:7px 14px}
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:12px}
+.cmp-box{background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:12px}
+.cmp-box h3{margin:0 0 8px;font-size:13.5px;color:var(--p);display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.p1{background:var(--pm)}.dot.p2{background:var(--ty)}
+.cmp-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp-dates label{font-size:11.5px;color:var(--mu);display:grid;gap:4px}
+.cmp-dates input,.cmp-sel{width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);font:inherit;font-size:13px;outline:none}
+.cmp-dates input:focus,.cmp-sel:focus{border-color:var(--pm)}
+.cmp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0 16px}
+.ck{background:var(--bg);border-radius:14px;padding:12px;border:1px solid var(--ln)}
+.ck small{display:block;font-size:12px;color:var(--mu)}
+.ck .vals{display:flex;align-items:baseline;gap:8px;margin:4px 0;flex-wrap:wrap}
+.ck b{font-size:21px;color:var(--p)}.ck .v2{font-size:15px;color:var(--ty);font-weight:700}
+.chg{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:700}
+.chg.up{background:rgba(27,94,32,.14);color:var(--g1)}.chg.dn{background:rgba(211,47,47,.14);color:var(--r)}.chg.eq{background:var(--ln);color:var(--mu)}
+.cmp-bar-row{display:grid;grid-template-columns:minmax(96px,150px) 1fr 92px;align-items:center;gap:10px;margin:9px 0;font-size:13px}
+.cmp-dual{display:grid;gap:4px}
+.cmp-dual .t{height:9px}.cmp-dual .t i{transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.cmp-nums{text-align:left;font-size:12px;line-height:1.35}
+.md{position:fixed;inset:0;background:rgba(10,5,20,.65);display:grid;place-items:center;z-index:60;padding:14px;backdrop-filter:blur(3px)}
+.md[hidden]{display:none}
+.mb{background:var(--card);color:var(--tx);border-radius:20px;padding:20px;width:min(760px,100%);box-shadow:var(--sh);max-height:90vh;overflow:auto;border:1px solid var(--ln)}
+.mb-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.mb-head h3{margin:0;color:var(--p);font-size:18px}
+.mb-x{border:0;background:var(--bg);color:var(--tx);width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.rp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+.rp-row label{font-size:12.5px;color:var(--mu);display:grid;gap:4px}
+.rp-row input,.rp-row select{padding:9px 10px;border-radius:10px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-size:13.5px}
+.rp-note{font-size:12.5px;padding:8px 12px;border-radius:10px;background:var(--bg);color:var(--mu);margin-bottom:12px;border-right:4px solid var(--pm)}
+.rp-note.warn{border-right-color:var(--thu);color:var(--tx)}
+.rp-tbl-wrap{max-height:310px;overflow:auto;border:1px solid var(--ln);border-radius:12px;margin:10px 0}
+.rp-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.rp-tbl th{position:sticky;top:0;background:var(--bg);color:var(--mu);padding:8px 6px;text-align:center;border-bottom:1px solid var(--ln);z-index:1}
+.rp-tbl th:first-child,.rp-tbl td:first-child{text-align:right;padding-right:10px}
+.rp-tbl td{padding:6px;border-bottom:1px solid var(--ln);text-align:center}
+.rp-tbl input[type=number]{width:68px;padding:5px 6px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;text-align:center}
+.rp-paste{width:100%;min-height:130px;padding:10px;border-radius:12px;border:1.5px dashed var(--pm);background:var(--bg);color:var(--tx);font:inherit;font-size:13px;resize:vertical}
+.rp-drop{display:grid;gap:8px;place-items:center;padding:18px;border:2px dashed var(--pm);border-radius:14px;background:var(--bg);text-align:center;cursor:pointer;transition:background .2s}
+.rp-drop:hover{background:var(--ln)}
+.rp-drop input{display:none}
+.mr{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pb{flex:1;min-width:120px;border:0;border-radius:12px;padding:11px 14px;font:inherit;font-size:13.5px;font-weight:700;background:var(--pm);color:#fff;cursor:pointer}
+.pb.g{background:var(--bg);color:var(--tx);border:1px solid var(--ln)}.pb:disabled{opacity:.45;cursor:default}
+.rp-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--ln)}
+.rp-tools button{border:1px solid var(--ln);background:var(--bg);color:var(--mu);padding:6px 12px;border-radius:99px;font:inherit;font-size:12px;cursor:pointer}
+.rp-tools button:hover{color:var(--p);border-color:var(--pm)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--p);color:#fff;padding:10px 18px;border-radius:99px;font-size:13.5px;font-weight:700;box-shadow:var(--sh);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.ord-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.ord-bar select,.ord-bar input{padding:8px 10px;border-radius:10px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-size:13px}
+.ord-in{width:64px;padding:4px 6px;border-radius:8px;border:1.5px solid var(--ln);background:var(--bg);color:var(--p);font:inherit;font-weight:700;text-align:center}
+.ord-in:focus{border-color:var(--pm);outline:none}
+.ord-tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700}
+.ord-tag.up{background:rgba(211,47,47,.14);color:var(--r)}
+.ord-tag.dn{background:rgba(242,140,40,.16);color:#b85d00}
+.ord-tag.ok{background:rgba(27,94,32,.14);color:var(--g1)}
+
+</style></head><body>
+<header class="hero" id="top"><div class="wrap"><div class="hero-top"><span class="chip" id="chp"></span><button class="add-btn" id="open-add">+ رفع تقرير يومي (Excel)</button></div><h1>لوحة متابعة المبيعات</h1><p class="sub">مبيعات ساعات الذروة · نسب البيع · الأصناف اللي بتخلص واللي بتفضل</p><div class="kpis" id="kp"></div></div></header><nav class="nav" id="nv"></nav>
+<main>
+<section class="card rv" id="dly"><h2>المبيعات اليومية</h2><p class="n">اضغط على أي عمود لتفاصيل اليوم</p><p id="tip">&nbsp;</p><div class="sc"><div class="bars" id="bars"></div><div class="lb" id="lb"></div></div><div class="lg" id="lg"></div></section>
+<section class="card rv" id="wdc"><h2>متوسط المبيعات حسب اليوم</h2><p class="n">متوسط مبيعات الذروة لكل يوم في الأسبوع على مدار الفترة</p><div class="wd" id="wdb"></div><div class="wl" id="wdl"></div></section>
+<section class="card rv" id="cmp">
+  <h2>مقارنة بين فترتين</h2>
+  <p class="n">اختار فترتين (من تاريخ إلى تاريخ) وقارن المبيعات، نسبة البيع، والأداء حسب القسم أو الصنف</p>
+  <div class="chips" id="cmp-presets">
+    <button data-p="last7" class="on">آخر 7 أيام مقابل الـ 7 السابقة</button>
+    <button data-p="half">النصف الأول مقابل النصف الثاني</button>
+    <button data-p="ends">أول 7 أيام مقابل آخر 7 أيام</button>
+  </div>
+  <div class="cmp-grid">
+    <div class="cmp-box"><h3><span class="dot p1"></span>الفترة الأولى (أ)</h3><div class="cmp-dates"><label>من تاريخ<input type="date" id="c1f"></label><label>إلى تاريخ<input type="date" id="c1t"></label></div></div>
+    <div class="cmp-box"><h3><span class="dot p2"></span>الفترة الثانية (ب)</h3><div class="cmp-dates"><label>من تاريخ<input type="date" id="c2f"></label><label>إلى تاريخ<input type="date" id="c2t"></label></div></div>
+    <div class="cmp-box"><h3>تصفية حسب القسم</h3><select id="cmp-sec" class="cmp-sel"></select></div>
+  </div>
+  <div class="cmp-kpis" id="cmp-kpis"></div>
+  <div id="cmp-bars" style="margin-bottom:16px"></div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+    <div class="seg" id="cmp-mode" style="margin:0"><button class="on" data-m="sec">حسب الأقسام</button><button data-m="item">حسب الأصناف</button></div>
+    <input id="cmp-q" type="search" placeholder="بحث في الأصناف…" style="padding:7px 12px;border-radius:10px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-size:13px;display:none">
+  </div>
+  <div class="sc"><table class="tb" id="cmp-tb" style="min-width:680px"></table></div>
+</section>
+<section class="card rv" id="scs"><h2>الأقسام</h2><p class="n">رتّبناهم من الأعلى للأقل · اضغط على أي قسم لتفاصيله</p><div class="seg" id="sg"><button class="on" data-m="0">نسبة البيع</button><button data-m="1">معدل أيام النفاد</button></div><div id="sec"></div></section>
+<section class="card rv" id="exp"><h2>تفاصيل الأقسام</h2><p class="n">اختار القسم وشوف كل صنف: بيتسحب ولا ضعيف ولا بيخلص، وكام يوم كان متوفر، ومبيعاته يوم بيوم</p><div class="srch"><input id="q" type="search" placeholder="ابحث عن صنف في كل الأقسام…" autocomplete="off"><div id="qr"></div></div><div class="chips" id="ch"></div><div class="exk" id="ek"></div><div class="two" id="ex2" style="margin-bottom:14px"></div><div class="seg" id="fl"><button class="on" data-f="0">الكل</button><button data-f="1">بتتسحب</button><button data-f="2">بتخلص</button><button data-f="3">ضعيفة</button></div><div class="sc"><table class="tb" id="tb"></table></div></section>
+<section class="card rv ty" id="ty"><h2>الوصل من طيبة</h2><p class="n">اللي وصل من طيبة على مدار الفترة · بوحدة كل صنف · محسوب من أعمدة الوصل اللي عنوانها فيه كلمة طيبة</p><div class="exk" id="tyk"></div><div class="sc"><div class="bars" id="tyb"></div><div class="lb" id="tyl"></div></div><p class="n" id="tyn" style="margin:10px 0 14px"></p><div class="two"><div><h3 style="margin:0 0 6px;font-size:15px;color:var(--p)">حسب القسم</h3><div id="tys"></div></div><div><h3 style="margin:0 0 6px;font-size:15px;color:var(--p)">أكتر الأصناف وصولًا</h3><div id="tyt"></div></div></div></section>
+<div class="two"><section class="card rv"><h2>بتخلص دايمًا</h2><p class="n">أكتر الأصناف نفادًا · عدد الأيام اللي خلصت فيها</p><div id="st"></div></section>
+<section class="card rv"><h2>بتفضل</h2><p class="n">نسبة بيع أقل من 40% · الأخضر المباع والأحمر الفاضل</p><div id="ov" style="display:grid;gap:10px"></div></section></div>
+<section class="card rv"><h2>الأصناف الجديدة</h2><p class="n">منذ إضافتها (26/11)</p><div class="sc"><table class="nw" id="nw"></table></div></section>
+<section class="card rv" id="ord">
+  <h2>مقترح طلبية بكره</h2>
+  <p class="n">حساب تلقائي للكمية المقترحة لكل صنف حسب يوم الأسبوع، متوسط السحب، ونسب النفاد أو الركود (تقدر تعدل الكمية وتنسخها للواتساب)</p>
+  <div class="ord-bar">
+    <label style="font-size:12.5px;color:var(--mu)">نوع اليوم
+      <select id="ord-type">
+        <option value="auto">تلقائي (بكره)</option>
+        <option value="عادي">يوم عادي</option>
+        <option value="خميس">الخميس</option>
+        <option value="جمعة">الجمعة</option>
+      </select>
+    </label>
+    <label style="font-size:12.5px;color:var(--mu)">القسم
+      <select id="ord-sec"></select>
+    </label>
+    <label style="font-size:12.5px;color:var(--mu)">فلتر
+      <select id="ord-flt">
+        <option value="all">كل الأصناف النشطة</option>
+        <option value="boost">المقترح زيادتها (بتخلص)</option>
+        <option value="cut">المقترح تقليلها (راكدة)</option>
+      </select>
+    </label>
+    <label style="font-size:12.5px;color:var(--mu)">نسبة الزيادة / التعديل
+      <span style="display:flex;gap:6px;align-items:center">
+        <select id="ord-adj-mode">
+          <option value="auto">تلقائي</option>
+          <option value="custom">نسبة مخصصة %</option>
+        </select>
+        <input id="ord-adj-pct" type="number" min="-80" max="200" step="5" value="10" style="width:74px" hidden>
+      </span>
+    </label>
+    <input id="ord-q" type="search" placeholder="بحث عن صنف…" style="flex:1;min-width:150px">
+  </div>
+  <div class="exk" id="ord-kpis"></div>
+  <div id="ord-sec-tots" class="exk" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+    <button type="button" class="pb" id="ord-copy-wa" style="flex:none;padding:8px 14px;font-size:13px">نسخ الطلبية للواتساب</button>
+    <button type="button" class="pb g" id="ord-dl-csv" style="flex:none;padding:8px 14px;font-size:13px">تحميل الطلبية (Excel CSV)</button>
+  </div>
+  <div class="sc" style="max-height:480px;overflow:auto"><table class="tb" id="ord-tb" style="min-width:680px"></table></div>
+</section>
+<section class="card rv" id="dec"><h2>قرارات مقترحة</h2><ul class="dec" id="dc"></ul></section>
+</main>
+<p class="ft" id="ft-note">الأرقام بوحدة كل صنف ولساعات الذروة فقط، فلا تُجمع كأرقام موحدة. الأيام الناقصة: 15 و16 و23 و25 و30 نوفمبر.</p>
+
+<div id="md" class="md" hidden>
+  <div class="mb">
+    <div class="mb-head"><h3>إضافة / تحديث تقرير يومي</h3><button class="mb-x" id="mcx" title="إغلاق">×</button></div>
+    <div class="rp-row">
+      <label>تاريخ التقرير<input type="date" id="rp-date"></label>
+      <label>طريقة الإدخال
+        <select id="rp-tab">
+          <option value="file">رفع ملف Excel (.xlsx / .csv)</option>
+          <option value="paste">لصق من Excel</option>
+          <option value="manual">إدخال / تعديل يدوي</option>
+        </select>
+      </label>
+    </div>
+    <div id="rp-status" class="rp-note"></div>
+
+    <div id="pane-file">
+      <label class="rp-drop" for="fi">
+        <b style="font-size:15px;color:var(--p)">اضغط هنا لاختيار ملف التقرير اليومي (.xlsx أو .csv)</b>
+        <span style="font-size:12.5px;color:var(--mu)">يقرأ ملفات Excel مباشرة أوفلاين، ويطابق أسماء الأصناف وأعمدة المتوفر والمباع ووصل طيبة تلقائياً</span>
+        <input id="fi" type="file" accept=".xlsx,.csv,.txt,.json">
+      </label>
+      <div id="file-name" style="margin-top:8px;font-size:12.5px;color:var(--mu)"></div>
+    </div>
+
+    <div id="pane-paste" hidden>
+      <p class="n" style="margin-bottom:8px">انسخ الأعمدة من Excel والصقها هنا: <b>الصنف | المتوفر | المباع | وصل طيبة (اختياري)</b></p>
+      <textarea id="rp-paste" class="rp-paste" placeholder="مثال:&#10;الكلاسيك	120	95	0&#10;قنبلة 6 أونز	160	150	20"></textarea>
+    </div>
+
+    <div id="pane-manual" hidden>
+      <div class="rp-row" style="margin-bottom:6px">
+        <label>القسم<select id="rp-sec"></select></label>
+        <label>بحث عن صنف<input type="search" id="rp-search" placeholder="اكتب اسم الصنف…"></label>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+        <button type="button" class="pb g" id="rp-copy-last" style="flex:none;padding:6px 12px;font-size:12px">نسخ أرقام آخر يوم</button>
+        <button type="button" class="pb g" id="rp-fill-avg" style="flex:none;padding:6px 12px;font-size:12px">تعبئة بمتوسط آخر 7 أيام</button>
+        <button type="button" class="pb g" id="rp-clear" style="flex:none;padding:6px 12px;font-size:12px">تصفير الكل</button>
+      </div>
+      <div class="rp-tbl-wrap"><table class="rp-tbl" id="rp-tbl"></table></div>
+    </div>
+
+    <div id="mi" style="margin-top:10px;font-size:13px;color:var(--mu)"></div>
+    <div class="mr">
+      <button id="mok" class="pb">تأكيد وتحديث الداشبورد</button>
+      <button id="mcx2" class="pb g" style="flex:0 0 100px">إلغاء</button>
+    </div>
+    <div class="rp-tools">
+      <button type="button" id="btn-copy-pub">نسخ رابط المشاهدة للناس</button><button type="button" id="btn-copy-adm">نسخ رابط الإدارة (ليك)</button><button type="button" id="btn-export-html">تحميل نسخة HTML محدثة</button>
+      <button type="button" id="btn-export-json">تصدير البيانات (JSON)</button>
+      <button type="button" id="btn-chg-pw">تغيير كلمة سر الإدارة</button><button type="button" id="btn-reset">استعادة البيانات الأصلية</button>
+    </div>
+  </div>
+</div>
+
+<div id="pw-md" class="md" hidden>
+  <div class="mb" style="width:min(380px,100%)">
+    <div class="mb-head"><h3>دخول الإدارة</h3><button class="mb-x" id="pw-cx">×</button></div>
+    <p class="n" style="margin-bottom:10px">أدخل كلمة سر الإدارة لرفع أو تعديل التقارير</p>
+    <input type="password" id="pw-in" placeholder="كلمة السر…" style="width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-size:15px;margin-bottom:10px">
+    <div id="pw-err" style="color:var(--r);font-size:12.5px;min-height:18px;margin-bottom:8px"></div>
+    <div class="mr">
+      <button id="pw-ok" class="pb">دخول</button>
+      <button id="pw-cx2" class="pb g" style="flex:0 0 90px">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const BASE_D={"daily":[["10/11","الثلاثاء","عادي",1620,1056],["11/11","الأربعاء","عادي",1219,597],["12/11","الخميس","خميس",2038,1374],["13/11","الجمعة","جمعة",1822,1227],["14/11","السبت","عادي",1257,847],["17/11","الثلاثاء","عادي",1870,1034],["18/11","الأربعاء","عادي",1595,950],["19/11","الخميس","خميس",1766,1335],["20/11","الجمعة","جمعة",1776,1406],["21/11","السبت","عادي",1597,1032],["22/11","الأحد","عادي",1459,1099],["24/11","الثلاثاء","عادي",1476,1141],["26/11","الخميس","خميس",2334,1410],["27/11","الجمعة","جمعة",1745,1362],["28/11","السبت","عادي",1463,867],["29/11","الأحد","عادي",1424,812],["01/12","الثلاثاء","عادي",1468,969],["02/12","الأربعاء","عادي",1446,1022],["03/12","الخميس","خميس",1850,1510],["04/12","الجمعة","جمعة",1947,1392],["05/12","السبت","عادي",1277,897]],"secs":[["التورت",2516,1926,30],["الجاتوه الكلاسيك",1062,594,5],["القطع السبشيال",3064,1874,18],["القطع الإيطالي",3840,2379,29],["السواريه",772,431,18],["الملفيه",320,231,56],["الاكلير",693,513,54],["التشيز كيك",138,94,43],["باقي الغربي",340,160,4],["الألبان",7080,5822,63],["القشطوطة بالرز",991,907,76],["الكبسة",756,713,79],["الكبات السبشيال",1197,1090,71],["البيكري",2590,1823,41],["الساليزونات",740,594,63],["أطباق الشرقي",4571,2142,6],["الشرقي — الكريمات",898,466,42],["الشرقي — العجاين",598,362,25],["الشرقي — الجلاشات",546,246,24],["الشرقي — البسبوسة",665,312,13],["النواشف",214,12,0],["العصائر",860,649,49]],"stock":[["قشطوطة فاكهة","القشطوطة بالرز",21,21],["كنافة مهلبية","الشرقي — الكريمات",21,21],["لينزا","الشرقي — الكريمات",21,21],["كنافة مانجا","الشرقي — الكريمات",20,20],["رز فادج كبير","الألبان",16,18],["طبق ساليزون صغير","الساليزونات",16,18],["المخروطة","الشرقي — العجاين",8,9],["كبسة وايت","الكبسة",18,21],["توت","التشيز كيك",6,7],["قشطوطة هاني كيك","القشطوطة بالرز",16,19]],"over":[["طبق 110","أطباق الشرقي",738,217],["طبق 280","أطباق الشرقي",712,246],["كنافة كريمة","الشرقي — الكريمات",379,146],["سادة سوري","الشرقي — الجلاشات",170,42],["علب فايش حبة كاملة","النواشف",117,5],["بسبوسة مكسرات","الشرقي — البسبوسة",168,62],["حبيبة","الشرقي — العجاين",116,40],["بسكوت نشادر حبة كاملة","النواشف",60,4]],"new":[["المخروطة",9,178,176,8],["أم علي",8,90,84,5],["شوكليت",8,35,24,3],["توت",7,30,29,6],["كراميل",8,35,21,3],["لوتس",8,38,20,1],["كنافة اساور كيندر",9,38,23,1],["كنافة اساور نوتيلا",9,60,32,1],["جلاش اساور نوتيلا",9,30,21,2],["جلاش اساور كيندر",9,39,21,2],["جلاش اساور مكسرات",6,10,10,5]],"K":{"normal":913,"thu":1460,"fri":1377,"n50":50,"nitems":142,"best":["03/12",1510]},"items":{"التورت":[["الكلاسيك",2072,1584,21,3,"oooooxooooxoooooooxoo",[90,54,123,101,52,50,46,90,75,74,80,74,117,90,50,15,68,60,133,95,47],3,1],["الهاي كلاسيك",363,279,18,6,".xx.oxoooooxoxoooox.o",[0,25,12,0,10,13,8,40,34,11,17,1,25,1,10,18,32,9,6,0,7],0,0],["السبشيال",81,63,19,8,"x.xxoxoooo.ooxooxoxxo",[2,0,8,3,2,6,3,2,5,1,0,3,8,2,1,4,3,3,2,4,1],1,1]],"الجاتوه الكلاسيك":[["شوكليت",390,231,21,1,"ooooooooxoooooooooooo",[8,5,14,18,7,7,8,17,6,7,12,6,16,20,9,8,8,7,14,26,8],0,0],["وايت",359,196.5,21,1,"ooooooooxoooooooooooo",[6,8,13,16,7,6.5,6,16,12,6,9,5,11,11,9,6,9,7,8,19,6],0,0],["كراميل",313.5,167,21,1,"ooooooooxoooooooooooo",[4,6,7,17,6,3.5,6,9,8,8,6,6.5,11,15,9,5,7,6,10,12,5],3,1]],"القطع السبشيال":[["شوكليت كيك",830,542,21,4,"oooxoooooooooxooooxox",[22,7,39,41,24,16,15,54,33,17,15,48,9,21,34,25,8,39,16,37,22],0,0],["كراميل",788,470,21,5,"xoooxooxoooooxooooxoo",[24,15,8,29,20,28,11,35,40,25,17,28,16,44,5,8,9,14,35,41,18],0,0],["فري بلانش",650,392,21,4,"ooxooooxoooooooxooxoo",[0,2,26,31,15,14,8,30,25,26,6,27,12,34,30,10,12,24,23,32,5],5,1],["مارس",796,470,21,2,"oooooooooooooxooooxoo",[27,16,25,25,20,29,12,43,63,4,18,28,30,31,8,20,3,13,26,13,16],14,2]],"القطع الإيطالي":[["هاني كيك",762,412,21,4,"ooooooooxooxoxooooxoo",[14,0,20,28,7,23,17,35,47,8,11,26,21,42,1,21,14,25,30,12,10],14,2],["موس وايت",563,366,20,7,".ooooooooxoxoxoxoxxox",[0,0,21,31,11,27,12,23,45,21,20,14,18,10,14,11,7,22,41,0,18],0,0],["هاني كيك نوتيلا",494,269,21,4,"ooooooooxooxooooxoxoo",[17,15,14,12,11,12,8,12,30,10,21,21,7,23,2,14,18,2,9,3,8],0,0],["رفايللو",119,90,13,6,"ooox.ooxxx..x.x....oo",[3,11,12,8,0,3,1,7,9,3,0,0,8,0,9,0,0,0,0,7,9],6,2],["براونيز",298,246,19,9,"oxoxoxxoox.ooox.xoxxo",[4,8,12,18,8,12,1,10,21,19,0,12,15,19,10,0,8,10,32,18,9],5,1],["ميجادور",407,248,21,6,"xooooxxxxoooooooooxoo",[9,6,20,12,1,2,12,12,34,12,13,9,15,21,6,9,4,11,24,13,3],11,2],["كاريزما",289,202,21,7,"oooxoxxooooooxooxxxoo",[7,7,7,11,6,3,6,8,8,15,21,9,9,20,1,7,7,8,19,13,10],0,0],["بيستاشيو",424,240,21,3,"oooooooxxooooooxooooo",[20,7,16,0,1,20,6,11,28,3,16,18,13,10,7,17,1,13,25,1,7],9,2],["الميلكانو",484,306,20,3,"o.oooooooxooooooooxox",[5,0,14,17,5,6,17,18,12,25,13,9,19,40,13,18,7,16,36,15,1],2,1]],"السواريه":[["شوكليت",140,85,20,1,"ooooooox.oooooooooooo",[3,1,11,3,4,4.5,1,6,0,8,4,2,5,5,3,3,5,3.5,6,5,2],1,1],["كراميل",132,74,21,1,"ooooooooxoooooooooooo",[2.5,1,2,4.5,4,1.5,1.5,6,4,4,3,4,7,4.5,3,2,4,3.5,7,5,0],1,1],["فري بلانش",98.5,61.5,21,5,"ooooxoooxooxxoooxoooo",[2,1,6,4,3,1.5,3,4,4,2,2,2,6.5,2,2,3,2,3,4,3,1.5],1,1],["لوتس",0,0,0,0,".....................",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,0],["هاني كيك",91.5,46.5,19,3,"ooo.xoooxooo.xooooooo",[2,0.5,5,0,2,3,3,4,2,0,1,3,0,1,2,1.5,4,1,5,5,1.5],0,0],["هاني كيك نوتيلا",70.5,40.2,19,6,"xooxxooo.oooo.oxxooxo",[2,1,2,2,2,1.2,3,4,0,1,1,3,4,0,2,1,3,1,4,2,1],0,0],["رفايللو",89,38,19,3,"ooooxooo.oxox.ooooooo",[1,1,4,3,3,1,2,1,0,1,1,3,1,0,2,1,3,2,3,4,1],0,0],["بينوت",61,32.5,16,4,"oooooo.oxooxoxox..o..",[3,0.5,4,3,4,1.5,0,0,2,4,3.5,1,1,2,2,1,0,0,0,0,0],0,0],["الميلكانو",89,53,18,4,"o.ooxoxoxoooo.oxooo.o",[3,0,5,4,2,1,3,2,3,2,2,4,5,0,1,3,3,4,4,0,2],0,0]],"الملفيه":[["ملفيه وايت",83,66,18,12,"..x.oxoxxoxxxoxoxxxxo",[0,0,5,0,1,7,3,3,6,3,6,3,5,2,3,0,5,4,4,1,5],0,0],["ملفيه شوكليت",76,60,18,11,"..x.oxoxxooxxxxooxxxo",[0,0,3,0,0,4,2,5,6,5,2,3,6,1,3,1,5,5,4,2,3],0,0],["ملفيه مربي",45,23,18,8,"..ooxooxxoxxx.xoooxoo",[0,0,1,0,1,0,0,3,2,2,2,1,2,0,2,0,2,0,3,1,1],1,1],["ملفيه توت",29,24,14,10,".....xoxxxxxx.xooxx.o",[0,0,0,0,0,3,0,2,2,3,2,2,3,0,1,1,0,2,2,0,1],0,0],["ملفيه لوتس",87,58,19,7,"..xooooxxooxxooxooxoo",[0,0,2,0,0,3,6,4,5,3,4,3,2,0,1,8,3,1,6,1,6],1,1]],"الاكلير":[["اكلير وايت",139,101,18,8,"..xo.oooxxxxxxoooooox",[0,0,8,3,0,3,2,12,9,3,8,3,9,11,2,5,3,3,7,5,5],0,0],["اكلير شوكليت",112,93,18,13,"..xo.oxxoxxxxxoxoxxxx",[0,0,4,6,0,3,3,8,6,2,7,8,1,10,1,6,6,3,5,9,5],0,0],["اكلير كراميل",145,110,18,9,"..xo.ooxoxxxxoxoooxxo",[0,0,10,6,0,6,3,11,3,3,8,5,9,6,2,2,4,3,11,10,8],0,0],["اكلير مكسرات",93,82,18,12,"..xo.oxxxxxxxooxooxxx",[0,0,3,6,0,0,4,2,9,3,2,7,6,7,1,6,4,2,6,9,5],0,0],["اكلير بلح",67,37,19,7,"..ooxooxoxxxxoooxoooo",[0,0,4,0,2,0,1,3,2,1,2,3,3,2,3,0,3,2,2,0,4],3,1],["اكلير فسدق",69,42,17,8,"..xo.ooxxxxxx.oooooox",[0,0,3,3,0,5,1,3,5,1,2,3,4,0,1,2,0,0,4,1,4],2,1],["اكلير لوتس",68,48,19,11,"..xoxoxxxxoxxooxooxxo",[0,0,4,3,1,3,3,3,4,1,1,3,3,2,0,2,0,3,5,3,4],0,0]],"التشيز كيك":[["شوكليت",35,24,8,3,"............oooxx.oox",[0,0,0,0,0,0,0,0,0,0,0,0,4,0,3,2,6,0,2,3,4],0,0],["توت",30,29,7,6,"............oxxxx..xx",[0,0,0,0,0,0,0,0,0,0,0,0,7,4,1,3,7,0,0,4,3],0,0],["كراميل",35,21,8,3,"............oooxo.xox",[0,0,0,0,0,0,0,0,0,0,0,0,4,1,1,3,2,0,4,3,3],0,0],["لوتس",38,20,8,1,"............oooxo.ooo",[0,0,0,0,0,0,0,0,0,0,0,0,4,2,3,3,4,0,2,0,2],0,0]],"باقي الغربي":[["كرامبل",121.5,70,21,1,"oooooooooooooxooooooo",[3.5,2,3,5.5,3.5,4,2,3,3,4,4,2,4,3,3,2,4,3,6.5,4,1],0,0],["رطب شوكليت",62.8,30.1,21,0,"ooooooooooooooooooooo",[1,0,1.5,2.5,0,0.8,1.5,3,3.5,1,0.3,0.5,3,2,2,0.5,1,2,2.5,1,0.5],0,0],["رطب وايت",64,31.3,21,0,"ooooooooooooooooooooo",[1,1,2,2,1.5,1.6,1,2.5,1,1,1,2.5,2.2,2,1,1,1,1,3,1,1],0,0],["سابليه كراميل",15.4,5.5,18,1,"ooooooo..ooooooxo.ooo",[0,0,0.5,0.6,0.2,0,0.4,0,0,0.3,0.2,0.3,0.5,0.2,0.2,0.2,0.2,0,0.2,0.8,0.6],0,0],["سابليه وايت",20.6,6.8,19,2,"ooooxoo..ooooooooooox",[0,0,0.5,0.2,0.4,0,0.2,0,0,0.2,1,0.6,0.5,0.5,0,0.2,0.2,0.3,0.5,0.8,0.5],0,0],["سابليه شوكليت",19.5,5.3,19,2,"ooooxoo..ooooooooooox",[0,0,0.5,0.2,0.2,0.1,0,0,0,0.5,0,0.3,0.5,0.7,0,0.2,0.2,0.1,0.2,0.8,0.5],0,0],["كيك بوبس",36.5,10.8,16,0,"oooooo...oooooo.oooo.",[0.5,0.4,1.5,0.5,0.3,0.5,0,0,0,0.5,1.5,0.9,1,1,1,0,0,0.5,0.2,0.5,0],0,0]],"الألبان":[["رز سادة",736,593,21,10,"xoxoxoooxoxxoooxxxxoo",[57,30,24,24,24,18,28,0,18,29,38,24,29,31,30,24,12,43,10,61,39],12,3],["رز فرن",614,491,20,9,"oxxoooo.ooxxoooxxxxxo",[47,20,30,31,24,24,34,0,29,19,36,24,22,12,7,7,24,28,22,24,27],10,4],["رز بسبوسة",583,392,18,7,"oo.oxoo.xoxxoo.oxxoox",[56,14,0,32,2,31,42,0,26,17,7,13,38,15,0,8,24,10,29,24,4],57,7],["رز مكسرات",152,112,19,10,"ooxoxoo.xoxxoxooxx.xx",[0,4,28,4,8,2,5,0,4,3,2,3,0,16,8,5,8,4,0,6,2],22,4],["قنبلة 6 أونز",3542,2893,21,7,"ooxoxoooooxxooooxoxxo",[154,90,154,144,97,124,115,225,118,121,168,192,148,177,104,84,120,120,192,147,99],164,9],["قنبلة 12 أونز",404,376,20,14,"xoxooox.xxxxxoxoxxxxx",[19,8,16,20,10,23,15,0,24,14,15,21,23,24,11,23,14,15,33,33,15],38,8],["رز فادج صغير",102,91,18,14,"..xxxox.xxxxooxxxxxxo",[0,0,10,3,2,5,3,0,10,4,6,4,6,5,2,4,4,3,11,5,4],15,5],["رز فادج كبير",78,74,18,16,"..xxxox.xxxxoxxxxxxxx",[0,0,7,2,3,0,4,0,4,3,4,4,6,10,2,4,5,4,4,7,1],9,4],["رز فاكهة صغير",344,323,18,14,"..xooox.xoxxxxxxxxxxx",[0,0,27,18,10,17,20,0,16,22,15,18,24,22,18,16,14,17,12,25,12],39,6],["مهلبية مكسرات",93,86,17,11,"...oxox.xoxxxoxoxxxxo",[0,0,0,8,4,6,4,0,8,2,1,5,3,8,2,4,6,4,3,13,5],9,5],["عاشورة سادة",108,104,17,14,"..xxxox.xoxx.xxxxxxox",[0,0,2,9,6,5,5,0,8,5,5,6,0,6,6,3,8,8,4,12,6],6,4],["رز زبدة فول سوداني",114,101,19,14,"xoxooxx.xxxxoxxxxxx.o",[7,4,6,4,3,4,5,0,8,7,5,4,7,8,6,6,5,4,5,0,3],18,8],["رز هاني كيك",99,90,19,13,"x.oooox.xxxxoxxoxxxxx",[2,0,7,4,1,7,4,0,8,3,5,7,6,8,2,1,5,5,5,5,5],11,7],["أم علي",90,84,8,5,".............ooxxxxxo",[0,0,0,0,0,0,0,0,0,0,0,0,0,14,5,10,9,9,8,15,14],2,1],["رز فادج كراميل ص",19,12,2,0,"oo...................",[6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],7,2],["رز فادج نوتيلا ك",2,0,1,0,".o...................",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],2,1]],"القشطوطة بالرز":[["قشطوطة نوتيلا",254,229,21,15,"xoxxxoxxxxxxxoxoxxoxo",[16,1,14,12,12,12,8,12,14,10,14,16,10,13,12,6,6,8,17,14,2],0,0],["قشطوطة كراميل",210,184,21,12,"xoxooooooxxxxxoxxxxxo",[10,1,12,12,7,7,9,15,8,8,14,6,14,10,10,7,6,6,10,9,3],0,0],["قشطوطة لوتس",70,64,20,16,"xoxxxoxxxxxxxxxo.xxxo",[4,0,4,4,6,2,4,4,4,2,4,4,4,4,2,1,0,2,4,4,1],0,0],["قشطوطة فاكهة",240,240,21,21,"xxxxxxxxxxxxxxxxxxxxx",[14,7,16,12,13,15,6,6,12,14,12,13,14,14,10,8,8,6,16,12,12],0,0],["قشطوطة بيستاشيو",74,63,19,13,"xoxxooxxxxxxxoxo..xxo",[4,1,4,4,1,2,4,4,4,4,4,4,4,2,4,2,0,0,4,4,3],0,0],["قشطوطة مكسرات",62,51,19,13,"..xxxooxoxxxxxooxxxxo",[0,0,3,4,2,1,2,2,2,2,4,4,4,4,0,2,4,2,4,4,1],0,0],["قشطوطة هاني كيك",81,76,19,16,"..xxoxxxxxxxxxoxxxxxo",[0,0,4,4,4,4,4,4,6,2,6,3,6,4,2,4,3,6,4,4,2],0,0]],"الكبسة":[["كبسة وايت",218,208,21,18,"xoxxxxxxxxxxxxxoxxxxo",[21,1,8,14,8,10,8,8,12,12,8,10,10,12,10,6,10,8,13,15,4],5,4],["كبسة نوتيلا",203,193,21,16,"xoxxoxxxxxxxxxooxxxxo",[10,4,12,12,6,9,8,10,12,8,8,10,8,13,4,9,8,9,12,13,8],5,5],["كبسة كراميل",193,183,21,17,"xoxxxxxxxxxxxxooxxxxo",[10,6,8,14,9,7,8,12,12,8,8,8,8,10,7,4,6,7,13,13,5],7,5],["كبسة لوتس",49,45,19,15,"o.xxxxxxxoxxxxxo.xxox",[5,0,2,2,2,2,2,2,2,2,2,2,2,3,2,1,0,5,2,3,2],5,4],["كبسة بيستاشيو",48,43,20,15,".ooxooxxxxxxxoxxxxxxx",[0,0,2,2,2,2,2,2,2,3,2,2,2,2,2,2,2,5,2,3,2],8,8],["كبسة بينوت",43,39,19,15,"x.oxooxxxxxxxxoxxxx.x",[2,0,2,2,2,2,3,2,2,3,2,2,2,2,1,2,2,2,2,0,2],4,4],["كبسة فسدق",2,2,1,1,"x....................",[2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,0]],"الكبات السبشيال":[["كنافة مانجا",384,370,21,17,"ooxoxoxxxxxxxxxxxxxxx",[20,3,27,18,20,17,20,23,26,18,20,18,24,14,10,10,16,14,20,20,12],13,3],["كنافة نوتيلا",277,245,21,14,"ooxooxxooxxxxoxxxxxxx",[13,7,26,4,13,8,11,17,17,15,12,14,18,10,6,4,10,6,14,14,6],16,4],["كنافة لوتس",125,116,21,17,"xxxoxxxoooxxxxxxxxxxx",[3,2,5,6,6,4,7,11,15,4,6,4,7,7,6,3,4,4,4,4,4],7,3],["بروفيترول",209,190,21,15,"ooxoxoxooxxxxxxxxxxxx",[3,11,20,12,13,12,14,17,7,6,10,6,14,4,4,5,6,6,8,6,6],13,5],["دسباسيتو",202,169,21,12,"ooooooxooxxxxxxxxxxxo",[7,9,12,11,6,9,11,11,7,7,14,4,15,6,4,6,7,4,7,7,5],11,5]],"البيكري":[["دنش",333,260,21,10,"ooooooxxooxxoxooxxxxx",[24,0,9,19,6,14,5,6,13,14,12,19,18,5,5,6,12,14,16,22,21],82,13],["باتيه دوبل",352,289,20,9,"ooooxoxoooxxooox.xxxx",[7,1,5,0,6,6,13,8,23,14,20,24,21,7,18,22,0,31,20,22,21],56,12],["باتيه رومي",526,375,21,7,"ooooooxoooxxoooxxoxox",[15,0,8,14,17,13,20,9,16,18,33,30,22,12,20,15,16,25,20,26,26],80,12],["كرواسون نوتيلا",396,297,21,10,"ooooxoxxoxxxoooxxooxx",[12,7,18,25,10,23,4,6,14,9,10,19,22,10,14,16,9,15,27,15,12],69,10],["قرص عجوة",50,34,9,2,"oooo.oxo..........o.x",[7,2,5,4,0,1,3,4,0,0,0,0,0,0,0,0,0,0,6,0,2],12,4],["قرص ميكس جبن",58,34,9,3,"oxooxo.o..........ox.",[6,5,2,1,1,7,0,4,0,0,0,0,0,0,0,0,0,0,6,2,0],13,3],["دنش حبة كاملة",26,17,13,7,"o.xoxox..xxxoxo..o...",[0,0,1,0,1,3,1,0,0,3,2,2,1,1,1,0,0,1,0,0,0],10,8],["باتيه دوبل حبة كاملة",229,167,20,9,"ooooooooxxxxoxo.xxxox",[5,15,14,4,8,5,11,5,8,9,8,6,9,3,10,0,11,9,8,9,10],36,9],["باتيه رومي حبة كاملة",259,170,19,8,"o.ooooxoooxxooo.xxxxx",[9,0,8,5,10,11,12,4,11,13,5,6,7,17,8,0,11,5,8,10,10],65,9],["كرواسون نوتيلا حبة كاملة",246,111,18,5,"ooooooooooxxoooxx.x..",[7,7,4,5,8,8,20,7,8,9,4,5,0,7,2,5,2,0,3,0,0],48,9],["قرص عجوة حبة كاملة",44,27,9,5,"ooox..x.....x....xxo.",[2,1,7,2,0,0,3,0,0,0,0,0,2,0,0,0,0,3,5,2,0],12,2],["قرص ميكس جبن حبة كاملة",71,42,13,5,"ooooxoxx....oxo...xo.",[9,4,3,3,1,4,3,6,0,0,0,0,2,1,0,0,0,0,5,1,0],23,6]],"الساليزونات":[["طبق ساليزون كبير",56,41,18,12,"x.xxxox.xoxxo.ooxoxxx",[4,0,2,2,1,2,2,0,3,1,1,2,1,0,2,2,2,3,3,4,4],1,1],["طبق ساليزون صغير",69,66,18,16,"x.xxxox.xx.xxxoxxxxxx",[2,0,3,2,2,6,1,0,5,5,0,2,3,2,6,7,3,7,2,6,2],3,2],["كاليزون",292,219,20,11,"xxooxox.ooxxoooxxxxxo",[8,8,2,7,6,13,17,0,1,2,14,15,14,14,15,14,11,19,10,17,12],12,3],["بيتزا بالقطعة",276,232,20,11,"ooxoxox.ooxxoooxxxxxx",[14,17,3,11,9,14,16,0,9,14,7,10,26,6,9,10,7,15,11,22,2],16,4],["فيت بيتزا",47,36,12,6,"o.xo.oxo.o..o.xx.xx..",[6,0,4,2,0,3,2,5,0,2,0,0,3,0,1,2,0,2,4,0,0],7,4]],"أطباق الشرقي":[["طبق 55",879,395,21,1,"ooooooxoooooooooooooo",[15,7,44,14,19,11,9,48,28,21,14,22,38,9,5,5,23,8,35,11,9],0,0],["طبق 110",738,217,21,1,"ooooooooooxoooooooooo",[9,7,4,10,9,11,11,25,10,4,4,12,10,14,11,2,12,1,10,23,18],4,1],["طبق 135",590,390,20,0,"oooooooooooooooooooo.",[25,9,21,18,16,18,18,20,23,16,25,17,33,33,8,13,23,20,16,18,0],1,1],["طبق 200",925,455,21,3,"ooooxoooxoxoooooooooo",[9,13,27,32,24,23,12,27,27,34,16,10,22,30,22,8,29,10,27,31,22],0,0],["طبق 280",712,246,21,1,"ooooooooxoooooooooooo",[12,3,9,20,13,14,6,12,21,10,12,7,17,21,11,12,3,3,4,18,18],1,1],["طبق 320",727,439,21,2,"oooxxoooooooooooooooo",[18,13,27,25,15,14,15,25,43,28,15,11,17,24,12,9,25,6,51,34,12],0,0]],"الشرقي — الكريمات":[["كنافة كريمة",379,146,21,0,"ooooooooooooooooooooo",[5,7,13,7,7,6,4,11,7,5,5,7,11,9,5,4,6,5,8,8,6],0,0],["بسبوسة كريمة",224,101,21,0,"ooooooooooooooooooooo",[3,3,9,7,4,3,3,9,5,3,3,4,6,6,3,4,4,4,8,6,4],0,0],["مدلعة",49.8,38,21,6,"oxxxoooxooxooooooooxo",[1,2,3,2,1.5,1.8,1.2,3,2,1,2,1.8,2,2.2,1.3,1.2,2,2,2.5,1,1.5],0,0],["كنافة مانجا",37,37,20,20,"xxxxxxxxxxxxxxxxxxxx.",[2,2,2,2,2,1,1,1,1,2,2,2,2,2,1,2,2,2,3,3,0],0,0],["رواني",66,45.4,21,6,"ooxoxoooxxooxxooooooo",[2,1,3,2.4,2,1.5,1,3.5,3,2,2,2,4,2,1,2.5,2,2,3,2,1.5],0,0],["كنافة مهلبية",22,22,21,21,"xxxxxxxxxxxxxxxxxxxxx",[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1],0,0],["لينزا",22,22,21,21,"xxxxxxxxxxxxxxxxxxxxx",[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1],0,0],["كنافة اساور كيندر",38.5,23,9,1,"............oxooooooo",[0,0,0,0,0,0,0,0,0,0,0,0,3,4,2,1.5,3,1,3.5,2,3],0,0],["كنافة اساور نوتيلا",60,32,9,1,"............oooooooox",[0,0,0,0,0,0,0,0,0,0,0,0,5,3,3,2,3,4,6,3,3],0,0]],"الشرقي — العجاين":[["شكلمة",178,74,18,1,"..o.ooooooooxoooooooo",[0,0,6,0,2,3,3,9,4,4,3,3,10,2,2,3,4,3,6,4,3],0,0],["رموش",125.5,71,18,0,"..o.ooooooooooooooooo",[0,0,4,0,3,2,2.5,5.5,6.5,3,4,3,6,4.5,3,4,4,4,5,3,4],0,0],["حبيبة",116,40.5,18,1,"..o.ooooooooxoooooooo",[0,0,4,0,2,2,1,2,1,2,2,2,2,3.5,2,2,3,2,3,3,2],0,0],["المخروطة",178,176,9,8,"............xoxxxxxxx",[0,0,0,0,0,0,0,0,0,0,0,0,13,25,21,20,15,20,22,20,20],6,1]],"الشرقي — الجلاشات":[["جلاش بالقطعة حبة كاملة",54,24,7,1,"..o..ooo....oox......",[0,0,2,0,0,2,2,8,0,0,0,0,8,1,1,0,0,0,0,0,0],0,0],["سادة سوري",169.5,41.5,18,1,"..o.ooooooooooxoooooo",[0,0,5,0,2,1,2,4,3,1,1,2,2,2,2,2,1,1.5,2,4,4],0,0],["حجاب",105,49,17,1,"..o.ooxooooooooooooo.",[0,0,2,0,4,2.5,2,6,4,1.5,2,2,3,3,3,2,3,2,5,2,0],0,0],["نمورة",32,21.1,17,5,"..o.xoooxxoooo.oxooox",[0,0,2,0,1,0.8,1,2,1,1,1,0.8,2,1.5,0,1.5,1,1,1,1.5,1],0,0],["جوز هند",33.5,17.5,13,2,"....o.o.xxo..oooooooo",[0,0,0,0,1,0,0.5,0,1.5,1.5,1,0,0,2,1,2,2,1,2,1,1],0,0],["مشط",30,17,15,2,"..o.o.oox.ooxooo.oooo",[0,0,1,0,1,0,0.5,1.5,0.5,0,1,1,1,2,1,1,0,1,1,1.5,2],0,0],["نجمة",29.5,16,12,4,"....o....oooxxxoxooo.",[0,0,0,0,2,0,0,0,0,2,1,1,1,1,2,1,1,1,1.5,1.5,0],0,0],["جلاش اساور نوتيلا",29.5,21,9,2,"............xxooooooo",[0,0,0,0,0,0,0,0,0,0,0,0,2,3,1,2,2,2,3.5,2.5,3],0,0],["جلاش اساور كيندر",39,21,9,2,"............xxooooooo",[0,0,0,0,0,0,0,0,0,0,0,0,2,3.5,1,2,2,2,4,2.5,2],0,0],["جلاش اساور مكسرات",10.5,9.5,6,5,"............x.xxx..ox",[0,0,0,0,0,0,0,0,0,0,0,0,2,0,2,2,0.5,0,0,2,1],0,0],["عش الكناري مكسرات",13,8,4,1,".....ooox............",[0,0,0,0,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0],0,0]],"الشرقي — البسبوسة":[["بسبوسة سادة",168.5,87,20,0,"o.ooooooooooooooooooo",[3,0,5,5,3,3.5,3.5,6,5,4,4,4,7,4,4,4,4,4,6,4,4],0,0],["بسبوسة مكسرات",167.5,62.5,20,0,"o.ooooooooooooooooooo",[3,0,5,4,2,2.5,2,5,3,2,2,5,5,3,1,2,3,3,4,3,3],0,0],["كنافة سادة صنية",37.2,26.8,20,6,"o.oxoooooxoxxxooooxoo",[1.2,0,1.5,2,0.5,1,0.8,2,1,1,1.5,2,2,2,1,0.5,1,1.8,1.5,1.5,1],0,0],["هريسة",43.7,19.1,20,1,"o.ooooooooooooxoooooo",[0.6,0,1.7,1,1,1,0.5,2,0.5,1,1,0.7,1,1.5,0.5,1,1,0.2,1,0.8,1.1],0,0],["بسيمة",46,18.1,20,0,"o.ooooooooooooooooooo",[0.4,0,1.2,1,0.5,0.8,0.7,1.5,1,0.7,0.5,1,1,1.2,0.9,0.8,1.5,0.5,1,0.8,1.1],0,0],["بصمة مكسرات",49.0,21.9,20,0,"o.ooooooooooooooooooo",[0.9,0,2,1.5,1,1.5,0.8,2,0,0.8,0.7,0.9,1.5,2,0.9,0.7,1,1,1.7,0.2,1],0,0],["كنافة سادة صوابع",122.5,50.5,18,0,"..o.ooooooooooooooooo",[0,0,5,0,3,2,1,4,1.5,2,2,2,3,5,2,2,2,1,3,6,4],0,0],["بلح شام",30.2,26.2,16,11,"x.ooxoxxo.ox.xxxxx.x.",[2,0,3,3.5,1,1,1.5,1.5,1,0,1.5,0.5,0,1,1,2,0.8,2,0,3,0],0,0]],"النواشف":[["علب فايش",35,3,3,0,".........oo...o......",[0,0,0,0,0,0,0,0,0,1,0,0,0,0,2,0,0,0,0,0,0],0,0],["بسكوت نشادر حبة كاملة",60,4,4,0,".........oo...oo.....",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,0,0,0,0,0],0,0],["ميني رومي",0,0,0,0,".....................",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,0],["علب فايش حبة كاملة",117,5,6,0,"o..............ooooo.",[2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0],0,0],["فايش كيلو",2,0,1,0,"..................o..",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,0],["فايش",0,0,0,0,".....................",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,0]],"العصائر":[["رطب باللبن 250 مللي",136,87,19,6,"oxoxooxxo.o.ooooxoxoo",[5,1,10,5,6,6,4,10,4,0,6,0,4,2,5,1,4,3,4,3,4],10,3],["مانجا 250 مللي",273,258,18,15,"xxxxxoxxxxx.oxoxxx.x.",[8,12,25,8,17,16,17,41,10,15,8,0,13,8,11,10,10,19,0,10,0],11,2],["شوكولاتة باللبن 250 مللي",167,114,19,8,"ooxxxoxxoxo.oxooxo.oo",[3,8,12,8,7,4,8,6,4,9,4,0,4,5,6,5,5,2,0,10,4],11,3],["دوم باللبن 250 مللي",106,73,18,7,"oxo.xoxxo.x.ooooxoxoo",[2,3,6,0,5,4,4,3,1,0,4,0,13,6,6,5,4,5,1,1,0],8,3],["قهوة باللبن 250 مللي",178,117,19,9,"xooxooxxoxx.xxooxo.oo",[6,7,10,9,7,6,6,6,6,7,6,0,7,5,3,3,4,4,0,8,7],10,3]]},"tay":{"daily":[["10/11",142],["11/11",130],["12/11",99],["13/11",141],["14/11",49],["17/11",142],["18/11",0],["19/11",0],["20/11",0],["21/11",110],["22/11",22],["24/11",0],["26/11",87],["27/11",63],["28/11",34],["29/11",0],["01/12",8],["02/12",63],["03/12",0],["04/12",89],["05/12",26]],"secs":[["البيكري",506,12,13],["الألبان",421,16,11],["الكبات السبشيال",60,5,6],["العصائر",50,5,3],["القطع الإيطالي",47,6,6],["الساليزونات",39,5,9],["الكبسة",34,6,8],["القطع السبشيال",19,2,2],["أطباق الشرقي",6,3,1],["الشرقي — العجاين",6,1,1],["الاكلير",5,2,1],["التورت",4,2,2],["الجاتوه الكلاسيك",3,1,1],["السواريه",3,3,1],["الملفيه",2,2,1]],"top":[["قنبلة 6 أونز","الألبان",164,9],["دنش","البيكري",82,13],["باتيه رومي","البيكري",80,12],["كرواسون نوتيلا","البيكري",69,10],["باتيه رومي حبة كاملة","البيكري",65,9],["رز بسبوسة","الألبان",57,7],["باتيه دوبل","البيكري",56,12],["كرواسون نوتيلا حبة كاملة","البيكري",48,9],["رز فاكهة صغير","الألبان",39,6],["قنبلة 12 أونز","الألبان",38,8],["باتيه دوبل حبة كاملة","البيكري",36,9],["قرص ميكس جبن حبة كاملة","البيكري",23,6]],"tot":1205,"n":71,"days":15},"last":"05/12/2026"};
+const UNITS={"التورت::الكلاسيك": "القطعة", "التورت::الهاي كلاسيك": "القطعة", "التورت::السبشيال": "القطعة", "الجاتوه الكلاسيك::شوكليت": "استاند", "الجاتوه الكلاسيك::وايت": "استاند", "الجاتوه الكلاسيك::كراميل": "استاند", "القطع السبشيال::شوكليت كيك": "القطعة", "القطع السبشيال::كراميل": "القطعة", "القطع السبشيال::فري بلانش": "القطعة", "القطع السبشيال::مارس": "القطعة", "القطع الإيطالي::هاني كيك": "القطعة", "القطع الإيطالي::موس وايت": "القطعة", "القطع الإيطالي::هاني كيك نوتيلا": "القطعة", "القطع الإيطالي::رفايللو": "القطعة", "القطع الإيطالي::براونيز": "القطعة", "القطع الإيطالي::ميجادور": "القطعة", "القطع الإيطالي::كاريزما": "القطعة", "القطع الإيطالي::بيستاشيو": "القطعة", "القطع الإيطالي::الميلكانو": "القطعة", "السواريه::شوكليت": "سرفيز", "السواريه::كراميل": "سرفيز", "السواريه::فري بلانش": "سرفيز", "السواريه::لوتس": "سرفيز", "السواريه::هاني كيك": "سرفيز", "السواريه::هاني كيك نوتيلا": "سرفيز", "السواريه::رفايللو": "سرفيز", "السواريه::بينوت": "سرفيز", "السواريه::الميلكانو": "سرفيز", "الملفيه::ملفيه وايت": "القطعة", "الملفيه::ملفيه شوكليت": "القطعة", "الملفيه::ملفيه مربي": "القطعة", "الملفيه::ملفيه توت": "القطعة", "الملفيه::ملفيه لوتس": "القطعة", "الاكلير::اكلير وايت": "القطعة", "الاكلير::اكلير شوكليت": "القطعة", "الاكلير::اكلير كراميل": "القطعة", "الاكلير::اكلير مكسرات": "القطعة", "الاكلير::اكلير بلح": "القطعة", "الاكلير::اكلير فسدق": "القطعة", "الاكلير::اكلير لوتس": "القطعة", "التشيز كيك::شوكليت": "القطعة", "التشيز كيك::توت": "القطعة", "التشيز كيك::كراميل": "القطعة", "التشيز كيك::لوتس": "القطعة", "باقي الغربي::كرامبل": "صاج", "باقي الغربي::رطب شوكليت": "صاج", "باقي الغربي::رطب وايت": "صاج", "باقي الغربي::سابليه كراميل": "صاج", "باقي الغربي::سابليه وايت": "صاج", "باقي الغربي::سابليه شوكليت": "صاج", "باقي الغربي::كيك بوبس": "برنيكه", "الألبان::رز سادة": "عبوة", "الألبان::رز فرن": "عبوة", "الألبان::رز بسبوسة": "عبوة", "الألبان::رز مكسرات": "عبوة", "الألبان::قنبلة 6 أونز": "عبوة", "الألبان::قنبلة 12 أونز": "عبوة", "الألبان::رز فادج صغير": "عبوة", "الألبان::رز فادج كبير": "عبوة", "الألبان::رز فاكهة صغير": "عبوة", "الألبان::مهلبية مكسرات": "عبوة", "الألبان::عاشورة سادة": "عبوة", "الألبان::رز زبدة فول سوداني": "عبوة", "الألبان::رز هاني كيك": "عبوة", "الألبان::أم علي": "عبوة", "الألبان::رز فادج كراميل ص": "عبوة", "الألبان::رز فادج نوتيلا ك": "عبوة", "القشطوطة بالرز::قشطوطة نوتيلا": "عبوة", "القشطوطة بالرز::قشطوطة كراميل": "عبوة", "القشطوطة بالرز::قشطوطة لوتس": "عبوة", "القشطوطة بالرز::قشطوطة فاكهة": "عبوة", "القشطوطة بالرز::قشطوطة بيستاشيو": "عبوة", "القشطوطة بالرز::قشطوطة مكسرات": "عبوة", "القشطوطة بالرز::قشطوطة هاني كيك": "عبوة", "الكبسة::كبسة وايت": "عبوة", "الكبسة::كبسة نوتيلا": "عبوة", "الكبسة::كبسة كراميل": "عبوة", "الكبسة::كبسة لوتس": "عبوة", "الكبسة::كبسة بيستاشيو": "عبوة", "الكبسة::كبسة بينوت": "عبوة", "الكبسة::كبسة فسدق": "عبوة", "الكبات السبشيال::كنافة مانجا": "عبوة", "الكبات السبشيال::كنافة نوتيلا": "عبوة", "الكبات السبشيال::كنافة لوتس": "عبوة", "الكبات السبشيال::بروفيترول": "عبوة", "الكبات السبشيال::دسباسيتو": "عبوة", "البيكري::دنش": "القطعة", "البيكري::باتيه دوبل": "القطعة", "البيكري::باتيه رومي": "القطعة", "البيكري::كرواسون نوتيلا": "القطعة", "البيكري::قرص عجوة": "القطعة", "البيكري::قرص ميكس جبن": "القطعة", "البيكري::دنش حبة كاملة": "القطعة", "البيكري::باتيه دوبل حبة كاملة": "القطعة", "البيكري::باتيه رومي حبة كاملة": "القطعة", "البيكري::كرواسون نوتيلا حبة كاملة": "القطعة", "البيكري::قرص عجوة حبة كاملة": "القطعة", "البيكري::قرص ميكس جبن حبة كاملة": "القطعة", "الساليزونات::طبق ساليزون كبير": "طبق", "الساليزونات::طبق ساليزون صغير": "طبق", "الساليزونات::كاليزون": "القطعة", "الساليزونات::بيتزا بالقطعة": "القطعة", "الساليزونات::فيت بيتزا": "القطعة", "أطباق الشرقي::طبق 55": "القطعة", "أطباق الشرقي::طبق 110": "القطعة", "أطباق الشرقي::طبق 135": "القطعة", "أطباق الشرقي::طبق 200": "القطعة", "أطباق الشرقي::طبق 280": "القطعة", "أطباق الشرقي::طبق 320": "القطعة", "الشرقي — الكريمات::كنافة كريمة": "صاج", "الشرقي — الكريمات::بسبوسة كريمة": "صاج", "الشرقي — الكريمات::مدلعة": "صاج", "الشرقي — الكريمات::كنافة مانجا": "صاج", "الشرقي — الكريمات::رواني": "صنية", "الشرقي — الكريمات::كنافة مهلبية": "صنية", "الشرقي — الكريمات::لينزا": "صنية", "الشرقي — الكريمات::كنافة اساور كيندر": "سرفيز", "الشرقي — الكريمات::كنافة اساور نوتيلا": "سرفيز", "الشرقي — العجاين::شكلمة": "سرفيز", "الشرقي — العجاين::رموش": "سرفيز", "الشرقي — العجاين::حبيبة": "سرفيز", "الشرقي — العجاين::المخروطة": "صنية", "الشرقي — الجلاشات::جلاش بالقطعة حبة كاملة": "القطعة", "الشرقي — الجلاشات::سادة سوري": "سرفيز", "الشرقي — الجلاشات::حجاب": "سرفيز", "الشرقي — الجلاشات::نمورة": "صنية", "الشرقي — الجلاشات::جوز هند": "سرفيز", "الشرقي — الجلاشات::مشط": "سرفيز", "الشرقي — الجلاشات::نجمة": "سرفيز", "الشرقي — الجلاشات::جلاش اساور نوتيلا": "سرفيز", "الشرقي — الجلاشات::جلاش اساور كيندر": "سرفيز", "الشرقي — الجلاشات::جلاش اساور مكسرات": "سرفيز", "الشرقي — الجلاشات::عش الكناري مكسرات": "سرفيز", "الشرقي — البسبوسة::بسبوسة سادة": "صاج", "الشرقي — البسبوسة::بسبوسة مكسرات": "صاج", "الشرقي — البسبوسة::كنافة سادة صنية": "صاج", "الشرقي — البسبوسة::هريسة": "صنية", "الشرقي — البسبوسة::بسيمة": "صنية", "الشرقي — البسبوسة::بصمة مكسرات": "صنية", "الشرقي — البسبوسة::كنافة سادة صوابع": "سرفيز", "الشرقي — البسبوسة::بلح شام": "استاند", "النواشف::علب فايش": "علبة", "النواشف::بسكوت نشادر حبة كاملة": "عبوة", "النواشف::ميني رومي": "عبوة", "النواشف::علب فايش حبة كاملة": "علبة", "النواشف::فايش كيلو": "كيلو", "النواشف::فايش": "عبوة", "العصائر::رطب باللبن 250 مللي": "القطعة", "العصائر::مانجا 250 مللي": "القطعة", "العصائر::شوكولاتة باللبن 250 مللي": "القطعة", "العصائر::دوم باللبن 250 مللي": "القطعة", "العصائر::قهوة باللبن 250 مللي": "القطعة"};
+const STORE_KEY='east_branch_dash_v2';
+const $=s=>document.querySelector(s),f=n=>Math.round(n).toLocaleString('en-US'),tier=r=>r>=.8?'var(--g1)':r>=.6?'var(--g2)':r>=.4?'var(--y)':'var(--r)',RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const WD_NAMES=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const nz=s=>String(s||'').replace(/[\u064B-\u0652ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim().toLowerCase();
+
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function isoToDDMM(iso){const [y,m,d]=iso.split('-');return `${d}/${m}`}
+function isoToDMY(iso){const [y,m,d]=iso.split('-');return `${d}/${m}/${y}`}
+function getDayMeta(iso){
+  const [y,m,d]=iso.split('-').map(Number);
+  const dt=new Date(y,m-1,d);
+  const wd=WD_NAMES[dt.getDay()];
+  const tp=wd==='الخميس'?'خميس':wd==='الجمعة'?'جمعة':'عادي';
+  return {wd,tp};
+}
+
+let D=clone(BASE_D);
+let customDays={};
+
+function buildISODates(dObj){
+  let yr=2026, prevM=0;
+  return dObj.daily.map(x=>{
+    if(x[5])return x[5];
+    const [dd,mm]=x[0].split('/').map(Number);
+    if(prevM && mm<prevM) yr++;
+    prevM=mm;
+    return `${yr}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;
+  });
+}
+
+function loadSaved(){
+  try{
+    const raw=localStorage.getItem(STORE_KEY);
+    if(raw){
+      const parsed=JSON.parse(raw);
+      if(parsed && parsed.customDays) customDays=parsed.customDays;
+    }
+  }catch(e){}
+  rebuildFromBase();
+}
+
+function saveCustomDays(){
+  try{localStorage.setItem(STORE_KEY,JSON.stringify({customDays}))}catch(e){}
+}
+
+function rebuildFromBase(){
+  D=clone(BASE_D);
+  const baseISOs=buildISODates(D);
+  D.daily.forEach((x,i)=>{x[5]=baseISOs[i]});
+  const sortedISOs=Object.keys(customDays).sort();
+  sortedISOs.forEach(iso=>{
+    const rec=customDays[iso];
+    const {wd,tp}=getDayMeta(iso);
+    const ddmm=isoToDDMM(iso);
+    let dayAvail=0, daySold=0, dayTay=0;
+    let idx=D.daily.findIndex(x=>x[5]===iso);
+    const isUpdate = idx!==-1;
+    if(!isUpdate){
+      idx=D.daily.findIndex(x=>x[5]>iso);
+      if(idx===-1) idx=D.daily.length;
+      D.daily.splice(idx,0,[ddmm,wd,tp,0,0,iso]);
+      D.tay.daily.splice(idx,0,[ddmm,0]);
+      Object.values(D.items).forEach(arr=>arr.forEach(r=>{
+        r[5]=r[5].slice(0,idx)+'.'+r[5].slice(idx);
+        r[6].splice(idx,0,0);
+      }));
+    }
+    Object.entries(D.items).forEach(([sec,arr])=>{
+      arr.forEach(r=>{
+        const v=(rec.items[sec]&&rec.items[sec][r[0]])||[0,0,0,false];
+        const av=+v[0]||0, sl=+v[1]||0, ty=+v[2]||0, so=!!v[3]||(av>0&&sl>=av);
+        if(!isUpdate){
+          if(av>0||sl>0){
+            r[1]+=av; r[2]+=sl; r[3]+=1;
+            if(so) r[4]+=1;
+            const ch=so?'x':'o';
+            r[5]=r[5].slice(0,idx)+ch+r[5].slice(idx+1);
+            r[6][idx]=sl;
+          }
+          if(ty>0){r[7]=(r[7]||0)+ty; r[8]=(r[8]||0)+1;}
+        }else{
+          const oldSold=r[6][idx]||0, oldCh=r[5][idx];
+          const oldAvail=oldCh!=='.'?oldSold:0;
+          r[1]=Math.max(0,r[1]-oldAvail+av);
+          r[2]=Math.max(0,r[2]-oldSold+sl);
+          if(oldCh==='.'&&(av>0||sl>0)) r[3]+=1;
+          if(oldCh!=='.'&&av===0&&sl===0) r[3]=Math.max(0,r[3]-1);
+          if(oldCh==='x'&&!so) r[4]=Math.max(0,r[4]-1);
+          if(oldCh!=='x'&&so&&(av>0||sl>0)) r[4]+=1;
+          const ch=(av>0||sl>0)?(so?'x':'o'):'.';
+          r[5]=r[5].slice(0,idx)+ch+r[5].slice(idx+1);
+          r[6][idx]=sl;
+          if(ty>0){r[7]=(r[7]||0)+ty; r[8]=(r[8]||0)+1;}
+        }
+        dayAvail+=av; daySold+=sl; dayTay+=ty;
+      });
+    });
+    D.daily[idx][3]=dayAvail;
+    D.daily[idx][4]=daySold;
+    D.tay.daily[idx][1]=dayTay;
+  });
+  recomputeAggregates();
+}
+
+function recomputeAggregates(){
+  D.secs=Object.keys(D.items).map(sec=>{
+    const arr=D.items[sec];
+    const A=arr.reduce((a,r)=>a+r[1],0);
+    const S=arr.reduce((a,r)=>a+r[2],0);
+    const avD=arr.reduce((a,r)=>a+r[3],0);
+    const soD=arr.reduce((a,r)=>a+r[4],0);
+    return [sec,A,S,avD?Math.round(soD/avD*100):0];
+  });
+  const allItems=[];
+  Object.entries(D.items).forEach(([sec,arr])=>arr.forEach(r=>allItems.push([sec,r])));
+  D.stock=[...allItems].filter(x=>x[1][3]>=5&&x[1][4]>0)
+    .sort((a,b)=>(b[1][4]/b[1][3])-(a[1][4]/a[1][3])||b[1][4]-a[1][4])
+    .slice(0,10).map(x=>[x[1][0],x[0],x[1][4],x[1][3]]);
+  D.over=[...allItems].filter(x=>x[1][1]>=50&&(x[1][2]/x[1][1])<.4)
+    .sort((a,b)=>(b[1][1]-b[1][2])-(a[1][1]-a[1][2]))
+    .slice(0,8).map(x=>[x[1][0],x[0],x[1][1],x[1][2]]);
+  const avgByType=tp=>{const ds=D.daily.filter(d=>d[2]===tp);return ds.length?Math.round(ds.reduce((a,d)=>a+d[4],0)/ds.length):0};
+  const bestDay=D.daily.reduce((b,d)=>d[4]>b[1]?[d[0],d[4]]:b,['—',0]);
+  D.K={
+    normal:avgByType('عادي'),
+    thu:avgByType('خميس'),
+    fri:avgByType('جمعة'),
+    n50:allItems.filter(x=>x[1][3]>0&&x[1][4]/x[1][3]>=.5).length,
+    nitems:allItems.length,
+    best:bestDay
+  };
+  D.tay.tot=D.tay.daily.reduce((a,x)=>a+x[1],0);
+  D.tay.days=D.tay.daily.filter(x=>x[1]>0).length;
+  const taySecs=[];
+  Object.entries(D.items).forEach(([sec,arr])=>{
+    const sum=arr.reduce((a,r)=>a+(r[7]||0),0);
+    const cnt=arr.filter(r=>(r[7]||0)>0).length;
+    const mxD=Math.max(0,...arr.map(r=>r[8]||0));
+    if(sum>0) taySecs.push([sec,sum,cnt,mxD]);
+  });
+  taySecs.sort((a,b)=>b[1]-a[1]);
+  D.tay.secs=taySecs;
+  D.tay.top=[...allItems].filter(x=>(x[1][7]||0)>0).sort((a,b)=>b[1][7]-a[1][7]).slice(0,12).map(x=>[x[1][0],x[0],x[1][7],x[1][8]]);
+  D.tay.n=allItems.filter(x=>(x[1][7]||0)>0).length;
+  D.last=isoToDMY(D.daily[D.daily.length-1][5]);
+}
+
+let cur=D.secs[0][0],fk='s',fd=-1,ff=0,op=null,secMode=0;
+let cmpMode='sec',cmpSortKey='s2',cmpSortDir=-1;
+
+const rep=el=>{if(!el)return;el.classList.remove('go');void el.offsetWidth;el.classList.add('go')};
+const rt=r=>r[1]?r[2]/r[1]:0,strong=r=>rt(r)>=.8&&r[3]>=5,weak=r=>rt(r)<.4&&r[3]>=5&&r[2]>0,often=r=>r[3]&&r[4]/r[3]>=.5;
+
+function renderAll(){
+  const K=D.K;
+  const tot=D.daily.reduce((a,x)=>a+x[4],0),av=D.daily.reduce((a,x)=>a+x[3],0),pc=av?Math.round(tot/av*100):0;
+  const s7=D.daily.slice(-7).reduce((a,x)=>a+x[4],0),p7=D.daily.slice(-14,-7).reduce((a,x)=>a+x[4],0),l7=p7?Math.round((s7/p7-1)*100):0;
+  $('#chp').textContent=`${D.daily[0][0]} ← ${D.last} · ${D.daily.length} يوم · فرع الشرق`;
+  $('#kp').innerHTML=`<div class="k"><small>إجمالي المباع</small><b>${f(tot)}</b><em>مجموع ${D.daily.length} يوم · آخر 7 أيام <span class="tr">${l7>=0?'▲':'▼'} ${Math.abs(l7)}%</span></em></div>
+  <div class="k"><div class="ring" style="--v:${pc}"></div><small>نسبة البيع الكلية</small><b>${pc}%</b></div>
+  <div class="k"><small>الخميس مقابل العادي</small><b>×${K.normal?(K.thu/K.normal).toFixed(1):'—'}</b><em>${f(K.thu)} مقابل ${f(K.normal)}</em></div>
+  <div class="k"><small>بتخلص في نص الأيام</small><b>${K.n50}<span style="font-size:16px;opacity:.8"> من ${K.nitems}</span></b><em>${Math.round(K.n50/K.nitems*100)}% من الأصناف</em></div>
+  <div class="k"><small>وصل من طيبة</small><b>${f(D.tay.tot)}</b><em>في ${D.tay.days} يوم من ${D.daily.length}</em></div>
+  <div class="k"><small>أعلى يوم</small><b>${f(K.best[1])}</b><em>${K.best[0]}</em></div>`;
+
+  const mx=Math.max(1,...D.daily.map(x=>x[4]));
+  $('#bars').innerHTML=D.daily.map((x,i)=>`<button class="b" data-t="${x[2]}" data-i="${i}" style="--h:${x[4]/mx*88}%;--d:${Math.min(i*35,500)}ms"><i>${f(x[4])}</i><u></u></button>`).join('');
+  $('#lb').innerHTML=D.daily.map(x=>`<s>${x[0]}</s>`).join('');
+  $('#lg').innerHTML=[['var(--nor)','أيام عادية · متوسط '+f(K.normal)],['var(--thu)','الخميس · '+f(K.thu)],['var(--fri)','الجمعة · '+f(K.fri)]].map(a=>`<span style="--c:${a[0]}">${a[1]}</span>`).join('');
+  rep($('#bars'));
+
+  const WD=['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'],wa=WD.map(n=>{const x=D.daily.filter(d=>d[1]==n);return x.length?x.reduce((a,d)=>a+d[4],0)/x.length:null}),wm=Math.max(1,...wa.filter(v=>v!=null));
+  $('#wdb').innerHTML=wa.map((v,i)=>v==null?'<div title="مفيش أيام من اليوم ده في الفترة"><span>—</span><u style="--h:0"></u></div>':`<div><span>${f(v)}</span><u style="--h:${v/wm*80}%;${i==5?'background:var(--thu)':i==6?'background:var(--fri)':''}"></u></div>`).join('');
+  $('#wdl').innerHTML=WD.map(n=>`<s>${n}</s>`).join('');
+  rep($('#wdb'));
+
+  secs(secMode);
+  $('#st').innerHTML=D.stock.map((x,i)=>`<div class="it"><span class="no">${i+1}</span><div><strong>${x[0]}</strong><small>${x[1]}</small><div class="t"><i style="--w:${x[2]/x[3]*100}%;background:var(--r)"></i></div></div><em>${x[2]}/${x[3]}</em></div>`).join('');
+  $('#ov').innerHTML=D.over.map(x=>`<div class="ov"><strong>${x[0]}</strong><small>${x[1]}</small><div class="t"><i style="--w:${x[3]/x[2]*100}%"></i></div><p>باع <b style="color:var(--g1)">${f(x[3])}</b> من ${f(x[2])} · فاضل <b>${f(x[2]-x[3])}</b> (${Math.round(x[3]/x[2]*100)}%)</p></div>`).join('');
+  $('#nw').innerHTML='<tr><th>الصنف</th><th>أيام</th><th>المتوفر</th><th>المباع</th><th>أيام الخلاص</th></tr>'+D.new.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${f(x[2])}</td><td>${f(x[3])}</td><td><span class="pill${x[4]/x[1]<.4?' ok':''}">${x[4]} من ${x[1]}</span></td></tr>`).join('');
+  const mk=D.new.find(x=>x[0]=='المخروطة')||{4:8,1:9},o=D.over;
+  $('#dc').innerHTML=[['var(--r)','زوّد يدوي: '+D.stock.slice(0,4).map(x=>x[0]).join('، ')+' بتخلص تقريبًا كل يوم، والمستهدف المحسوب من مبيعاتها أقل من الطلب الحقيقي.'],
+  ['var(--thu)','قلل الكميات: '+o.slice(0,3).map(x=>x[0]).join('، ')+' — نسبة بيعها أقل من 40% وبتتراكم.'],
+  ['var(--g2)',`المخروطة خلصت ${mk[4]} من ${mk[1]} أيام، فارفع مستهدفها فوق 25.`],
+  ['var(--pm)','الخميس والجمعة حوالي مرة ونص الأيام العادية، فجهّز لهم من اليوم اللي قبلهم.']].map(a=>`<li style="--c:${a[0]}">${a[1]}</li>`).join('');
+
+  chips(); ex();
+  const T=D.tay,tmx=Math.max(...T.daily.map(x=>x[1]),1);
+  $('#tyk').innerHTML=[['إجمالي الوصل',f(T.tot)],['أصناف وصلت',T.n],['أيام فيها وصل',T.days+' من '+T.daily.length],['أكتر قسم',T.secs[0]?T.secs[0][0]:'—']].map(a=>`<div>${a[0]}<b style="font-size:${String(a[1]).length>9?15:20}px">${a[1]}</b></div>`).join('');
+  $('#tyb').innerHTML=T.daily.map((x,i)=>`<button class="b" style="--h:${x[1]/tmx*88}%;--d:${Math.min(i*35,500)}ms" title="${x[0]}: ${f(x[1])}"><i>${x[1]?f(x[1]):'—'}</i><u></u></button>`).join('');
+  $('#tyl').innerHTML=T.daily.map(x=>`<s>${x[0]}</s>`).join('');
+  $('#tyn').textContent='أيام من غير وصل طيبة مسجّل: '+(T.daily.filter(x=>!x[1]).map(x=>x[0]).join('، ')||'لا يوجد')+' — لو في وصل اتسجل تحت عنوان تاني مش بيتحسب هنا.';
+  $('#tys').innerHTML=T.secs.map(s=>`<div class="r"><span>${s[0]}</span><div class="t"><i style="--w:${s[1]/(T.secs[0]?T.secs[0][1]:1)*100}%;background:var(--ty)"></i></div><b>${f(s[1])}</b></div>`).join('');
+  $('#tyt').innerHTML=T.top.map((x,i)=>`<div class="it"><span class="no">${i+1}</span><div><strong>${x[0]}</strong><small>${x[1]}</small><div class="t"><i style="--w:${x[2]/(T.top[0]?T.top[0][2]:1)*100}%;background:var(--ty)"></i></div></div><em>${f(x[2])} · ${x[3]} يوم</em></div>`).join('');
+
+  initCmpControls();
+  renderCmp();
+  renderOrder();
+}
+
+function secs(m){
+  secMode=m;
+  const a=D.secs.map(s=>({n:s[0],v:m?s[3]/100:(s[1]?s[2]/s[1]:0)})).sort((a,b)=>b.v-a.v);
+  $('#sec').innerHTML=a.map(s=>`<div class="r lk" data-s="${s.n}"><span>${s.n}</span><div class="t"><i style="--w:${s.v*100}%;background:${m?'var(--r)':tier(s.v)};${m?'opacity:'+(.35+.65*s.v):''}"></i></div><b>${Math.round(s.v*100)}%</b></div>`).join('');
+  rep($('#sec'));
+}
+$('#sg').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#sg button').forEach(x=>x.classList.toggle('on',x===b));secs(+b.dataset.m)};
+$('#bars').onclick=e=>{const b=e.target.closest('.b');if(!b)return;document.querySelectorAll('.b.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');const x=D.daily[b.dataset.i];$('#tip').textContent=`${x[0]} ${x[1]} — مباع ${f(x[4])} من ${f(x[3])} (${x[3]?Math.round(x[4]/x[3]*100):0}%)`};
+
+const KF={t:r=>r[7]||0,n:r=>r[0],s:r=>r[2],q:rt,d:r=>r[3],o:r=>r[4],a:r=>r[3]?r[2]/r[3]:0};
+const sp=r=>{const dts=D.daily.map(x=>x[0]);const m=Math.max(1,...r[6]);return '<span class="sp">'+r[6].map((v,i)=>{const c=r[5][i];return `<i class="${c=='x'?'so':c=='.'?'na':''}" style="height:${c=='.'?8:Math.max(10,v/m*100)}%" title="${dts[i]}: ${c=='.'?'غير متوفر':v}"></i>`}).join('')+'</span>'};
+const pills=r=>{if(!r[2])return '<b class="pl z">ما اتباعش</b>';let o='';if(often(r))o+='<b class="pl r">بيخلص</b>';if(strong(r))o+='<b class="pl g">بيتسحب</b>';else if(weak(r))o+='<b class="pl w">ضعيف</b>';return o||'<b class="pl m">متوسط</b>'};
+function chips(){$('#ch').innerHTML=D.secs.map(s=>s[0]).map(n=>`<button class="${n==cur?'on':''}" data-s="${n}">${n}</button>`).join('')}
+const det=r=>{const dts=D.daily.map(x=>x[0]),v=r[6],m=Math.max(1,...v),z=r[5].split('').filter((c,i)=>c!='.'&&!v[i]).length,bi=v.indexOf(Math.max(...v));return `<tr class="dtl"><td colspan="9"><div class="dh"><span>أعلى يوم<b>${f(Math.max(...v))} (${dts[bi]||''})</b></span><span>أيام بدون مبيعات<b>${z}</b></span><span>خلصت<b>${r[4]} يوم</b></span><span>وصل طيبة<b>${r[7]?f(r[7])+' ('+r[8]+' يوم)':'—'}</b></span></div><div class="sc"><div class="db">${v.map((x,i)=>{const c=r[5][i];return `<span class="${c=='x'?'so':c=='.'?'na':''}" title="${dts[i]}: ${c=='.'?'غير متوفر':x}">${c=='.'?'':'<i style="font-style:normal">'+x+'</i>'}<u style="height:${c=='.'?4:Math.max(4,x/m*70)}px"></u></span>`}).join('')}</div><div class="lb">${dts.map(d=>`<s>${d.slice(0,5)}</s>`).join('')}</div></div></td></tr>`};
+function ex(){
+  const dts=D.daily.map(x=>x[0]),all=D.items[cur]||[],A=all.reduce((a,r)=>a+r[1],0),S=all.reduce((a,r)=>a+r[2],0),act=all.filter(r=>r[2]>0);
+  $('#ek').innerHTML=[['الأصناف',act.length+' من '+all.length],['المباع',f(S)],['نسبة البيع',A?Math.round(S/A*100)+'%':'—'],['بتتسحب',all.filter(strong).length],['بتخلص',all.filter(often).length],['ضعيفة',all.filter(weak).length],['وصل طيبة',f(all.reduce((a,r)=>a+(r[7]||0),0))]].map(a=>`<div>${a[0]}<b>${a[1]}</b></div>`).join('');
+  const top=[...act].sort((a,b)=>b[2]-a[2]).slice(0,3),low=act.filter(r=>r[3]>=5).sort((a,b)=>rt(a)-rt(b)).slice(0,3);
+  $('#ex2').innerHTML=`<div class="lst"><h3>الأكتر سحبًا</h3>${top.map(r=>`<div>${r[0]}<span>${f(r[2])} · ${Math.round(rt(r)*100)}%</span></div>`).join('')||'—'}</div><div class="lst"><h3>الأضعف (نسبة البيع)</h3>${low.map(r=>`<div>${r[0]}<span>${Math.round(rt(r)*100)}% · فاضل ${f(r[1]-r[2])}</span></div>`).join('')||'—'}</div>`;
+  const rows=all.filter(r=>[1,rt(r)>=.8&&r[3]>=5,often(r),weak(r)][ff==0?0:ff]||ff==0).sort((a,b)=>{const x=KF[fk](a),y=KF[fk](b);return(x>y?1:x<y?-1:0)*fd});
+  const th=(k,t)=>`<th data-k="${k}" class="${k==fk?'on':''}">${t}${k==fk?(fd>0?' ▲':' ▼'):''}</th>`;
+  $('#tb').innerHTML='<tr>'+th('n','الصنف')+th('s','المباع')+th('q','نسبة البيع')+th('d','أيام التوفر')+th('o','أيام الخلاص')+th('t','وصل طيبة')+th('a','متوسط/يوم')+'<th>مبيعات يوم بيوم</th><th>الحالة</th></tr>'+(rows.map(r=>`<tr class="rw${op==r[0]?' op':''}" data-n="${r[0]}"><td>${r[0]}</td><td>${f(r[2])}<span style="color:var(--mu)"> / ${f(r[1])}</span></td><td>${Math.round(rt(r)*100)}%<span class="rb"><i style="width:${rt(r)*100}%;background:${tier(rt(r))}"></i></span></td><td>${r[3]} / ${dts.length}</td><td>${r[4]}</td><td>${r[7]?f(r[7])+'<span style="color:var(--mu)"> · '+r[8]+' يوم</span>':'—'}</td><td>${(KF.a(r)).toFixed(1)}</td><td>${sp(r)}</td><td>${pills(r)}</td></tr>${op==r[0]?det(r):''}`).join('')||'<tr><td colspan="9" style="text-align:center;color:var(--mu)">مفيش أصناف بالفلتر ده</td></tr>');
+}
+$('#ch').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.s;op=null;chips();ex()}};
+$('#fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;ff=+b.dataset.f;document.querySelectorAll('#fl button').forEach(x=>x.classList.toggle('on',x===b));ex()};
+$('#tb').onclick=e=>{const rw=e.target.closest('tr.rw');if(rw){op=op==rw.dataset.n?null:rw.dataset.n;ex();return}const h=e.target.closest('th');if(!h||!h.dataset.k)return;fd=fk==h.dataset.k?-fd:-1;fk=h.dataset.k;ex()};
+$('#sec').onclick=e=>{const r=e.target.closest('.lk');if(r){cur=r.dataset.s;op=null;chips();ex();$('#exp').scrollIntoView({behavior:RM?'auto':'smooth'})}};
+$('#q').oninput=e=>{
+  const flat=[];Object.entries(D.items).forEach(([s,a])=>a.forEach(r=>flat.push([s,r,nz(r[0])])));
+  const q=nz(e.target.value.trim());if(!q){$('#qr').innerHTML='';return}
+  const m=flat.filter(x=>x[2].includes(q)).slice(0,8);
+  $('#qr').innerHTML=m.map(x=>`<button data-sec="${x[0]}" data-nm="${x[1][0]}"><span>${x[1][0]} <small>· ${x[0]}</small></span><small>${f(x[1][2])} · ${Math.round(rt(x[1])*100)}% · ${x[1][3]} يوم</small></button>`).join('')||'<small>مفيش نتيجة</small>';
+};
+$('#qr').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.sec;op=b.dataset.nm;ff=0;document.querySelectorAll('#fl button').forEach(y=>y.classList.toggle('on',y.dataset.f=='0'));chips();ex();$('#qr').innerHTML='';$('#q').value='';(document.querySelector('#tb tr.op')||$('#tb')).scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})};
+
+/* ============== PERIOD COMPARISON (#cmp) ============== */
+function initCmpControls(){
+  const minISO=D.daily[0][5], maxISO=D.daily[D.daily.length-1][5];
+  ['c1f','c1t','c2f','c2t'].forEach(id=>{const el=$('#'+id);el.min=minISO;el.max=maxISO});
+  if(!$('#c1f').dataset.init){
+    applyPreset('last7');
+    $('#c1f').dataset.init='1';
+  }else if($('#cmp-presets .on')?.dataset.p==='last7'){
+    applyPreset('last7');
+  }
+  const prevSec=$('#cmp-sec').value||'ALL';
+  $('#cmp-sec').innerHTML='<option value="ALL">كل الأقسام</option>'+D.secs.map(s=>`<option value="${s[0]}">${s[0]}</option>`).join('');
+  $('#cmp-sec').value=prevSec;
+}
+function applyPreset(p){
+  const n=D.daily.length, isos=D.daily.map(d=>d[5]);
+  if(p==='last7'){
+    const s2=Math.max(0,n-7), e2=n-1;
+    const e1=Math.max(0,s2-1), s1=Math.max(0,e1-6);
+    $('#c1f').value=isos[s1]; $('#c1t').value=isos[e1];
+    $('#c2f').value=isos[s2]; $('#c2t').value=isos[e2];
+  }else if(p==='half'){
+    const mid=Math.floor(n/2);
+    $('#c1f').value=isos[0]; $('#c1t').value=isos[Math.max(0,mid-1)];
+    $('#c2f').value=isos[mid]; $('#c2t').value=isos[n-1];
+  }else if(p==='ends'){
+    $('#c1f').value=isos[0]; $('#c1t').value=isos[Math.min(n-1,6)];
+    $('#c2f').value=isos[Math.max(0,n-7)]; $('#c2t').value=isos[n-1];
+  }
+}
+$('#cmp-presets').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#cmp-presets button').forEach(x=>x.classList.toggle('on',x===b));
+  applyPreset(b.dataset.p); renderCmp();
+};
+['c1f','c1t','c2f','c2t','cmp-sec'].forEach(id=>$('#'+id).onchange=()=>{
+  if(id!=='cmp-sec') document.querySelectorAll('#cmp-presets button').forEach(x=>x.classList.remove('on'));
+  renderCmp();
+});
+$('#cmp-mode').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  cmpMode=b.dataset.m;
+  document.querySelectorAll('#cmp-mode button').forEach(x=>x.classList.toggle('on',x===b));
+  $('#cmp-q').style.display=cmpMode==='item'?'block':'none';
+  renderCmp();
+};
+$('#cmp-q').oninput=()=>renderCmp();
+$('#cmp-tb').onclick=e=>{
+  const th=e.target.closest('th');if(!th||!th.dataset.k)return;
+  cmpSortDir=cmpSortKey===th.dataset.k?-cmpSortDir:-1;
+  cmpSortKey=th.dataset.k; renderCmp();
+};
+
+function getRangeIndices(fromISO,toISO){
+  if(!fromISO||!toISO)return [];
+  const a=fromISO<=toISO?fromISO:toISO, b=fromISO<=toISO?toISO:fromISO;
+  const idxs=[];
+  D.daily.forEach((d,i)=>{if(d[5]>=a&&d[5]<=b)idxs.push(i)});
+  return idxs;
+}
+function diffBadge(v1,v2,suffix=''){
+  const diff=v2-v1;
+  if(!v1&&!v2)return '<span class="chg eq">—</span>';
+  const pct=v1?Math.round((v2/v1-1)*100):100;
+  const cls=diff>0?'up':diff<0?'dn':'eq';
+  const arrow=diff>0?'▲':diff<0?'▼':'•';
+  return `<span class="chg ${cls}">${arrow} ${diff>0?'+':''}${f(diff)}${suffix} (${diff>=0?'+':''}${pct}%)</span>`;
+}
+function renderCmp(){
+  const idx1=getRangeIndices($('#c1f').value,$('#c1t').value);
+  const idx2=getRangeIndices($('#c2f').value,$('#c2t').value);
+  const secFilter=$('#cmp-sec').value||'ALL';
+  if(!idx1.length||!idx2.length){
+    $('#cmp-kpis').innerHTML='<div class="ck" style="grid-column:1/-1">اختار تواريخ فيها أيام مسجلة في الفترتين لعرض المقارنة.</div>';
+    $('#cmp-bars').innerHTML=''; $('#cmp-tb').innerHTML=''; return;
+  }
+  const sumPeriod=(idxs)=>{
+    let sold=0, avail=0, tay=0, soCount=0;
+    if(secFilter==='ALL'){
+      idxs.forEach(i=>{avail+=D.daily[i][3]; sold+=D.daily[i][4]; tay+=(D.tay.daily[i]?D.tay.daily[i][1]:0)});
+      Object.values(D.items).forEach(arr=>arr.forEach(r=>idxs.forEach(i=>{if(r[5][i]==='x')soCount++})));
+    }else{
+      (D.items[secFilter]||[]).forEach(r=>idxs.forEach(i=>{
+        sold+=(r[6][i]||0);
+        if(r[5][i]==='x') soCount++;
+      }));
+    }
+    return {days:idxs.length,sold,avail,avg:idxs.length?sold/idxs.length:0,rate:avail?sold/avail*100:0,tay,soCount};
+  };
+  const p1=sumPeriod(idx1), p2=sumPeriod(idx2);
+  const kpiCards=[
+    {lbl:`إجمالي المباع (${p1.days} يوم ← ${p2.days} يوم)`,v1:f(p1.sold),v2:f(p2.sold),badge:diffBadge(p1.sold,p2.sold)},
+    {lbl:'متوسط البيع اليومي',v1:f(p1.avg),v2:f(p2.avg),badge:diffBadge(p1.avg,p2.avg)},
+    secFilter==='ALL'
+      ?{lbl:'نسبة البيع من المتوفر',v1:Math.round(p1.rate)+'%',v2:Math.round(p2.rate)+'%',badge:`<span class="chg ${p2.rate-p1.rate>0?'up':p2.rate-p1.rate<0?'dn':'eq'}">${p2.rate>=p1.rate?'▲ +':'▼ '}${Math.round(p2.rate-p1.rate)} نقطة</span>`}
+      :{lbl:'حالات نفاد الأصناف',v1:p1.soCount+' مرة',v2:p2.soCount+' مرة',badge:diffBadge(p1.soCount,p2.soCount)},
+    secFilter==='ALL'
+      ?{lbl:'وصل من طيبة',v1:f(p1.tay),v2:f(p2.tay),badge:diffBadge(p1.tay,p2.tay)}
+      :{lbl:'إجمالي حالات النفاد',v1:p1.soCount,v2:p2.soCount,badge:diffBadge(p1.soCount,p2.soCount)}
+  ];
+  $('#cmp-kpis').innerHTML=kpiCards.map(c=>`<div class="ck"><small>${c.lbl}</small><div class="vals"><b>${c.v1}</b><span style="color:var(--mu)">←</span><span class="v2">${c.v2}</span></div>${c.badge}</div>`).join('');
+
+  let rows=[];
+  const q=nz($('#cmp-q').value);
+  if(cmpMode==='sec'){
+    const targetSecs=secFilter==='ALL'?D.secs.map(s=>s[0]):[secFilter];
+    rows=targetSecs.map(sec=>{
+      let s1=0,s2=0,o1=0,o2=0;
+      (D.items[sec]||[]).forEach(r=>{
+        idx1.forEach(i=>{s1+=(r[6][i]||0);if(r[5][i]==='x')o1++});
+        idx2.forEach(i=>{s2+=(r[6][i]||0);if(r[5][i]==='x')o2++});
+      });
+      return {name:sec,sec,s1,s2,a1:s1/idx1.length,a2:s2/idx2.length,o1,o2,diff:s2-s1,pct:s1?((s2/s1-1)*100):(s2?100:0)};
+    });
+  }else{
+    const targetSecs=secFilter==='ALL'?D.secs.map(s=>s[0]):[secFilter];
+    targetSecs.forEach(sec=>{
+      (D.items[sec]||[]).forEach(r=>{
+        if(q && !nz(r[0]).includes(q) && !nz(sec).includes(q)) return;
+        let s1=0,s2=0,o1=0,o2=0;
+        idx1.forEach(i=>{s1+=(r[6][i]||0);if(r[5][i]==='x')o1++});
+        idx2.forEach(i=>{s2+=(r[6][i]||0);if(r[5][i]==='x')o2++});
+        if(!s1&&!s2)return;
+        rows.push({name:r[0],sec,s1,s2,a1:s1/idx1.length,a2:s2/idx2.length,o1,o2,diff:s2-s1,pct:s1?((s2/s1-1)*100):(s2?100:0)});
+      });
+    });
+  }
+
+  const barRows=[...rows].sort((a,b)=>Math.max(b.s1,b.s2)-Math.max(a.s1,a.s2)).slice(0,10);
+  const mxB=Math.max(1,...barRows.flatMap(r=>[r.s1,r.s2]));
+  $('#cmp-bars').innerHTML=`<div class="lg" style="margin:0 0 8px"><span style="--c:var(--pm)">الفترة الأولى (أ)</span><span style="--c:var(--ty)">الفترة الثانية (ب)</span></div>`+barRows.map(r=>`
+    <div class="cmp-bar-row">
+      <span>${r.name}</span>
+      <div class="cmp-dual">
+        <div class="t"><i style="width:${r.s1/mxB*100}%;background:var(--pm)"></i></div>
+        <div class="t"><i style="width:${r.s2/mxB*100}%;background:var(--ty)"></i></div>
+      </div>
+      <div class="cmp-nums"><b>${f(r.s1)}</b> / <b style="color:var(--ty)">${f(r.s2)}</b></div>
+    </div>`).join('');
+
+  rows.sort((a,b)=>{const x=a[cmpSortKey],y=b[cmpSortKey];return (x>y?1:x<y?-1:0)*cmpSortDir});
+  const th=(k,t)=>`<th data-k="${k}" class="${k===cmpSortKey?'on':''}">${t}${k===cmpSortKey?(cmpSortDir>0?' ▲':' ▼'):''}</th>`;
+  $('#cmp-tb').innerHTML='<tr>'+th('name',cmpMode==='sec'?'القسم':'الصنف')+th('s1','مباع (أ)')+th('s2','مباع (ب)')+th('diff','الفرق')+th('pct','التغيير %')+th('a1','متوسط/يوم (أ)')+th('a2','متوسط/يوم (ب)')+th('o2','نفاد (أ←ب)')+'</tr>'+(
+    rows.map(r=>{
+      const cls=r.diff>0?'up':r.diff<0?'dn':'eq';
+      return `<tr><td>${r.name}${cmpMode==='item'&&secFilter==='ALL'?` <small style="color:var(--mu);font-weight:400">· ${r.sec}</small>`:''}</td><td>${f(r.s1)}</td><td style="color:var(--ty);font-weight:700">${f(r.s2)}</td><td><span class="chg ${cls}">${r.diff>0?'+':''}${f(r.diff)}</span></td><td><span class="chg ${cls}">${r.pct>0?'+':''}${Math.round(r.pct)}%</span></td><td>${r.a1.toFixed(1)}</td><td>${r.a2.toFixed(1)}</td><td>${r.o1} ← ${r.o2}</td></tr>`;
+    }).join('')||'<tr><td colspan="8" style="text-align:center;color:var(--mu)">مفيش بيانات مطابقة</td></tr>'
+  );
+}
+
+/* ============== OFFLINE PURE-JS XLSX PARSER ============== */
+async function readZipEntries(buf){
+  const u8=new Uint8Array(buf), dv=new DataView(buf);
+  let eocd=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-65558);i--){
+    if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}
+  }
+  if(eocd<0) throw new Error('الملف مش بصيغة Excel (.xlsx) صحيحة');
+  const cdOff=dv.getUint32(eocd+16,true), cdLen=dv.getUint32(eocd+12,true);
+  const dec=new TextDecoder('utf-8');
+  const entries={};
+  let p=cdOff;
+  while(p<cdOff+cdLen){
+    if(dv.getUint32(p,true)!==0x02014b50) break;
+    const method=dv.getUint16(p+10,true);
+    const compSize=dv.getUint32(p+20,true);
+    const nameLen=dv.getUint16(p+28,true);
+    const extLen=dv.getUint16(p+30,true);
+    const cmtLen=dv.getUint16(p+32,true);
+    const lfhOff=dv.getUint32(p+42,true);
+    const name=dec.decode(u8.subarray(p+46,p+46+nameLen));
+    entries[name]={method,compSize,lfhOff};
+    p+=46+nameLen+extLen+cmtLen;
+  }
+  async function getText(name){
+    const e=entries[name]; if(!e) return null;
+    const lo=e.lfhOff;
+    const fnL=dv.getUint16(lo+26,true), exL=dv.getUint16(lo+28,true);
+    const dataStart=lo+30+fnL+exL;
+    const slice=u8.subarray(dataStart,dataStart+e.compSize);
+    if(e.method===0) return dec.decode(slice);
+    if(e.method===8){
+      if(typeof DecompressionStream==='undefined') throw new Error('المتصفح لا يدعم فك ضغط .xlsx محلياً');
+      const ds=new DecompressionStream('deflate-raw');
+      const ab=await new Response(new Blob([slice]).stream().pipeThrough(ds)).arrayBuffer();
+      return dec.decode(new Uint8Array(ab));
+    }
+    throw new Error('طريقة ضغط غير مدعومة في الملف');
+  }
+  return {entries,getText};
+}
+function colLettersToIdx(ref){
+  const m=/^([A-Z]+)/i.exec(ref||'');
+  if(!m)return -1;
+  let idx=0; const s=m[1].toUpperCase();
+  for(let i=0;i<s.length;i++) idx=idx*26+(s.charCodeAt(i)-64);
+  return idx-1;
+}
+async function parseXLSX(buf){
+  const zip=await readZipEntries(buf);
+  const dp=new DOMParser();
+  let shared=[];
+  const ssXml=await zip.getText('xl/sharedStrings.xml');
+  if(ssXml){
+    const doc=dp.parseFromString(ssXml,'application/xml');
+    shared=[...doc.getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join(''));
+  }
+  // Map sheet file paths to their real Excel tab names
+  const pathToTitle={};
+  const wbXml=await zip.getText('xl/workbook.xml');
+  const relsXml=await zip.getText('xl/_rels/workbook.xml.rels');
+  if(wbXml && relsXml){
+    const relDoc=dp.parseFromString(relsXml,'application/xml');
+    const ridToTarget={};
+    [...relDoc.getElementsByTagName('Relationship')].forEach(el=>{
+      const id=el.getAttribute('Id'), tg=el.getAttribute('Target')||'';
+      const norm=tg.startsWith('/')?tg.slice(1):(tg.startsWith('xl/')?tg:'xl/'+tg);
+      if(id) ridToTarget[id]=norm;
+    });
+    const wbDoc=dp.parseFromString(wbXml,'application/xml');
+    [...wbDoc.getElementsByTagName('sheet')].forEach(el=>{
+      const name=el.getAttribute('name')||'';
+      const rid=el.getAttribute('r:id')||el.getAttribute('id')||'';
+      if(ridToTarget[rid]) pathToTitle[ridToTarget[rid]]=name;
+    });
+  }
+  const sheetFiles=Object.keys(zip.entries).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/i.test(n)).sort();
+  if(!sheetFiles.length) throw new Error('مفيش ورق عمل جوه ملف الإكسيل');
+  const sheets=[];
+  for(const sPath of sheetFiles){
+    const xml=await zip.getText(sPath);
+    const doc=dp.parseFromString(xml,'application/xml');
+    const rows=[];
+    [...doc.getElementsByTagName('row')].forEach(rEl=>{
+      const row=[];
+      [...rEl.getElementsByTagName('c')].forEach(cEl=>{
+        const ref=cEl.getAttribute('r');
+        const ci=ref?colLettersToIdx(ref):row.length;
+        const t=cEl.getAttribute('t');
+        let val='';
+        if(t==='s'){
+          const vEl=cEl.getElementsByTagName('v')[0];
+          val=vEl?(shared[+vEl.textContent]??''):'';
+        }else if(t==='inlineStr'){
+          val=[...cEl.getElementsByTagName('t')].map(x=>x.textContent).join('');
+        }else{
+          const vEl=cEl.getElementsByTagName('v')[0];
+          val=vEl?vEl.textContent:'';
+        }
+        row[ci]=val;
+      });
+      if(row.some(x=>x!==undefined&&String(x).trim()!=='')) rows.push(row);
+    });
+    sheets.push({title:pathToTitle[sPath]||sPath, rows});
+  }
+  return sheets;
+}
+
+function excelSerialToISO(n){
+  if(typeof n!=='number'||n<40000||n>60000) return null;
+  const dt=new Date(Math.round((n-25569)*86400*1000));
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth()+1).padStart(2,'0')}-${String(dt.getUTCDate()).padStart(2,'0')}`;
+}
+function detectDateInText(str){
+  const m1=/(202\d)[\/-](\d{1,2})[\/-](\d{1,2})/.exec(str);
+  if(m1) return `${m1[1]}-${m1[2].padStart(2,'0')}-${m1[3].padStart(2,'0')}`;
+  const m2=/(\d{1,2})[\/-](\d{1,2})[\/-](202\d)/.exec(str);
+  if(m2) return `${m2[3]}-${m2[2].padStart(2,'0')}-${m2[1].padStart(2,'0')}`;
+  return null;
+}
+
+function matchRowsToItems(input){
+  resetDraft('empty');
+  const sheets=Array.isArray(input)&&input.length&&input[0]&&'rows' in input[0]?input:[{title:'sheet',rows:input}];
+  // Build global map and per-section map for exact disambiguation
+  const map={}, secMap={}, secNameMap={};
+  Object.entries(D.items).forEach(([sec,arr])=>{
+    const nSec=nz(sec);
+    secNameMap[nSec]=sec;
+    secMap[nSec]={};
+    arr.forEach(r=>{
+      const nr=nz(r[0]);
+      secMap[nSec][nr]=[sec,r[0]];
+      if(!map[nr]) map[nr]=[sec,r[0]];
+    });
+  });
+
+  // Prefer 'الجرد اليومي' first if present
+  const ordered=[...sheets].sort((a,b)=>{
+    const sa=nz(a.title).includes('الجرد اليومي')?0:1;
+    const sb=nz(b.title).includes('الجرد اليومي')?0:1;
+    return sa-sb;
+  });
+
+  const matchedSet=new Set();
+  let hasAnyHeaders=false, detectedDate=null;
+  const readSheets=[];
+
+  for(const sh of ordered){
+    const shTitle=nz(sh.title);
+    // Skip helper/unit sheets if we already matched items from الجرد اليومي
+    if(matchedSet.size>0 && (shTitle.includes('بيانات')||shTitle.includes('وحدات')||shTitle.includes('ملخص'))) continue;
+    const rows=sh.rows||[];
+    if(!rows.length) continue;
+
+    let colName=-1, colAvail=-1, colSold=-1, tayCols=[], hasHeader=false, curSec='';
+    let sheetHits=0;
+
+    for(let r=0;r<rows.length;r++){
+      const row=rows[r]||[];
+      // Check for date in top rows
+      if(!detectedDate && r<5){
+        for(let c=0;c<row.length;c++){
+          const s=nz(row[c]);
+          if(s.includes('تاريخ')){
+            for(let k=c+1;k<Math.min(row.length,c+4);k++){
+              const v=row[k];
+              if(v!==undefined&&v!==''){
+                const iso=excelSerialToISO(+v)||detectDateInText(String(v));
+                if(iso){detectedDate=iso;break}
+              }
+            }
+          }
+        }
+      }
+
+      // Check if this row is a header row (can repeat per section!)
+      let cn=-1,ca=-1,cs=-1,tc=[];
+      row.forEach((cell,ci)=>{
+        const s=nz(cell);
+        if(!s)return;
+        if(cn<0&&(s==='الصنف'||s==='اسم الصنف'||s==='صنف'||s.includes('الصنف')||s==='item')) cn=ci;
+        if(ca<0&&(s.includes('متوفر')||s.includes('المتاح')||s.includes('رصيد')||s.includes('اجمالي الكميه')||s==='كميه'||s==='الكميه')) ca=ci;
+        if(cs<0&&(s.includes('مباع')||s.includes('مبيعات')||s==='بيع'||s==='البيع'||s.includes('الذروه'))) cs=ci;
+        if(s.includes('طيب')) tc.push(ci);
+      });
+      if(cn>=0&&(ca>=0||cs>=0||tc.length>0)){
+        colName=cn; colAvail=ca; colSold=cs; tayCols=tc; hasHeader=true; hasAnyHeaders=true;
+        continue;
+      }
+
+      // Check if this row is a section title row
+      const nonEmpty=row.map(x=>nz(x)).filter(Boolean);
+      if(nonEmpty.length===1 && secNameMap[nonEmpty[0]]){
+        curSec=nonEmpty[0];
+        continue;
+      }
+
+      // Data row
+      let hit=null;
+      if(colName>=0 && row[colName]!==undefined && String(row[colName]).trim()!==''){
+        const key=nz(row[colName]);
+        hit=(curSec&&secMap[curSec]&&secMap[curSec][key])||map[key];
+      }else if(!hasHeader){
+        for(let c=0;c<row.length;c++){
+          const h=map[nz(row[c])];
+          if(h){hit=h;colName=c;break}
+        }
+      }
+      if(!hit) continue;
+
+      let av=0, sl=0, ty=0;
+      if(hasHeader){
+        if(colAvail>=0){const v=parseFloat(row[colAvail]);if(!isNaN(v))av=v}
+        if(colSold>=0){const v=parseFloat(row[colSold]);if(!isNaN(v))sl=v}
+        if(tayCols.length){
+          tayCols.forEach(tci=>{const v=parseFloat(row[tci]);if(!isNaN(v))ty+=v});
+        }
+      }else{
+        const nums=row.slice(colName+1).map(v=>parseFloat(v)).filter(v=>!isNaN(v));
+        av=nums[0]||0; sl=nums[1]||0; ty=nums[2]||0;
+      }
+      draftItems[hit[0]][hit[1]]=[av,sl,ty,av>0&&sl>=av];
+      matchedSet.add(hit[0]+'::'+hit[1]);
+      sheetHits++;
+    }
+    if(sheetHits>0) readSheets.push(sh.title);
+  }
+  return {matched:matchedSet.size,hasHeaders:hasAnyHeaders,sheets:readSheets,detectedDate};
+}
+
+/* ============== ADD DAILY REPORT MODAL (#md) ============== */
+let draftItems={};
+function nextDayISO(lastISO){
+  const [y,m,d]=lastISO.split('-').map(Number);
+  const dt=new Date(y,m-1,d+1);
+  return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+}
+function resetDraft(mode='empty'){
+  draftItems={};
+  const n=D.daily.length, s7=Math.max(0,n-7);
+  Object.entries(D.items).forEach(([sec,arr])=>{
+    draftItems[sec]={};
+    arr.forEach(r=>{
+      if(mode==='last'){
+        const lastSold=r[6][n-1]||0;
+        const lastAvail=r[5][n-1]==='.'?0:Math.max(lastSold, Math.round(r[1]/Math.max(1,r[3])));
+        draftItems[sec][r[0]]=[lastAvail,lastSold,0,r[5][n-1]==='x'];
+      }else if(mode==='avg'){
+        const sl7=r[6].slice(s7);
+        const avgS=Math.round(sl7.reduce((a,v)=>a+v,0)/sl7.length);
+        const avgA=r[3]?Math.max(avgS,Math.round(r[1]/r[3])):avgS;
+        draftItems[sec][r[0]]=[avgA,avgS,0,false];
+      }else{
+        draftItems[sec][r[0]]=[0,0,0,false];
+      }
+    });
+  });
+}
+
+/* ============== NEXT-DAY ORDER CALCULATOR (#ord) ============== */
+let ordCustom={}; // sec::name -> qty
+
+function getTomorrowMeta(){
+  const maxISO=D.daily[D.daily.length-1][5];
+  const [y,m,d]=maxISO.split('-').map(Number);
+  const dt=new Date(y,m-1,d+1);
+  const wd=WD_NAMES[dt.getDay()];
+  const tp=wd==='الخميس'?'خميس':wd==='الجمعة'?'جمعة':'عادي';
+  return {wd,tp,iso:`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`};
+}
+
+function buildOrderRows(){
+  const selType=$('#ord-type').value;
+  const tm=getTomorrowMeta();
+  const targetType=selType==='auto'?tm.tp:selType;
+  const mult=targetType==='خميس'?(D.K.normal?D.K.thu/D.K.normal:1.5):(targetType==='جمعة'?(D.K.normal?D.K.fri/D.K.normal:1.45):1);
+
+  const n=D.daily.length;
+  const typeIdxs=[];
+  D.daily.forEach((d,i)=>{if(d[2]===targetType) typeIdxs.push(i)});
+
+  const rows=[];
+  Object.entries(D.items).forEach(([sec,arr])=>{
+    arr.forEach(r=>{
+      if(r[3]===0 && r[2]===0) return;
+      const avgAll=r[3]?r[2]/r[3]:0;
+      // Weighted average: prefer same-day-type average if available (>=2 days), else overall * mult
+      let sameCnt=0, sameSum=0;
+      typeIdxs.forEach(i=>{if(r[5][i]!=='.'){sameCnt++; sameSum+=(r[6][i]||0)}});
+      const baseAvg=sameCnt>=2?(sameSum/sameCnt):(avgAll*mult);
+
+      // Recent 5 available days stockout rate
+      let recAvail=0, recSO=0;
+      for(let i=n-1;i>=0&&recAvail<5;i--){
+        if(r[5][i]!=='.'){recAvail++; if(r[5][i]==='x') recSO++}
+      }
+      const rate=rt(r);
+      const soRatio=r[3]?r[4]/r[3]:0;
+      const adjMode=$('#ord-adj-mode')?.value||'auto';
+      const customPct=parseFloat($('#ord-adj-pct')?.value)||0;
+      let adj=1, tag='متوازن', tagCls='ok';
+      if(adjMode==='custom'){
+        adj=Math.max(0,1+customPct/100);
+        tag=customPct>0?`مخصص +${customPct}%`:(customPct<0?`مخصص ${customPct}%`:'بدون زيادة (0%)');
+        tagCls=customPct>0?'up':(customPct<0?'dn':'ok');
+      }else{
+        if(soRatio>=0.5 || (recAvail>=3 && recSO>=3)){
+          adj=1.25; tag='زود +25% · بيخلص'; tagCls='up';
+        }else if(rate<0.4 && r[3]>=5){
+          adj=0.8; tag='قلل -20% · راكد'; tagCls='dn';
+        }else if(rate>=0.85 && r[3]>=5){
+          adj=1.1; tag='زود +10% · مطلوب'; tagCls='up';
+        }
+      }
+      const suggested=Math.max(0, Math.round(baseAvg*adj));
+      const key=sec+'::'+r[0];
+      const finalQty=(ordCustom[key]!==undefined)?ordCustom[key]:suggested;
+      const unit=UNITS[key]||'وحدة';
+      rows.push({sec,name:r[0],key,unit,avgAll,baseAvg,rate,soDays:r[4],avDays:r[3],suggested,finalQty,tag,tagCls,targetType,tm});
+    });
+  });
+  return {rows,targetType,tm};
+}
+
+function renderOrder(){
+  const prevSec=$('#ord-sec').value||'ALL';
+  $('#ord-sec').innerHTML='<option value="ALL">كل الأقسام</option>'+D.secs.map(s=>`<option value="${s[0]}">${s[0]}</option>`).join('');
+  $('#ord-sec').value=prevSec;
+
+  const {rows,targetType,tm}=buildOrderRows();
+  const secF=$('#ord-sec').value||'ALL', flt=$('#ord-flt').value||'all', q=nz($('#ord-q').value);
+  const filtered=rows.filter(r=>{
+    if(secF!=='ALL'&&r.sec!==secF) return false;
+    if(flt==='boost'&&r.tagCls!=='up') return false;
+    if(flt==='cut'&&r.tagCls!=='dn') return false;
+    if(q&&!nz(r.name).includes(q)&&!nz(r.sec).includes(q)) return false;
+    return true;
+  });
+
+  const totQty=filtered.reduce((a,r)=>a+r.finalQty,0);
+  const boostCnt=filtered.filter(r=>r.tagCls==='up').length;
+  const cutCnt=filtered.filter(r=>r.tagCls==='dn').length;
+  $('#ord-kpis').innerHTML=[
+    ['اليوم المستهدف', $('#ord-type').value==='auto'?`${tm.wd} (${isoToDDMM(tm.iso)})`:targetType],
+    ['أصناف الطلبية', filtered.length],
+    ['إجمالي الوحدات', f(totQty)],
+    ['أصناف مقترح زيادتها', boostCnt],
+    ['أصناف مقترح تقليلها', cutCnt]
+  ].map(a=>`<div>${a[0]}<b>${a[1]}</b></div>`).join('');
+
+  const secSums={};
+  filtered.forEach(r=>{secSums[r.sec]=(secSums[r.sec]||0)+r.finalQty});
+  $('#ord-sec-tots').innerHTML=Object.entries(secSums).map(([s,tot])=>`<div>${s}<b style="font-size:16px">${f(tot)}</b></div>`).join('');
+
+  $('#ord-tb').innerHTML='<tr><th>الصنف</th><th>الوحدة</th><th>القسم</th><th>متوسط اليوم</th><th>نسبة البيع</th><th>النفاد</th><th>التوصية</th><th>الكمية المقترحة</th></tr>'+(
+    filtered.map(r=>`<tr>
+      <td>${r.name}</td>
+      <td style="color:var(--mu)">${r.unit}</td>
+      <td style="color:var(--mu)">${r.sec}</td>
+      <td>${r.baseAvg.toFixed(1)}</td>
+      <td>${Math.round(r.rate*100)}%</td>
+      <td>${r.soDays}/${r.avDays}</td>
+      <td><span class="ord-tag ${r.tagCls}">${r.tag}</span></td>
+      <td><input type="number" min="0" step="1" class="ord-in" data-k="${r.key}" value="${r.finalQty}"></td>
+    </tr>`).join('')||'<tr><td colspan="8" style="text-align:center;color:var(--mu)">مفيش أصناف مطابقة</td></tr>'
+  );
+}
+
+$('#ord-type').onchange=()=>renderOrder();
+$('#ord-adj-mode').onchange=e=>{$('#ord-adj-pct').hidden=(e.target.value!=='custom');ordCustom={};renderOrder()};
+$('#ord-adj-pct').oninput=()=>{ordCustom={};renderOrder()};
+$('#ord-sec').onchange=()=>renderOrder();
+$('#ord-flt').onchange=()=>renderOrder();
+$('#ord-q').oninput=()=>renderOrder();
+$('#ord-tb').oninput=e=>{
+  const inp=e.target.closest('.ord-in');if(!inp)return;
+  ordCustom[inp.dataset.k]=Math.max(0,parseInt(inp.value,10)||0);
+  const {rows}=buildOrderRows();
+  const secF=$('#ord-sec').value||'ALL', flt=$('#ord-flt').value||'all', q=nz($('#ord-q').value);
+  const fl=rows.filter(r=>(secF==='ALL'||r.sec===secF)&&(flt==='all'||(flt==='boost'?r.tagCls==='up':r.tagCls==='dn'))&&(!q||nz(r.name).includes(q)||nz(r.sec).includes(q)));
+  const secSums={}; fl.forEach(r=>{secSums[r.sec]=(secSums[r.sec]||0)+r.finalQty});
+  $('#ord-sec-tots').innerHTML=Object.entries(secSums).map(([s,tot])=>`<div>${s}<b style="font-size:16px">${f(tot)}</b></div>`).join('');
+  const totB=$('#ord-kpis').children[2]?.querySelector('b'); if(totB) totB.textContent=f(fl.reduce((a,r)=>a+r.finalQty,0));
+};
+$('#ord-copy-wa').onclick=()=>{
+  const {rows,targetType,tm}=buildOrderRows();
+  const secF=$('#ord-sec').value||'ALL';
+  const list=rows.filter(r=>(secF==='ALL'||r.sec===secF)&&r.finalQty>0);
+  const bySec={};
+  const secT={};
+  list.forEach(r=>{(bySec[r.sec]??=[]).push(`${r.name}: ${r.finalQty} (${r.unit})`);secT[r.sec]=(secT[r.sec]||0)+r.finalQty;});
+  let msg=`*طلبية فرع الشرق — ${$('#ord-type').value==='auto'?tm.wd+' '+isoToDMY(tm.iso):targetType}*\n\n`;
+  Object.entries(bySec).forEach(([sec,items])=>{msg+=`*${sec} (الإجمالي: ${f(secT[sec])}):*\n- ${items.join('\n- ')}\n\n`});
+  navigator.clipboard?.writeText(msg);
+  showToast('تم نسخ الطلبية جاهزة للواتساب');
+};
+$('#ord-dl-csv').onclick=()=>{
+  const {rows}=buildOrderRows();
+  const secF=$('#ord-sec').value||'ALL';
+  const list=rows.filter(r=>(secF==='ALL'||r.sec===secF)&&r.finalQty>0);
+  const lines=['القسم,الصنف,الوحدة,الكمية المقترحة,التوصية', ...list.map(r=>`"${r.sec}","${r.name}","${r.unit}",${r.finalQty},"${r.tag}"`)];
+  const blob=new Blob(['\uFEFF'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`طلبية-فرع-الشرق.csv`;a.click();
+  showToast('تم تحميل ملف الطلبية');
+};
+
+/* ============== ADMIN PASSWORD PROTECTION ============== */
+const PW_STORE='east_branch_adm_pw_v1';
+const DEFAULT_PW='2026';
+let adminPassHash=localStorage.getItem(PW_STORE)||'';
+
+async function sha256(str){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function isUnlocked(){return sessionStorage.getItem('eb_adm_ok')==='1'}
+
+function openAdminWithAuth(){
+  if(isUnlocked()){openAddModalReal();return}
+  $('#pw-in').value=''; $('#pw-err').textContent='';
+  $('#pw-md').hidden=false;
+  setTimeout(()=>$('#pw-in').focus(),50);
+}
+$('#pw-cx').onclick=()=>$('#pw-md').hidden=true;
+$('#pw-cx2').onclick=()=>$('#pw-md').hidden=true;
+async function verifyPw(){
+  const val=$('#pw-in').value;
+  if(!val){$('#pw-err').textContent='اكتب كلمة السر';return}
+  const h=await sha256(val);
+  const defH=await sha256(DEFAULT_PW);
+  const target=adminPassHash||defH;
+  if(h===target){
+    sessionStorage.setItem('eb_adm_ok','1');
+    $('#pw-md').hidden=true;
+    openAddModalReal();
+  }else{
+    $('#pw-err').textContent='كلمة السر غير صحيحة';
+  }
+}
+$('#pw-ok').onclick=verifyPw;
+$('#pw-in').onkeydown=e=>{if(e.key==='Enter')verifyPw()};
+
+$('#btn-chg-pw').onclick=async()=>{
+  const np=prompt('اكتب كلمة السر الجديدة للإدارة:');
+  if(!np||!np.trim())return;
+  const h=await sha256(np.trim());
+  adminPassHash=h;
+  localStorage.setItem(PW_STORE,h);
+  try{await fetch(`${FB_DB}/adminPassHash.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(h)})}catch(e){}
+  showToast('تم تغيير كلمة سر الإدارة بنجاح');
+};
+
+function openAddModal(){openAdminWithAuth()}
+function openAddModalReal(){
+  const maxISO=D.daily[D.daily.length-1][5];
+  $('#rp-date').value=nextDayISO(maxISO);
+  $('#rp-sec').innerHTML='<option value="ALL">كل الأقسام</option>'+D.secs.map(s=>`<option value="${s[0]}">${s[0]}</option>`).join('');
+  $('#rp-tab').value='file';
+  $('#pane-file').hidden=false; $('#pane-paste').hidden=true; $('#pane-manual').hidden=true;
+  $('#file-name').textContent=''; $('#fi').value='';
+  resetDraft('empty');
+  updateModalStatus();
+  renderManualTable();
+  updateDraftSummary();
+  $('#md').hidden=false;
+}
+function closeAddModal(){$('#md').hidden=true}
+$('#open-add').onclick=openAddModal;
+$('#mcx').onclick=closeAddModal; $('#mcx2').onclick=closeAddModal;
+
+function updateModalStatus(){
+  const iso=$('#rp-date').value;
+  if(!iso){$('#rp-status').textContent='اختار تاريخ التقرير';return}
+  const {wd,tp}=getDayMeta(iso);
+  const exists=D.daily.some(x=>x[5]===iso);
+  const el=$('#rp-status');
+  el.className='rp-note'+(exists?' warn':'');
+  el.textContent=exists
+    ? `تنبيه: يوم ${isoToDMY(iso)} (${wd} — ${tp}) مسجّل بالفعل. الحفظ هيحدّث بيانات اليوم ده.`
+    : `تقرير جديد ليوم ${isoToDMY(iso)} (${wd} — ${tp}). هينضاف تلقائياً للرسوم والمقارنات.`;
+}
+$('#rp-date').onchange=updateModalStatus;
+$('#rp-tab').onchange=e=>{
+  const v=e.target.value;
+  $('#pane-file').hidden=v!=='file';
+  $('#pane-paste').hidden=v!=='paste';
+  $('#pane-manual').hidden=v!=='manual';
+  if(v==='manual') renderManualTable();
+  updateDraftSummary();
+};
+$('#rp-sec').onchange=renderManualTable;
+$('#rp-search').oninput=renderManualTable;
+$('#rp-copy-last').onclick=()=>{resetDraft('last');renderManualTable();updateDraftSummary()};
+$('#rp-fill-avg').onclick=()=>{resetDraft('avg');renderManualTable();updateDraftSummary()};
+$('#rp-clear').onclick=()=>{resetDraft('empty');renderManualTable();updateDraftSummary()};
+
+function renderManualTable(){
+  const secF=$('#rp-sec').value||'ALL', q=nz($('#rp-search').value);
+  let html='<tr><th>الصنف</th><th>المتوفر</th><th>المباع</th><th>وصل طيبة</th><th>خلص؟</th></tr>';
+  Object.entries(D.items).forEach(([sec,arr])=>{
+    if(secF!=='ALL'&&sec!==secF)return;
+    arr.forEach(r=>{
+      if(q&&!nz(r[0]).includes(q)&&!nz(sec).includes(q))return;
+      const v=draftItems[sec][r[0]]||[0,0,0,false];
+      html+=`<tr data-sec="${sec}" data-nm="${r[0]}">
+        <td><b>${r[0]}</b>${secF==='ALL'?`<br><small style="color:var(--mu)">${sec}</small>`:''}</td>
+        <td><input type="number" min="0" step="any" class="in-av" value="${v[0]||''}" placeholder="0"></td>
+        <td><input type="number" min="0" step="any" class="in-sl" value="${v[1]||''}" placeholder="0"></td>
+        <td><input type="number" min="0" step="any" class="in-ty" value="${v[2]||''}" placeholder="0"></td>
+        <td><input type="checkbox" class="in-so" ${v[3]?'checked':''}></td>
+      </tr>`;
+    });
+  });
+  $('#rp-tbl').innerHTML=html;
+}
+$('#rp-tbl').oninput=e=>{
+  const tr=e.target.closest('tr');if(!tr)return;
+  const sec=tr.dataset.sec, nm=tr.dataset.nm;
+  const av=+tr.querySelector('.in-av').value||0;
+  const sl=+tr.querySelector('.in-sl').value||0;
+  const ty=+tr.querySelector('.in-ty').value||0;
+  const soEl=tr.querySelector('.in-so');
+  if(e.target.classList.contains('in-av')||e.target.classList.contains('in-sl')) soEl.checked=(av>0&&sl>=av);
+  draftItems[sec][nm]=[av,sl,ty,soEl.checked];
+  updateDraftSummary();
+};
+
+function parseTextRows(txt){
+  const rows=txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>l.split(/\t|,|;/).map(s=>s.trim()));
+  return matchRowsToItems(rows).matched;
+}
+$('#rp-paste').oninput=e=>{updateDraftSummary(parseTextRows(e.target.value))};
+
+$('#fi').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  $('#file-name').textContent='جاري قراءة: '+file.name+'…';
+  try{
+    const dFound=detectDateInText(file.name);
+    if(dFound){$('#rp-date').value=dFound; updateModalStatus();}
+    if(file.name.toLowerCase().endsWith('.xlsx')){
+      const buf=await file.arrayBuffer();
+      const sheets=await parseXLSX(buf);
+      const res=matchRowsToItems(sheets);
+      if(res.detectedDate){$('#rp-date').value=res.detectedDate; updateModalStatus();}
+      const shTxt=res.sheets&&res.sheets.length?` (من الشيتات: ${res.sheets.join('، ')})`:'';
+      $('#file-name').innerHTML=`الملف: <b>${file.name}</b> · تم التعرّف على ${res.matched} صنف${shTxt}`;
+      updateDraftSummary(res.matched);
+    }else if(file.name.toLowerCase().endsWith('.json')){
+      const j=JSON.parse(await file.text());
+      if(j.customDays){customDays=j.customDays;saveCustomDays();rebuildFromBase();renderAll();closeAddModal();showToast('تم استيراد البيانات بنجاح');return;}
+    }else{
+      const txt=await file.text();
+      const m=parseTextRows(txt);
+      $('#file-name').innerHTML=`الملف: <b>${file.name}</b> · تطابق ${m} صنف`;
+      updateDraftSummary(m);
+    }
+  }catch(err){
+    $('#file-name').innerHTML=`<span style="color:var(--r)">خطأ في قراءة الملف: ${err.message}</span>`;
+  }
+};
+
+function updateDraftSummary(matchedCount){
+  let av=0,sl=0,ty=0,cnt=0;
+  Object.values(draftItems).forEach(secObj=>Object.values(secObj).forEach(v=>{
+    if(v[0]>0||v[1]>0||v[2]>0){cnt++;av+=v[0];sl+=v[1];ty+=v[2]}
+  }));
+  const extra=matchedCount!=null?` · تطابق ${matchedCount} صنف`:'';
+  $('#mi').innerHTML=`ملخص التقرير: <b>${cnt}</b> صنف مُدخل · إجمالي المتوفر <b>${f(av)}</b> · المباع <b>${f(sl)}</b> · وصل طيبة <b>${f(ty)}</b>${extra}`;
+}
+
+$('#mok').onclick=async()=>{
+  const iso=$('#rp-date').value;
+  if(!iso){showToast('اختار التاريخ الأول');return}
+  $('#mok').disabled=true; $('#mok').textContent='جاري الحفظ والنشر للجميع…';
+  customDays[iso]={items:clone(draftItems)};
+  saveCustomDays();
+  rebuildFromBase();
+  renderAll();
+  const ok=await pushToFirebase();
+  $('#mok').disabled=false; $('#mok').textContent='تأكيد وتحديث الداشبورد';
+  closeAddModal();
+  showToast(ok?`تم نشر تقرير ${isoToDMY(iso)} وتحديث الداشبورد للجميع`:`تم الحفظ محلياً لتقرير ${isoToDMY(iso)}`);
+};
+
+$('#btn-reset').onclick=()=>{
+  if(!confirm('متأكد إنك عاوز ترجع للبيانات الأصلية وتمسح التقارير المضافة؟'))return;
+  customDays={};
+  localStorage.removeItem(STORE_KEY);
+  pushToFirebase();
+  rebuildFromBase();
+  renderAll();
+  closeAddModal();
+  showToast('تمت استعادة البيانات الأصلية');
+};
+
+
+$('#btn-copy-pub').onclick=()=>{
+  const u=location.origin+location.pathname;
+  navigator.clipboard?.writeText(u);
+  showToast('تم نسخ رابط المشاهدة للناس');
+};
+$('#btn-copy-adm').onclick=()=>{
+  const u=location.origin+location.pathname+'?admin=1';
+  navigator.clipboard?.writeText(u);
+  showToast('تم نسخ رابط الإدارة الخاص بيك');
+};
+
+$('#btn-export-json').onclick=()=>{
+  const blob=new Blob([JSON.stringify({customDays,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`sales-data-${D.last.replace(/\//g,'-')}.json`;a.click();
+};
+
+$('#btn-export-html').onclick=()=>{
+  const exportD=clone(D);
+  exportD.daily.forEach(x=>{if(x.length>5)x.length=5});
+  const docHtml=document.documentElement.outerHTML.replace(/const BASE_D=\{.*?\};/s, `const BASE_D=${JSON.stringify(exportD)};`);
+  const blob=new Blob(['<!doctype html>\n'+docHtml],{type:'text/html;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`لوحة متابعة المبيعات — محدثة (${D.last.replace(/\//g,'-')}).html`;a.click();
+  showToast('تم تحميل نسخة HTML محدثة');
+};
+
+function showToast(msg){
+  const t=$('#toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+/* ============== NAV, THEME & ANIMATIONS ============== */
+const NV=[['top','نظرة عامة'],['dly','المبيعات'],['cmp','مقارنة الفترات'],['scs','الأقسام'],['exp','التفاصيل'],['ty','طيبة'],['ord','طلبية بكره'],['dec','القرارات']];
+$('#nv').innerHTML='<button id="th" title="تبديل الوضع">◐</button>'+NV.map(a=>`<button data-t="${a[0]}">${a[1]}</button>`).join('')+'<button class="nav-add" id="nv-add">+ رفع تقرير Excel</button>';
+$('#nv').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='nv-add'){openAddModal();return}
+  if(b.id=='th'){const R=document.documentElement,d=R.dataset.theme?R.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;R.dataset.theme=d?'light':'dark';return}
+  $('#'+b.dataset.t).scrollIntoView({behavior:RM?'auto':'smooth'});
+};
+const act=()=>{let c='top';NV.forEach(a=>{const el=$('#'+a[0]);if(el&&el.getBoundingClientRect().top<150)c=a[0]});document.querySelectorAll('#nv [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==c))};addEventListener('scroll',act,{passive:true});act();
+
+
+/* ============== FIREBASE LIVE SYNC & ADMIN MODE ============== */
+const FB_DB='https://al-assel--alsharq-default-rtdb.firebaseio.com';
+const FB_URL=`${FB_DB}/customDays.json`;
+const IS_ADMIN=new URLSearchParams(location.search).has('admin');
+
+function applyAdminVisibility(){
+  const addBtn=$('#open-add'), navAdd=$('#nv-add');
+  if(addBtn) addBtn.style.display=IS_ADMIN?'':'none';
+  if(navAdd) navAdd.style.display=IS_ADMIN?'':'none';
+}
+
+async function syncFromFirebase(){
+  try{
+    try{const pr=await fetch(`${FB_DB}/adminPassHash.json`);if(pr.ok){const ph=await pr.json();if(ph){adminPassHash=ph;localStorage.setItem(PW_STORE,ph);}}}catch(e){}
+    const res=await fetch(FB_URL);
+    if(res.status===401||res.status===403){
+      if(IS_ADMIN) showToast('تنبيه: فعّل صلاحيات القراءة والكتابة في Firebase Rules');
+      return;
+    }
+    if(!res.ok) return;
+    const data=await res.json();
+    customDays=(data&&typeof data==='object')?data:{};
+    saveCustomDays();
+    rebuildFromBase();
+    renderAll();
+  }catch(e){}
+}
+
+function startLiveListener(){
+  if(typeof EventSource==='undefined') return;
+  try{
+    const es=new EventSource(FB_URL);
+    es.addEventListener('put',e=>{
+      try{
+        const msg=JSON.parse(e.data);
+        if(msg.path==='/'){
+          customDays=(msg.data&&typeof msg.data==='object')?msg.data:{};
+          saveCustomDays();
+          rebuildFromBase();
+          renderAll();
+          showToast('تم تحديث الداشبورد تلقائياً بتقرير جديد');
+        }
+      }catch(err){}
+    });
+  }catch(e){}
+}
+
+async function pushToFirebase(){
+  try{
+    const res=await fetch(FB_URL,{
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(customDays)
+    });
+    if(res.status===401||res.status===403){
+      showToast('خطأ صلاحيات Firebase: افتح Rules وخلي .read و .write = true');
+      return false;
+    }
+    return res.ok;
+  }catch(e){
+    showToast('تعذر الاتصال بالسحابة — تم الحفظ محلياً فقط');
+    return false;
+  }
+}
+
+applyAdminVisibility();
+loadSaved();
+renderAll();
+syncFromFirebase();
+startLiveListener();
+
+const go=()=>{document.querySelectorAll('.card').forEach(c=>c.classList.add('in'));$('#bars').classList.add('go');document.querySelectorAll('#st,#ov,#tys,#tyt,.bars,.wd').forEach(x=>x.classList.add('go'))};
+if(RM||!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));requestAnimationFrame(()=>{go()})}
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.bars,.wd,#st,#ov,#sec,#tys,#tyt').forEach(x=>rep(x));io.unobserve(e.target)}}),{threshold:0.01});document.querySelectorAll('.rv').forEach(x=>io.observe(x));setTimeout(()=>document.querySelectorAll('.rv').forEach(x=>x.classList.add('in')),600)}
+</script></body></html>
