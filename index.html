@@ -589,15 +589,15 @@ body.subpage .hero-brand p{display:none}
 <section class="card rv" id="ord" data-page="ord">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px">
     <h2 style="margin:0">تقدير احتياجات الغد</h2>
-    <button type="button" class="pb g" id="ord-pdf" style="flex:none;padding:6px 12px;font-size:12px">🖨️ تصدير PDF</button>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button type="button" class="pb g" id="ord-toggle-details" style="flex:none;padding:6px 11px;font-size:12px">👁️ إظهار التفاصيل</button>
+      <button type="button" class="pb g" id="ord-pdf" style="flex:none;padding:6px 12px;font-size:12px">🖨️ تصدير PDF</button>
+    </div>
   </div>
-  <p class="n">حساب ذكي للكمية المقترحة حسب نفس نوع اليوم (عادي / خميس / جمعة)، نسبة البيع، النفاد، وعجز أول اليوم — ويتحدث تلقائياً مع كل تقرير جديد</p>
+  <p class="n">طلبية بكرة جاهزة ومبسّطة: الصنف، المستهدف، والكمية المطلوبة — واضغط «إظهار التفاصيل» لو حابب تشوف المتوسط ونسبة البيع</p>
   <div class="ord-bar">
-    <label style="font-size:12.5px;color:var(--mu)">المصدر
-      <select id="ord-src">
-        <option value="auto">تلقائي (معادلة المستهدف + التقارير)</option>
-        <option value="sheet">شيتات المستهدف المرفوعة</option>
-      </select>
+    <label style="font-size:12.5px;color:var(--mu)">القسم
+      <select id="ord-sec"></select>
     </label>
     <label style="font-size:12.5px;color:var(--mu)">نوع اليوم
       <select id="ord-type">
@@ -607,36 +607,44 @@ body.subpage .hero-brand p{display:none}
         <option value="جمعة">الجمعة</option>
       </select>
     </label>
-    <label style="font-size:12.5px;color:var(--mu)">فترة الحساب
-      <select id="ord-win">
-        <option value="14">آخر 14 يوم (الحديث)</option>
-        <option value="all">كل الفترة</option>
-      </select>
-    </label>
-    <label style="font-size:12.5px;color:var(--mu)">القسم
-      <select id="ord-sec"></select>
-    </label>
-    <label style="font-size:12.5px;color:var(--mu)">فلتر
-      <select id="ord-flt">
-        <option value="all">كل الأصناف النشطة</option>
-        <option value="boost">المقترح زيادتها (المستهدف +15%)</option>
-        <option value="open">🔴 عجز أول اليوم</option>
-        <option value="cut">المقترح تقليلها (-15%)</option>
-      </select>
-    </label>
-    <label style="font-size:12.5px;color:var(--mu)">نسبة الزيادة / التعديل
+    <label style="font-size:12.5px;color:var(--mu)">نسبة الزيادة
       <span style="display:flex;gap:6px;align-items:center">
         <select id="ord-adj-mode">
-          <option value="auto">تلقائي ذكي</option>
+          <option value="auto">تلقائي (+15%)</option>
           <option value="custom">نسبة مخصصة %</option>
         </select>
-        <input id="ord-adj-pct" type="number" min="-80" max="200" step="5" value="10" style="width:74px" hidden>
+        <input id="ord-adj-pct" type="number" min="-80" max="200" step="5" value="15" style="width:72px" hidden>
       </span>
     </label>
-    <input id="ord-q" type="search" placeholder="بحث عن صنف…" style="flex:1;min-width:150px">
+    <label style="font-size:12.5px;color:var(--mu)">الحالة
+      <select id="ord-flt">
+        <option value="all">كل الأصناف</option>
+        <option value="boost">⬆️ زيادة (+15%)</option>
+        <option value="open">🔴 عجز أول اليوم</option>
+        <option value="cut">⬇️ تقليل (-15%)</option>
+      </select>
+    </label>
+    <input id="ord-q" type="search" placeholder="بحث عن صنف…" style="flex:1;min-width:140px">
+    <details id="ord-adv" style="width:100%;margin-top:2px">
+      <summary style="cursor:pointer;font-size:12px;color:var(--p);font-weight:700;user-select:none;padding:4px 2px">⚙️ خيارات إضافية (المصدر وفترة الحساب)</summary>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;padding:10px 12px;margin-top:6px;border-radius:12px;background:var(--bg);border:1px solid var(--ln)">
+        <label style="font-size:12px;color:var(--mu)">المصدر
+          <select id="ord-src">
+            <option value="auto">تلقائي (معادلة المستهدف + التقارير)</option>
+            <option value="sheet">شيتات المستهدف المرفوعة</option>
+          </select>
+        </label>
+        <label style="font-size:12px;color:var(--mu)">فترة الحساب
+          <select id="ord-win">
+            <option value="14">آخر 14 يوم (الحديث)</option>
+            <option value="all">كل الفترة</option>
+          </select>
+        </label>
+      </div>
+    </details>
   </div>
-  <div class="exk" id="ord-kpis"></div>
-  <div id="ord-sec-pct-wrap" hidden style="margin:10px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:rgba(123,79,176,.04)">
+  <div class="exk" id="ord-kpis" style="grid-template-columns:repeat(auto-fit,minmax(135px,1fr))"></div>
+  <div id="ord-sec-pct-wrap" hidden style="margin:10px 0;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:rgba(123,79,176,.04)">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
       <b style="font-size:12.5px;color:var(--p)">⚙️ نسب الأقسام المخصصة (أدمن فقط)</b>
       <div style="display:flex;gap:8px;align-items:center">
@@ -646,14 +654,18 @@ body.subpage .hero-brand p{display:none}
     </div>
     <div id="ord-sec-pcts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:6px"></div>
   </div>
-  <div id="ord-sec-tots" class="exk" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"></div>
+  <details id="ord-secs-collapse" style="margin:8px 0 10px">
+    <summary style="cursor:pointer;font-size:12.5px;color:var(--p);font-weight:700;user-select:none;padding:6px 10px;border-radius:10px;background:rgba(123,79,176,.07);border:1px solid rgba(123,79,176,.18)">🗂️ إجماليات باقي الأقسام (اضغط للتبديل السريع بين الأقسام)</summary>
+    <div id="ord-sec-tots" class="exk" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:8px"></div>
+  </details>
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
     <button type="button" class="pb" id="ord-share-img" style="flex:none;padding:8px 14px;font-size:13px">🖼️ صورة طلبية القسم</button>
+    <button type="button" class="pb" id="ord-torte-btn" style="flex:none;padding:8px 14px;font-size:13px;background:linear-gradient(135deg,#6d28d9,#9333ea)" hidden>🎂 توزيع كشف التورت</button>
     <button type="button" class="pb g" id="ord-copy-wa" style="flex:none;padding:8px 14px;font-size:13px">نسخ الطلبية للواتساب</button>
     <button type="button" class="pb g" id="ord-dl-csv" style="flex:none;padding:8px 14px;font-size:13px">تحميل الطلبية (Excel CSV)</button>
     <button type="button" class="pb g" id="ord-reset" style="flex:none;padding:8px 14px;font-size:13px">↺ إعادة ضبط التعديلات</button>
   </div>
-  <div class="sc" style="max-height:480px;overflow:auto"><table class="tb" id="ord-tb" style="min-width:820px"></table></div>
+  <div class="sc" style="max-height:480px;overflow:auto"><table class="tb" id="ord-tb"></table></div>
 </section>
 <section class="card rv" id="dec" data-page="dec">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
@@ -842,6 +854,26 @@ body.subpage .hero-brand p{display:none}
       <div style="display:flex;justify-content:flex-end;padding-top:2px">
         <button type="button" id="hm-ok" class="pb" style="padding:8px 22px;border-radius:10px;font-weight:700">فهمت ✓</button>
       </div>
+    </div>
+  </div>
+</div>
+<div id="torte-modal" class="md" role="dialog" aria-modal="true" style="display:none;z-index:1260">
+  <div class="mb" style="max-width:740px;width:95vw;max-height:90vh;overflow:auto;padding:0;border-radius:20px">
+    <div style="background:linear-gradient(135deg,#2b154c,#5b21b6,#7c3aed);color:#fff;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div>
+        <div style="font-size:11px;opacity:.85">توزيع مستهدف التورت بالمقاسات والنكهات</div>
+        <h3 id="tm-title" style="margin:2px 0 0;font-size:17px;color:#fff">🎂 كشف التورت — فرع الشرق</h3>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button type="button" id="tm-theme" class="pb g" style="padding:5px 10px;font-size:11.5px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)">🌓 دارك / فاتح</button>
+        <button type="button" id="tm-img" class="pb" style="padding:6px 12px;font-size:12px;background:#10b981;border:0">📸 تحميل صورة الكشف</button>
+        <button type="button" id="tm-x" style="width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.15);color:#fff;cursor:pointer;font-size:15px">✕</button>
+      </div>
+    </div>
+    <div style="padding:14px 16px">
+      <div id="tm-kpis" class="exk" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px"></div>
+      <div style="font-size:11.5px;color:var(--mu);margin-bottom:10px">💡 تقدر تعدّل أي رقم جوه الجدول مباشرة والإجماليات بتتحدث تلقائياً قبل تحميل الصورة.</div>
+      <div id="tm-body"></div>
     </div>
   </div>
 </div>
@@ -1427,19 +1459,39 @@ function getDecPrioLabel(c){
 function exportDecPDF(){
   const list=(typeof customDecisions!=='undefined'&&Array.isArray(customDecisions)&&customDecisions.length)?customDecisions:computeAutoDecisions();
   const last=D.daily[D.daily.length-1];
-  const subTxt=last?`آخر تقرير: ${last[1]} ${last[0]}`:'تقرير التوجيهات والقرارات';
+  const subTxt=last?`${last[1]} ${last[0]}`:'—';
+  const nowStr=new Date().toLocaleString('ar-EG');
   const rowsHtml=list.map((a,i)=>`<tr>
     <td style="width:40px;text-align:center">${i+1}</td>
-    <td style="width:110px"><b>${getDecPrioLabel(a.c)}</b></td>
-    <td>${a.t}${a.pin?' <small>(مثبت بالرئيسية)</small>':''}</td>
+    <td style="width:115px"><b>${getDecPrioLabel(a.c)}</b></td>
+    <td>${a.t}${a.pin?' <small style="color:#6E5C8A">(مثبت بالرئيسية)</small>':''}</td>
   </tr>`).join('');
   triggerPrintHTML(`
-    <div class="ph"><div><h1>التوجيهات والقرارات — فرع الشرق</h1><div class="sub">${subTxt} · إجمالي ${list.length} بند</div></div></div>
-    <table>
+    <div class="pr-hd">
+      <div class="pr-hd-brand">
+        <img src="${APP_ICON_URI}" alt="شعار">
+        <div>
+          <h1>الأصيل زكريا — فرع الشرق</h1>
+          <p>تقرير التوجيهات والقرارات التشغيلية</p>
+        </div>
+      </div>
+      <div class="pr-meta">
+        <div><b>آخر تقرير:</b> ${subTxt}</div>
+        <div><b>تاريخ الطباعة:</b> ${nowStr}</div>
+      </div>
+    </div>
+    <div class="pr-kpis" style="grid-template-columns:repeat(3,1fr)">
+      <div class="pr-k"><small>إجمالي البنود</small><b>${list.length} بند</b></div>
+      <div class="pr-k"><small>بنود عاجلة</small><b>${list.filter(a=>a.c==='var(--r)').length}</b></div>
+      <div class="pr-k"><small>مثبتة بالرئيسية</small><b>${list.filter(a=>a.pin).length}</b></div>
+    </div>
+    <h3 class="pr-sec-t">قائمة التوجيهات والقرارات المعتمدة</h3>
+    <table class="pr-tbl">
       <thead><tr><th>#</th><th>الأولوية</th><th>التوجيه / القرار</th></tr></thead>
       <tbody>${rowsHtml||'<tr><td colspan="3" style="text-align:center">لا توجد قرارات حالياً</td></tr>'}</tbody>
     </table>
-  `, 'التوجيهات والقرارات - فرع الشرق');
+    <div class="pr-ft">تم إنشاء التقرير تلقائياً عبر نظام كنترول الشرق · موجه للإدارة وفريق الفرع</div>
+  `);
 }
 async function saveCustomDecisionsToFB(){
   try{localStorage.setItem(DEC_STORE,JSON.stringify(customDecisions));}catch(e){}
@@ -2344,21 +2396,25 @@ function getOrdFiltered(){
   return {...data,secNames,secF,baseFiltered,filtered};
 }
 
+let ordShowDetails=false;
+function shortOrdTag(r){
+  if(r.tag.startsWith('مخصص')||r.tag.startsWith('نسبة القسم')) return (r.tagCls==='up'?'⬆️ ':'⬇️ ')+r.tag;
+  if(r.tagCls==='up') return r.lastOpGap>0?'⬆️ عجز +15%':'⬆️ زيادة +15%';
+  if(r.tagCls==='dn') return '⬇️ تقليل -15%';
+  return '✅ طبيعي';
+}
 function updateOrdKPIsAndCards(ctx){
   const {secNames,secF,baseFiltered,filtered,targetType,tm}=ctx;
   const totQty=filtered.reduce((a,r)=>a+r.finalQty,0);
   const totTarget=filtered.reduce((a,r)=>a+r.officialTarget,0);
   const boostCnt=filtered.filter(r=>r.tagCls==='up').length;
   const openCnt=filtered.filter(r=>r.lastOpGap>0).length;
-  const cutCnt=filtered.filter(r=>r.tagCls==='dn').length;
+  const dtShort=$('#ord-type').value==='auto'?`${tm.wd} ${isoToDDMM(tm.iso)}`:targetType;
   $('#ord-kpis').innerHTML=[
-    ['اليوم المستهدف', $('#ord-type').value==='auto'?`${tm.wd} (${isoToDMY(tm.iso)})`:targetType],
-    ['أصناف العرض', f(filtered.length)],
-    ['إجمالي المقترح', f(totQty)],
-    ['إجمالي المستهدف', f(totTarget)],
-    ['مقترح زيادتها', boostCnt],
-    ['عجز أول اليوم', openCnt],
-    ['مقترح تقليلها', cutCnt]
+    ['اليوم المستهدف', dtShort],
+    ['إجمالي المطلوب', `${f(totQty)} <small style="font-size:11px;font-weight:500;color:var(--mu)">(${f(filtered.length)} صنف)</small>`],
+    ['المستهدف الرسمي', f(totTarget)],
+    ['محتاج زيادة / عجز', `${boostCnt} <small style="font-size:11px;font-weight:500;color:var(--r)">(${openCnt} عجز)</small>`]
   ].map(a=>`<div>${a[0]}<b>${a[1]}</b></div>`).join('');
 
   const secSums={};
@@ -2380,7 +2436,7 @@ function renderOrdSecPctsPanel(){
   const secNames=D.secs.map(s=>s[0]);
   box.innerHTML=secNames.map(s=>{
     const v=(ordSecPcts[s]!==undefined&&ordSecPcts[s]!==null)?ordSecPcts[s]:'';
-    return `<label style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 9px;border:1px solid var(--bd);border-radius:9px;background:var(--c);font-size:12px"><span style="font-weight:600">${s}</span><span style="display:flex;align-items:center;gap:3px"><input type="number" class="ord-sec-pct-in" data-sec="${s}" min="-80" max="200" step="5" placeholder="15" value="${v}" style="width:62px;padding:4px 6px;font-size:12px;text-align:center"><span style="color:var(--mu);font-size:11px">%</span></span></label>`;
+    return `<label style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 9px;border:1px solid var(--ln);border-radius:9px;background:var(--card);font-size:12px"><span style="font-weight:600">${s}</span><span style="display:flex;align-items:center;gap:3px"><input type="number" class="ord-sec-pct-in" data-sec="${s}" min="-80" max="200" step="5" placeholder="15" value="${v}" style="width:62px;padding:4px 6px;font-size:12px;text-align:center"><span style="color:var(--mu);font-size:11px">%</span></span></label>`;
   }).join('');
 }
 
@@ -2396,13 +2452,34 @@ function renderOrder(skipPctPanel=false){
   updateOrdKPIsAndCards(ctx);
   const {filtered,secF}=ctx;
   const showSec=secF==='ALL';
+  const torteBtn=$('#ord-torte-btn'); if(torteBtn) torteBtn.hidden=(secF!=='التورت');
+  const tbl=$('#ord-tb');
+  if(tbl) tbl.style.minWidth=ordShowDetails?'740px':'460px';
+
+  if(!ordShowDetails){
+    $('#ord-tb').innerHTML=`<tr><th>الصنف</th>${showSec?'<th>القسم</th>':''}<th>الوحدة</th><th>المستهدف</th><th>الحالة</th><th>الكمية المطلوبة</th></tr>`+(
+      filtered.map(r=>{
+        const isEd=ordCustom[r.key]!==undefined;
+        const gapTxt=r.lastOpGap>0?` <small style="color:var(--r);font-weight:700">(عجز -${f(r.lastOpGap)})</small>`:'';
+        return `<tr>
+          <td><button type="button" onclick="openItemCard('${r.sec.replace(/'/g,"\'")}','${r.name.replace(/'/g,"\'")}')" style="background:none;border:0;padding:0;color:var(--p);font:inherit;font-weight:700;cursor:pointer;text-align:right">${r.name}</button>${gapTxt}</td>
+          ${showSec?`<td style="color:var(--mu);font-size:11.5px">${r.sec}</td>`:''}
+          <td style="color:var(--mu)">${r.unit}</td>
+          <td style="color:var(--mu);font-weight:600">${r.officialTarget?f(r.officialTarget):'—'}</td>
+          <td><span class="ord-tag ${r.tagCls}">${shortOrdTag(r)}</span></td>
+          <td><input type="number" min="0" step="1" class="ord-in" style="${isEd?'border-color:var(--p);background:rgba(123,79,176,.08);font-weight:700':''}" data-k="${r.key}" value="${r.finalQty}"></td>
+        </tr>`;
+      }).join('')||`<tr><td colspan="${showSec?6:5}" style="text-align:center;color:var(--mu)">مفيش أصناف مطابقة</td></tr>`
+    );
+    return;
+  }
 
   $('#ord-tb').innerHTML=`<tr><th>الصنف</th>${showSec?'<th>القسم</th>':''}<th>الوحدة</th><th>متوسط اليوم</th><th>المستهدف</th><th>عجز أول اليوم</th><th>نسبة البيع</th><th>النفاد</th><th>التوصية</th><th>الكمية المقترحة</th></tr>`+(
     filtered.map(r=>{
       const opBadge=r.lastOpGap>0?`<span class="bdg r">-${f(r.lastOpGap)}</span>`:(r.opShortDays>0?`<span style="color:var(--o);font-weight:700">${r.opShortDays} يوم</span>`:'—');
       const isEd=ordCustom[r.key]!==undefined;
       return `<tr>
-        <td><button type="button" onclick="openItemCard('${r.sec.replace(/'/g,"\\'")}','${r.name.replace(/'/g,"\\'")}')" style="background:none;border:0;padding:0;color:var(--p);font:inherit;font-weight:700;cursor:pointer;text-align:right">${r.name}</button></td>
+        <td><button type="button" onclick="openItemCard('${r.sec.replace(/'/g,"\'")}','${r.name.replace(/'/g,"\'")}')" style="background:none;border:0;padding:0;color:var(--p);font:inherit;font-weight:700;cursor:pointer;text-align:right">${r.name}</button></td>
         ${showSec?`<td style="color:var(--mu);font-size:11.5px">${r.sec}</td>`:''}
         <td style="color:var(--mu)">${r.unit}</td>
         <td>${r.baseAvg.toFixed(1)}</td>
@@ -2427,14 +2504,7 @@ function exportOrdPDF(){
   const cutCnt=filtered.filter(r=>r.tagCls==='dn').length;
   const secLbl=secF==='ALL'?'كل الأقسام':secF;
   const winLbl=winMode==='14'?'آخر 14 يوم':'كل الفترة';
-  const kpis=[
-    ['اليوم المستهدف',dtTxt],
-    ['القسم',secLbl],
-    ['إجمالي المقترح',f(totQty)],
-    ['إجمالي المستهدف',f(totTg)],
-    ['زيادتها / عجز أول اليوم',`${boostCnt} / ${openCnt}`],
-    ['تقليلها',cutCnt]
-  ].map(a=>`<div class="kpi"><span>${a[0]}</span><b>${a[1]}</b></div>`).join('');
+  const nowStr=new Date().toLocaleString('ar-EG');
 
   const rowsHtml=filtered.map(r=>`<tr>
     <td><b>${r.name}</b></td>
@@ -2450,15 +2520,40 @@ function exportOrdPDF(){
   </tr>`).join('');
 
   triggerPrintHTML(`
-    <div class="ph"><div><h1>تقدير احتياجات الغد — ${secLbl}</h1><div class="sub">فرع الشرق · ${dtTxt} · فترة الحساب: ${winLbl}</div></div></div>
-    <div class="kpis">${kpis}</div>
-    <table>
+    <div class="pr-hd">
+      <div class="pr-hd-brand">
+        <img src="${APP_ICON_URI}" alt="شعار">
+        <div>
+          <h1>الأصيل زكريا — فرع الشرق</h1>
+          <p>تقدير احتياجات الغد — ${secLbl} · فترة الحساب: ${winLbl}</p>
+        </div>
+      </div>
+      <div class="pr-meta">
+        <div><b>اليوم المستهدف:</b> ${dtTxt}</div>
+        <div><b>تاريخ الطباعة:</b> ${nowStr}</div>
+      </div>
+    </div>
+    <div class="pr-kpis" style="grid-template-columns:repeat(5,1fr)">
+      <div class="pr-k"><small>إجمالي الكمية المقترحة</small><b>${f(totQty)}</b></div>
+      <div class="pr-k"><small>إجمالي المستهدف</small><b>${f(totTg)}</b></div>
+      <div class="pr-k"><small>أصناف تم رفعها</small><b>${boostCnt} صنف</b></div>
+      <div class="pr-k"><small>عجز أول اليوم</small><b>${openCnt} صنف</b></div>
+      <div class="pr-k"><small>أصناف تم تقليلها</small><b>${cutCnt} صنف</b></div>
+    </div>
+    <h3 class="pr-sec-t">كشف طلبية الغد التفصيلي (${filtered.length} صنف)</h3>
+    <table class="pr-tbl">
       <thead><tr><th>الصنف</th><th>القسم</th><th>الوحدة</th><th>متوسط اليوم</th><th>المستهدف</th><th>عجز أول اليوم</th><th>نسبة البيع</th><th>النفاد</th><th>التوصية</th><th>الكمية المقترحة</th></tr></thead>
       <tbody>${rowsHtml||'<tr><td colspan="10" style="text-align:center">لا توجد بيانات</td></tr>'}</tbody>
     </table>
-  `, `تقدير احتياجات الغد - ${secLbl}`);
+    <div class="pr-ft">تم إنشاء الكشف تلقائياً عبر نظام كنترول الشرق · الأرقام بوحدة كل صنف</div>
+  `);
 }
 
+$('#ord-toggle-details')?.addEventListener('click',()=>{
+  ordShowDetails=!ordShowDetails;
+  $('#ord-toggle-details').textContent=ordShowDetails?'🙈 إخفاء التفاصيل':'👁️ إظهار التفاصيل';
+  renderOrder(true);
+});
 $('#ord-src').onchange=()=>{ordCustom={};renderOrder()};
 $('#ord-type').onchange=()=>{ordCustom={};renderOrder()};
 $('#ord-win').onchange=()=>{ordCustom={};renderOrder()};
@@ -2522,6 +2617,357 @@ $('#ord-dl-csv').onclick=()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`تقدير-احتياجات-الغد.csv`;a.click();
   showToast('تم تحميل ملف الطلبية');
 };
+
+
+/* ============== TORTE SHEET DISTRIBUTOR & IMAGE GENERATOR ============== */
+let torteState={hc:[],cl:[],sp:[],dayLabel:'',dark:true};
+
+function distributeInt(total, weights){
+  total=Math.max(0,Math.round(total||0));
+  const n=weights.length;
+  if(!n||total===0) return Array(n).fill(0);
+  const wSum=weights.reduce((a,b)=>a+b,0)||1;
+  const raw=weights.map(w=>(total*w)/wSum);
+  const res=raw.map(x=>Math.floor(x));
+  let rem=total-res.reduce((a,b)=>a+b,0);
+  const order=raw.map((x,i)=>({i,frac:x-res[i],w:weights[i]})).sort((a,b)=>b.frac-a.frac||b.w-a.w);
+  for(let k=0;k<rem;k++) res[order[k%n].i]++;
+  return res;
+}
+
+function buildTorteDistribution(clTot, hcTot, spTot){
+  // 1. High Classic (9 sizes x 4 flavors; قلب وسط 4-shapes = 0)
+  const hcSizes=['مدور 20','مدور 22','مدور 24','مدور 26','مربع 20','مربع 25','مربع 30','20×30','قلب وسط'];
+  const hcWeights=[4,5,5,3,2,4,3,3,2];
+  // Enforce square25 = 2 * square20 and 20x30 between them
+  let hcRowTots=distributeInt(hcTot, hcWeights);
+  if(hcTot>=10){
+    const sq20=Math.max(1,Math.round(hcTot*0.065));
+    const sq25=sq20*2;
+    const r2030=Math.max(sq20,Math.min(sq25,Math.round(sq20*1.5)));
+    hcRowTots[4]=sq20; hcRowTots[5]=sq25; hcRowTots[7]=r2030;
+    const fixedSum=sq20+sq25+r2030;
+    const remTot=Math.max(0,hcTot-fixedSum);
+    const otherIdxs=[0,1,2,3,6,8];
+    const otherDist=distributeInt(remTot, otherIdxs.map(i=>hcWeights[i]));
+    otherIdxs.forEach((idx,j)=>{hcRowTots[idx]=otherDist[j];});
+  }
+  const hc=hcSizes.map((sz,ri)=>{
+    const w=sz==='قلب وسط'?[1,1.2,1.1,0]:[1.15,1.1,1,0.85];
+    const cols=distributeInt(hcRowTots[ri], w);
+    return {size:sz, cols};
+  });
+
+  // 2. Classic (12 sizes; مربع 25 = 2 * مربع 20, 20*30 between them, قلب كبير = 0)
+  const clSizes=['مدور 20','مدور 22','مدور 24','مدور 26','مربع 20','مربع 25','مربع 30','مستطيل 20×30','مستطيل 30×40','قلب صغير','قلب وسط','قلب كبير'];
+  const clWeights=[18,21,21,18,10,20,8,14,2,4,4,0];
+  let clVals=distributeInt(clTot, clWeights);
+  clVals[11]=0;
+  if(clTot>=15){
+    const sq20=Math.max(1,Math.round(clTot*(10/140)));
+    const sq25=sq20*2;
+    const r2030=Math.max(sq20+1,Math.min(sq25-1,Math.round(sq20*1.4)));
+    clVals[4]=sq20; clVals[5]=sq25; clVals[7]=r2030;
+    const fixedSum=sq20+sq25+r2030;
+    const remTot=Math.max(0,clTot-fixedSum);
+    const otherIdxs=[0,1,2,3,6,8,9,10];
+    const otherDist=distributeInt(remTot, otherIdxs.map(i=>clWeights[i]));
+    otherIdxs.forEach((idx,j)=>{clVals[idx]=otherDist[j];});
+  }
+  const cl=clSizes.map((sz,i)=>({size:sz, qty:clVals[i]}));
+
+  // 3. Special (3 types; اسبيشيال 2 سيزون lowest)
+  const spNames=['اسبيشيال 2 سيزون','اسبيشيال 4 سيزون','اسبيشيال 12 سيزون'];
+  const spVals=distributeInt(spTot, [1,4,3]);
+  if(spTot>=4 && spVals[0]>=spVals[1]){spVals[0]=Math.max(1,spVals[1]-1); spVals[2]=spTot-spVals[0]-spVals[1];}
+  const sp=spNames.map((nm,i)=>({name:nm, qty:spVals[i]}));
+
+  return {hc, cl, sp};
+}
+
+function renderTorteModal(){
+  const hcTot=torteState.hc.reduce((a,r)=>a+r.cols.reduce((x,y)=>x+y,0),0);
+  const clTot=torteState.cl.reduce((a,r)=>a+r.qty,0);
+  const spTot=torteState.sp.reduce((a,r)=>a+r.qty,0);
+  const grand=hcTot+clTot+spTot;
+
+  $('#tm-title').textContent=`🎂 كشف التورت — ${torteState.dayLabel}`;
+  $('#tm-kpis').innerHTML=[
+    ['الإجمالي الكلي', f(grand)],
+    ['الكلاسيك', f(clTot)],
+    ['الهاي كلاسيك', f(hcTot)],
+    ['السبشيال', f(spTot)]
+  ].map(a=>`<div>${a[0]}<b>${a[1]}</b></div>`).join('');
+
+  const hcColTots=[0,1,2,3].map(ci=>torteState.hc.reduce((a,r)=>a+r.cols[ci],0));
+  const hcRows=torteState.hc.map((r,ri)=>{
+    const rt=r.cols.reduce((a,b)=>a+b,0);
+    return `<tr>
+      <td><b>${r.size}</b></td>
+      ${r.cols.map((v,ci)=>`<td><input type="number" min="0" step="1" class="tm-in" data-sec="hc" data-r="${ri}" data-c="${ci}" value="${v}" style="width:48px;text-align:center;padding:3px;border-radius:7px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-weight:700"></td>`).join('')}
+      <td><b>${rt}</b></td>
+    </tr>`;
+  }).join('');
+
+  const clRows=torteState.cl.map((r,ri)=>`<tr>
+    <td><b>${r.size}</b></td>
+    <td><input type="number" min="0" step="1" class="tm-in" data-sec="cl" data-r="${ri}" value="${r.qty}" style="width:62px;text-align:center;padding:3px;border-radius:7px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-weight:700"></td>
+  </tr>`).join('');
+
+  const spRows=torteState.sp.map((r,ri)=>`<tr>
+    <td><b>${r.name}</b></td>
+    <td><input type="number" min="0" step="1" class="tm-in" data-sec="sp" data-r="${ri}" value="${r.qty}" style="width:62px;text-align:center;padding:3px;border-radius:7px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-weight:700"></td>
+  </tr>`).join('');
+
+  $('#tm-body').innerHTML=`
+    <div style="margin-bottom:12px">
+      <h4 style="margin:0 0 6px;color:var(--p);font-size:13.5px">✨ التورت الهاي كلاسيك (${hcTot})</h4>
+      <div class="sc"><table class="tb" style="min-width:480px">
+        <tr><th>المقاس</th><th>بيستاشيو وايت+روشيه</th><th>توينز فوريست</th><th>وايت+ميلك شوكليت</th><th>4 أشكال</th><th>الإجمالي</th></tr>
+        ${hcRows}
+        <tr style="background:rgba(123,79,176,.08)"><td><b>الإجمالي</b></td>${hcColTots.map(v=>`<td><b>${v}</b></td>`).join('')}<td><b>${hcTot}</b></td></tr>
+      </table></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+      <div>
+        <h4 style="margin:0 0 6px;color:var(--p);font-size:13.5px">🎂 التورت الكلاسيك (${clTot})</h4>
+        <div class="sc"><table class="tb">
+          <tr><th>المقاس</th><th>العدد</th></tr>
+          ${clRows}
+          <tr style="background:rgba(123,79,176,.08)"><td><b>الإجمالي</b></td><td><b>${clTot}</b></td></tr>
+        </table></div>
+      </div>
+      <div>
+        <h4 style="margin:0 0 6px;color:var(--p);font-size:13.5px">👑 التورت السبشيال (${spTot})</h4>
+        <div class="sc"><table class="tb">
+          <tr><th>النوع</th><th>العدد</th></tr>
+          ${spRows}
+          <tr style="background:rgba(123,79,176,.08)"><td><b>الإجمالي</b></td><td><b>${spTot}</b></td></tr>
+        </table></div>
+        <div style="margin-top:10px;padding:10px 12px;border-radius:11px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.28);font-size:12px;line-height:1.6">
+          <b>📌 ملحوظات التشغيل:</b><br>
+          • إرسال التورت الهاي كلاسيك بدري في الصباح.<br>
+          • إرسال أول دور حسب المطلوب.
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function downloadTorteCardImage(){
+  if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+  const dark=torteState.dark;
+  const hcTot=torteState.hc.reduce((a,r)=>a+r.cols.reduce((x,y)=>x+y,0),0);
+  const clTot=torteState.cl.reduce((a,r)=>a+r.qty,0);
+  const spTot=torteState.sp.reduce((a,r)=>a+r.qty,0);
+  const grand=hcTot+clTot+spTot;
+
+  const W=740, H=880, dpr=2;
+  const cv=document.createElement('canvas');
+  cv.width=W*dpr; cv.height=H*dpr;
+  const ctx=cv.getContext('2d');
+  ctx.scale(dpr,dpr);
+  ctx.direction='rtl';
+
+  const C=dark?{
+    bg:'#0f0b1a', card:'#171226', box:'#1d1630', bd:'#2e244d', th:'#251d3d', sum:'#241c3b',
+    tx:'#f4f0ff', mu:'#b6a8d9', acc:'#c084fc', zero:'#6e638c', pillBg:'rgba(168,85,247,.2)', pillTx:'#d8b4fe'
+  }:{
+    bg:'#f4effa', card:'#ffffff', box:'#faf7ff', bd:'#e3d6f3', th:'#efe7fa', sum:'#e9ddfa',
+    tx:'#241438', mu:'#6e5c8a', acc:'#6d28d9', zero:'#b8acc9', pillBg:'rgba(109,40,217,.12)', pillTx:'#5b21b6'
+  };
+
+  ctx.fillStyle=C.bg; ctx.fillRect(0,0,W,H);
+  roundRectPath(ctx,14,14,W-28,H-28,18);
+  ctx.fillStyle=C.card; ctx.fill();
+  ctx.lineWidth=1.2; ctx.strokeStyle=C.bd; ctx.stroke();
+
+  // Header
+  ctx.textAlign='right';
+  ctx.fillStyle=C.tx; ctx.font='800 18px Cairo, sans-serif';
+  ctx.fillText('🎂 مستهدف التورت — فرع الشرق', W-30, 46);
+  ctx.fillStyle=C.mu; ctx.font='500 12px Cairo, sans-serif';
+  ctx.fillText('تقدير احتياجات الغد · توزيع معتمد حسب المقاسات والنكهات', W-30, 66);
+
+  // Day pill
+  roundRectPath(ctx,28,28,155,30,15);
+  const g=ctx.createLinearGradient(28,28,183,58);
+  g.addColorStop(0,'#6d28d9'); g.addColorStop(1,'#9333ea');
+  ctx.fillStyle=g; ctx.fill();
+  ctx.textAlign='center'; ctx.fillStyle='#fff'; ctx.font='700 12.5px Cairo, sans-serif';
+  ctx.fillText(torteState.dayLabel, 105, 48);
+
+  // 4 KPIs
+  const kpiData=[['الإجمالي الكلي',grand,true],['الكلاسيك',clTot,false],['الهاي كلاسيك',hcTot,false],['السبشيال',spTot,false]];
+  const kw=(W-56-24)/4;
+  kpiData.forEach((k,i)=>{
+    const kx=W-28-(i+1)*kw-i*8;
+    roundRectPath(ctx,kx,82,kw,52,12);
+    ctx.fillStyle=k[2]?(dark?'rgba(109,40,217,.35)':'rgba(109,40,217,.12)'):C.box;
+    ctx.fill();
+    ctx.strokeStyle=k[2]?'#7c3aed':C.bd; ctx.stroke();
+    ctx.fillStyle=C.mu; ctx.font='600 11px Cairo, sans-serif';
+    ctx.fillText(k[0], kx+kw/2, 101);
+    ctx.fillStyle=k[2]?C.acc:C.tx; ctx.font='800 18px Cairo, sans-serif';
+    ctx.fillText(String(k[1]), kx+kw/2, 124);
+  });
+
+  // High Classic Table Box
+  roundRectPath(ctx,28,146,W-56,346,14);
+  ctx.fillStyle=C.box; ctx.fill(); ctx.strokeStyle=C.bd; ctx.stroke();
+  ctx.textAlign='right'; ctx.fillStyle=C.acc; ctx.font='800 13.5px Cairo, sans-serif';
+  ctx.fillText('✨ التورت الهاي كلاسيك', W-42, 170);
+  roundRectPath(ctx,42,155,74,22,11); ctx.fillStyle=C.pillBg; ctx.fill();
+  ctx.textAlign='center'; ctx.fillStyle=C.pillTx; ctx.font='700 11px Cairo, sans-serif';
+  ctx.fillText(`${hcTot} تورتة`, 79, 170);
+
+  const hcColsX=[W-44, W-185, W-315, W-455, W-575, W-655];
+  const hcHeaders=['المقاس','بيستاشيو وايت+روشيه','توينز فوريست','وايت+ميلك شوكليت','4 أشكال','الإجمالي'];
+  ctx.fillStyle=C.th; ctx.fillRect(36,180,W-72,26);
+  hcHeaders.forEach((h,ci)=>{
+    ctx.textAlign=ci===0?'right':'center';
+    ctx.fillStyle=C.mu; ctx.font='700 11px Cairo, sans-serif';
+    ctx.fillText(h, hcColsX[ci], 197);
+  });
+  torteState.hc.forEach((r,ri)=>{
+    const y=224+ri*26;
+    ctx.strokeStyle=C.bd; ctx.beginPath(); ctx.moveTo(36,y+7); ctx.lineTo(W-36,y+7); ctx.stroke();
+    ctx.textAlign='right'; ctx.fillStyle=C.tx; ctx.font='700 11.5px Cairo, sans-serif';
+    ctx.fillText(r.size, hcColsX[0], y);
+    r.cols.forEach((v,ci)=>{
+      ctx.textAlign='center';
+      ctx.fillStyle=v===0?C.zero:C.tx; ctx.font=v===0?'500 11.5px Cairo, sans-serif':'700 12px Cairo, sans-serif';
+      ctx.fillText(String(v), hcColsX[ci+1], y);
+    });
+    const rt=r.cols.reduce((a,b)=>a+b,0);
+    ctx.fillStyle=C.acc; ctx.font='800 12px Cairo, sans-serif';
+    ctx.fillText(String(rt), hcColsX[5], y);
+  });
+  const hcColTots=[0,1,2,3].map(ci=>torteState.hc.reduce((a,r)=>a+r.cols[ci],0));
+  ctx.fillStyle=C.sum; ctx.fillRect(36,458,W-72,26);
+  ctx.textAlign='right'; ctx.fillStyle=C.acc; ctx.font='800 12px Cairo, sans-serif';
+  ctx.fillText('الإجمالي', hcColsX[0], 475);
+  hcColTots.forEach((v,ci)=>{ctx.textAlign='center';ctx.fillText(String(v),hcColsX[ci+1],475);});
+  ctx.textAlign='center'; ctx.fillText(String(hcTot), hcColsX[5], 475);
+
+  // Bottom Left: Classic (2 sub-columns of 6 rows)
+  const clW=395, clX=W-28-clW;
+  roundRectPath(ctx,clX,504,clW,325,14);
+  ctx.fillStyle=C.box; ctx.fill(); ctx.strokeStyle=C.bd; ctx.stroke();
+  ctx.textAlign='right'; ctx.fillStyle=C.acc; ctx.font='800 13.5px Cairo, sans-serif';
+  ctx.fillText('🎂 التورت الكلاسيك', clX+clW-14, 528);
+  roundRectPath(ctx,clX+14,513,78,22,11); ctx.fillStyle=C.pillBg; ctx.fill();
+  ctx.textAlign='center'; ctx.fillStyle=C.pillTx; ctx.font='700 11px Cairo, sans-serif';
+  ctx.fillText(`${clTot} تورتة`, clX+53, 528);
+
+  ctx.fillStyle=C.th; ctx.fillRect(clX+8,538,clW-16,25);
+  ctx.fillStyle=C.mu; ctx.font='700 11px Cairo, sans-serif';
+  ctx.textAlign='right'; ctx.fillText('المقاس', clX+clW-16, 554);
+  ctx.textAlign='center'; ctx.fillText('العدد', clX+clW-135, 554);
+  ctx.textAlign='right'; ctx.fillText('المقاس', clX+185, 554);
+  ctx.textAlign='center'; ctx.fillText('العدد', clX+42, 554);
+
+  for(let i=0;i<6;i++){
+    const y=582+i*35;
+    const L=torteState.cl[i], R=torteState.cl[i+6];
+    ctx.strokeStyle=C.bd; ctx.beginPath(); ctx.moveTo(clX+8,y+10); ctx.lineTo(clX+clW-8,y+10); ctx.stroke();
+    ctx.textAlign='right'; ctx.fillStyle=C.tx; ctx.font='700 11.5px Cairo, sans-serif';
+    ctx.fillText(L.size, clX+clW-16, y);
+    ctx.textAlign='center'; ctx.fillStyle=L.qty?C.acc:C.zero; ctx.font='800 12.5px Cairo, sans-serif';
+    ctx.fillText(String(L.qty), clX+clW-135, y);
+
+    ctx.textAlign='right'; ctx.fillStyle=C.tx; ctx.font='700 11.5px Cairo, sans-serif';
+    ctx.fillText(R.size, clX+185, y);
+    ctx.textAlign='center'; ctx.fillStyle=R.qty?C.acc:C.zero; ctx.font='800 12.5px Cairo, sans-serif';
+    ctx.fillText(String(R.qty), clX+42, y);
+  }
+  ctx.fillStyle=C.sum; ctx.fillRect(clX+8,793,clW-16,28);
+  ctx.textAlign='right'; ctx.fillStyle=C.acc; ctx.font='800 12px Cairo, sans-serif';
+  ctx.fillText('إجمالي التورت الكلاسيك', clX+clW-16, 811);
+  ctx.textAlign='center'; ctx.fillText(String(clTot), clX+42, 811);
+
+  // Bottom Right: Special + Notes
+  const spW=W-56-clW-12, spX=28;
+  roundRectPath(ctx,spX,504,spW,205,14);
+  ctx.fillStyle=C.box; ctx.fill(); ctx.strokeStyle=C.bd; ctx.stroke();
+  ctx.textAlign='right'; ctx.fillStyle=C.acc; ctx.font='800 13.5px Cairo, sans-serif';
+  ctx.fillText('👑 التورت السبشيال', spX+spW-14, 528);
+  roundRectPath(ctx,spX+12,513,68,22,11); ctx.fillStyle=C.pillBg; ctx.fill();
+  ctx.textAlign='center'; ctx.fillStyle=C.pillTx; ctx.font='700 11px Cairo, sans-serif';
+  ctx.fillText(`${spTot} تورت`, spX+46, 528);
+
+  ctx.fillStyle=C.th; ctx.fillRect(spX+8,538,spW-16,25);
+  ctx.fillStyle=C.mu; ctx.font='700 11px Cairo, sans-serif';
+  ctx.textAlign='right'; ctx.fillText('النوع', spX+spW-16, 554);
+  ctx.textAlign='center'; ctx.fillText('العدد', spX+40, 554);
+
+  torteState.sp.forEach((r,i)=>{
+    const y=584+i*32;
+    ctx.strokeStyle=C.bd; ctx.beginPath(); ctx.moveTo(spX+8,y+10); ctx.lineTo(spX+spW-8,y+10); ctx.stroke();
+    ctx.textAlign='right'; ctx.fillStyle=C.tx; ctx.font='700 11.5px Cairo, sans-serif';
+    ctx.fillText(r.name, spX+spW-16, y);
+    ctx.textAlign='center'; ctx.fillStyle=C.acc; ctx.font='800 12.5px Cairo, sans-serif';
+    ctx.fillText(String(r.qty), spX+40, y);
+  });
+  ctx.fillStyle=C.sum; ctx.fillRect(spX+8,673,spW-16,28);
+  ctx.textAlign='right'; ctx.fillStyle=C.acc; ctx.font='800 12px Cairo, sans-serif';
+  ctx.fillText('الإجمالي', spX+spW-16, 691);
+  ctx.textAlign='center'; ctx.fillText(String(spTot), spX+40, 691);
+
+  // Notes Box
+  roundRectPath(ctx,spX,721,spW,108,12);
+  ctx.fillStyle=dark?'rgba(245,158,11,.12)':'rgba(245,158,11,.1)'; ctx.fill();
+  ctx.strokeStyle='rgba(245,158,11,.35)'; ctx.stroke();
+  ctx.textAlign='right'; ctx.fillStyle=dark?'#fde68a':'#92400e'; ctx.font='800 11.5px Cairo, sans-serif';
+  ctx.fillText('📌 ملحوظات التشغيل:', spX+spW-12, 744);
+  ctx.font='600 10.8px Cairo, sans-serif';
+  ctx.fillText('• إرسال التورت الهاي كلاسيك بدري في الصباح.', spX+spW-12, 768);
+  ctx.fillText('• إرسال أول دور حسب المطلوب.', spX+spW-12, 790);
+
+  // Footer
+  ctx.textAlign='center'; ctx.fillStyle=C.mu; ctx.font='600 10.5px Cairo, sans-serif';
+  ctx.fillText('كنترول الشرق · لوحة متابعة المنتجات — فرع الشرق', W/2, 852);
+
+  cv.toBlob(blob=>{
+    if(!blob) return;
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=`مستهدف-التورت-${torteState.dayLabel.replace(/[\s\/]+/g,'-')}.png`;
+    a.click();
+    showToast('تم تحميل صورة كشف التورت');
+  },'image/png');
+}
+
+$('#ord-torte-btn')?.addEventListener('click',()=>{
+  const {rows,targetType,tm}=buildOrderRows();
+  const tRows=rows.filter(r=>r.sec==='التورت');
+  const getQ=nm=>{const hit=tRows.find(r=>r.name===nm);return hit?hit.finalQty:0;};
+  const clTot=getQ('الكلاسيك'), hcTot=getQ('الهاي كلاسيك'), spTot=getQ('السبشيال');
+  const dist=buildTorteDistribution(clTot,hcTot,spTot);
+  torteState={
+    ...dist,
+    dayLabel:$('#ord-type').value==='auto'?`${tm.wd} ${isoToDMY(tm.iso)}`:targetType,
+    dark:isDashDark()
+  };
+  renderTorteModal();
+  $('#torte-modal').style.display='grid';
+});
+$('#tm-body')?.addEventListener('input',e=>{
+  const inp=e.target.closest('.tm-in'); if(!inp) return;
+  const val=Math.max(0,parseInt(inp.value,10)||0);
+  const sec=inp.dataset.sec, r=+inp.dataset.r;
+  if(sec==='hc'){torteState.hc[r].cols[+inp.dataset.c]=val;}
+  else if(sec==='cl'){torteState.cl[r].qty=val;}
+  else if(sec==='sp'){torteState.sp[r].qty=val;}
+  renderTorteModal();
+});
+$('#tm-theme')?.addEventListener('click',()=>{
+  torteState.dark=!torteState.dark;
+  showToast(torteState.dark?'تم اختيار الثيم الداكن للصورة':'تم اختيار الثيم الفاتح للصورة');
+});
+$('#tm-img')?.addEventListener('click',()=>downloadTorteCardImage());
+$('#tm-x')?.addEventListener('click',()=>{$('#torte-modal').style.display='none';});
+$('#torte-modal')?.addEventListener('click',e=>{if(e.target.id==='torte-modal')$('#torte-modal').style.display='none';});
 
 /* ============== SECTION ORDER IMAGE GENERATOR (DESIGN #3) ============== */
 const HDR_LOGO_URI='data:image/png;base64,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';
