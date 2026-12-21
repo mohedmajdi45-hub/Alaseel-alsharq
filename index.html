@@ -383,9 +383,11 @@ body.subpage .hero-brand p{display:none}
 .sup-flag.sup{background:rgba(245,158,11,.16);color:#b45309;border:1px solid rgba(245,158,11,.35)}
 .sup-flag.wk{background:rgba(239,68,68,.13);color:#b91c1c;border:1px solid rgba(239,68,68,.3)}
 .sup-flag.ok{background:rgba(16,185,129,.14);color:#047857;border:1px solid rgba(16,185,129,.3)}
+.sup-flag.unavail{background:rgba(100,116,139,.14);color:#475569;border:1px solid rgba(100,116,139,.32)}
 [data-theme="dark"] .sup-flag.sup{color:#fcd34d}
 [data-theme="dark"] .sup-flag.wk{color:#fca5a5}
 [data-theme="dark"] .sup-flag.ok{color:#6ee7b7}
+[data-theme="dark"] .sup-flag.unavail{color:#cbd5e1}
 .zero-tg-warn{margin:10px 0;padding:10px 13px;border-radius:12px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.38);color:#92400e;font-size:12.5px;line-height:1.6}
 [data-theme="dark"] .zero-tg-warn{color:#fde68a}
 
@@ -1099,8 +1101,9 @@ function getSupplyDiag(sec, r){
   const tg=getItemPeriodTarget(sec, r);
   if(tg<=0) return {code:'na', html:'', short:''};
   const sold=r[2]||0, avail=r[1]||0;
+  if(avail<=0) return {code:'unavail', html:'<span class="sup-flag unavail">⛔ غير متاح</span>', short:'⛔ غير متاح'};
   if(sold>=tg*0.85) return {code:'ok', html:'<span class="sup-flag ok">✅ محقق</span>', short:''};
-  if(avail>0 && avail<tg) return {code:'sup', html:'<span class="sup-flag sup">📦 قلة توريد</span>', short:'📦 قلة توريد'};
+  if(avail<tg) return {code:'sup', html:'<span class="sup-flag sup">📦 قلة توريد</span>', short:'📦 قلة توريد'};
   return {code:'wk', html:'<span class="sup-flag wk">📉 ضعف بيع</span>', short:'📉 ضعف بيع'};
 }
 async function pushLastUpdated(reason='update'){
@@ -2091,7 +2094,7 @@ $('#bars').onclick=e=>{
 const itemOpenGap=(sec,r)=>{const ftg=getItemFullTarget(sec,r);if(ftg<=0)return{ftg:0,op:0,gap:0,pct:0};const op=Array.isArray(r[14])?r[14].reduce((a,b)=>a+(b||0),0):((r[11]||0)>0?r[9]:r[1]);const gap=Math.max(0,ftg-op);return{ftg,op,gap,pct:gap/ftg};};
 const KF={t:r=>r[7]||0,n:r=>r[0],s:r=>r[2],q:rt,tg:r=>{const t=getItemPeriodTarget(cur,r);return t?r[2]/t:0},op:r=>itemOpenGap(cur,r).gap,d:r=>r[3],o:r=>r[4],a:r=>r[3]?r[2]/r[3]:0};
 const sp=r=>{const dts=D.daily.map(x=>x[0]);const m=Math.max(1,...r[6]);return '<span class="sp">'+r[6].map((v,i)=>{const c=r[5][i];return `<i class="${c=='x'?'so':c=='.'?'na':''}" style="height:${c=='.'?8:Math.max(10,v/m*100)}%" title="${dts[i]}: ${c=='.'?'غير متوفر':v}"></i>`}).join('')+'</span>'};
-const pills=r=>{if(!r[2])return '<b class="pl z">ما اتباعش</b>';let o='';if(often(r))o+='<b class="pl r">بيخلص</b>';if(strong(r))o+='<b class="pl g">بيتسحب</b>';else if(weak(r)){const sd=typeof cur!=='undefined'?getSupplyDiag(cur,r):{code:'na'};o+=sd.code==='sup'?'<span class="sup-flag sup">📦 قلة توريد</span>':'<span class="sup-flag wk">📉 ضعف بيع</span>';}return o||'<b class="pl m">متوسط</b>'};
+const pills=r=>{if(!r[2])return '<b class="pl z">ما اتباعش</b>';let o='';if(often(r))o+='<b class="pl r">بيخلص</b>';if(strong(r))o+='<b class="pl g">بيتسحب</b>';else if(weak(r)){const sd=typeof cur!=='undefined'?getSupplyDiag(cur,r):{code:'na'};o+=sd.code==='unavail'?'<span class="sup-flag unavail">⛔ غير متاح</span>':(sd.code==='sup'?'<span class="sup-flag sup">📦 قلة توريد</span>':'<span class="sup-flag wk">📉 ضعف بيع</span>');}return o||'<b class="pl m">متوسط</b>'};
 function chips(){$('#ch').innerHTML=D.secs.map(s=>s[0]).map(n=>`<button class="${n==cur?'on':''}" data-s="${n}">${n}</button>`).join('')}
 const det=r=>{const dts=D.daily.map(x=>x[0]),v=r[6],m=Math.max(1,...v),z=r[5].split('').filter((c,i)=>c!='.'&&!v[i]).length,bi=v.indexOf(Math.max(...v)),es=cur.replace(/'/g,"\'"),en=r[0].replace(/'/g,"\'");return `<tr class="dtl"><td colspan="11"><div class="dh"><span>أعلى يوم<b>${f(Math.max(...v))} (${dts[bi]||''})</b></span><span>أيام بدون مبيعات<b>${z}</b></span><span>خلصت<b>${r[4]} يوم</b></span><span>وصل طيبة<b>${r[7]?f(r[7])+' ('+r[8]+' يوم)':'—'}</b></span><button type="button" class="pb g" onclick="event.stopPropagation();openItemCard('${es}','${en}')" style="padding:4px 10px;font-size:11.5px;flex:none">🔍 بطاقة أداء الصنف</button></div><div class="sc"><div class="db">${v.map((x,i)=>{const c=r[5][i];return `<span class="${c=='x'?'so':c=='.'?'na':''}" title="${dts[i]}: ${c=='.'?'غير متوفر':x}">${c=='.'?'':'<i style="font-style:normal">'+x+'</i>'}<u style="height:${c=='.'?4:Math.max(4,x/m*70)}px"></u></span>`}).join('')}</div><div class="lb">${dts.map(d=>`<s>${d.slice(0,5)}</s>`).join('')}</div></div></td></tr>`};
 function ex(){
@@ -4939,7 +4942,7 @@ function renderTargetsPage(){
 
   $('#tg-tb').innerHTML='<tr><th>الصنف</th><th>القسم</th><th>المستهدف</th><th>المباع</th><th>نسبة التحقيق</th><th>التشخيص</th></tr>'+(
     filtItems.map(x=>{
-      const diag=x.pct>=0.85?'<span class="sup-flag ok">✅ محقق</span>':(x.avail>0&&x.avail<x.tg?'<span class="sup-flag sup">📦 قلة توريد</span>':'<span class="sup-flag wk">📉 ضعف بيع</span>');
+      const diag=x.pct>=0.85?'<span class="sup-flag ok">✅ محقق</span>':(x.avail<=0?'<span class="sup-flag unavail">⛔ غير متاح</span>':(x.avail<x.tg?'<span class="sup-flag sup">📦 قلة توريد</span>':'<span class="sup-flag wk">📉 ضعف بيع</span>'));
       const escSec=x.sec.replace(/'/g,"\'"), escName=x.name.replace(/'/g,"\'");
       return `<tr><td><button type="button" onclick="openItemCard('${escSec}','${escName}')" style="background:none;border:0;padding:0;color:var(--p);font:inherit;font-weight:700;cursor:pointer;text-align:right;text-decoration:underline;text-decoration-color:rgba(124,58,237,.35)">${x.name}</button></td><td style="color:var(--mu)">${x.sec}</td><td>${f(x.tg)}</td><td><b>${f(x.sold)}</b></td><td>${pctBadge(x.pct)}</td><td>${diag}</td></tr>`;
     }).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--mu)">مفيش أصناف مطابقة</td></tr>'
@@ -4997,7 +5000,7 @@ function renderRadarPage(){
     rows.map(x=>{
       const badge=x.cls==='A'?'<span class="abc-a">فئة A</span>':(x.cls==='B'?'<span class="abc-b">فئة B</span>':'<span class="abc-c">فئة C</span>');
       const sd=getSupplyDiag(x.sec, x.r);
-      const rec=x.cls==='A'?'حافظ على التوفر وارفع الطلبية':(x.cls==='B'?'استمر بنفس المعدل':(sd.code==='sup'?'<span class="sup-flag sup">📦 قلة توريد</span> زوّد التوريد قبل الحكم':'<span class="sup-flag wk">📉 ضعف بيع</span> قلل الطلبية'));
+      const rec=x.cls==='A'?'حافظ على التوفر وارفع الطلبية':(x.cls==='B'?'استمر بنفس المعدل':(sd.code==='unavail'?'<span class="sup-flag unavail">⛔ غير متاح</span> راجع التوريد':(sd.code==='sup'?'<span class="sup-flag sup">📦 قلة توريد</span> زوّد التوريد قبل الحكم':'<span class="sup-flag wk">📉 ضعف بيع</span> قلل الطلبية')));
       const escSec=x.sec.replace(/'/g,"\'"), escName=x.name.replace(/'/g,"\'");
       return `<tr><td><button type="button" onclick="openItemCard('${escSec}','${escName}')" style="background:none;border:0;padding:0;color:var(--p);font:inherit;font-weight:700;cursor:pointer;text-align:right;text-decoration:underline;text-decoration-color:rgba(124,58,237,.35)">${x.name}</button></td><td style="color:var(--mu)">${x.sec}</td><td>${badge}</td><td>${f(x.sold)} / ${f(x.avail)}</td><td><b>${x.avg.toFixed(1)}</b></td><td>${pctBadge(x.rate)}</td><td>${x.tgPct!=null?pctBadge(x.tgPct):'—'}</td><td>${x.so} من ${x.days}</td><td style="font-size:12px;color:var(--mu)">${rec}</td></tr>`;
     }).join('')||'<tr><td colspan="9" style="text-align:center;color:var(--mu)">لا توجد نتائج</td></tr>'
