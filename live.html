@@ -530,6 +530,7 @@ button,input{font-family:inherit}
       <button type="button" class="fchip" data-f="sup">📦 قلة توريد</button>
       <button type="button" class="fchip" data-f="wk">📉 ضعف بيع</button>
       <button type="button" class="fchip" data-f="ok">✅ محقق</button>
+      <button type="button" class="fchip" data-f="noend">⏳ ناقص آخر المدة</button>
     </div>
 
     <div class="sec-head">
@@ -878,7 +879,9 @@ async function pullDay(silent=false){
     const data = await res.json();
     mergeRemoteItems(data && data.items);
     requests = (data && data.requests && typeof data.requests==='object') ? data.requests : {};
+    const _prevDone = (dayMeta && dayMeta.doneSecs && typeof dayMeta.doneSecs==='object') ? dayMeta.doneSecs : null;
     dayMeta = (data && data.meta && typeof data.meta==='object') ? data.meta : {};
+    if(!dayMeta.doneSecs && _prevDone && Object.keys(_prevDone).length) dayMeta.doneSecs = _prevDone;
     saveLocal();
     setSyncState('ok', '🟢 مباشر · متزامن');
     renderAll();
@@ -932,6 +935,13 @@ function startLiveStream(){
             requests = (d && typeof d==='object') ? d : {};
           } else if(p === '/meta'){
             dayMeta = (d && typeof d==='object') ? d : {};
+          } else if(p === '/meta/doneSecs'){
+            dayMeta.doneSecs = (d && typeof d === 'object') ? d : {};
+          } else if(p.startsWith('/meta/doneSecs/')){
+            const sn = decodeURIComponent(p.slice(15));
+            dayMeta.doneSecs = (dayMeta.doneSecs && typeof dayMeta.doneSecs === 'object') ? dayMeta.doneSecs : {};
+            if(d === null || d === false) delete dayMeta.doneSecs[sn];
+            else dayMeta.doneSecs[sn] = true;
           } else if(p.startsWith('/meta/')){
             const f = p.slice(6);
             if(d === null) delete dayMeta[f];
@@ -1126,13 +1136,14 @@ function renderKPIsAndChips(){
     const d = st.secDone[s.sec] || 0;
     const tot = s.items.length;
     const pct = tot ? Math.round((d / tot) * 100) : 0;
-    let sAv = 0, sTg = 0;
+    let sAv = 0, sTg = 0, sNoEnd = 0;
     FLAT_ITEMS.forEach(it => {
       if(it.sec !== s.sec) return;
       const rec = entries[it.key] || {};
       const o = parseFloat(rec.o)||0, r = parseFloat(rec.r)||0, t = parseFloat(rec.t)||0;
       sAv += (o + r + t);
       sTg += (getTarget(it) || 0);
+      if(rec.e === '' || rec.e === null || rec.e === undefined) sNoEnd++;
     });
     const overDiff = (sTg > 0 && sAv > sTg) ? (sAv - sTg) : 0;
     const overBadge = overDiff > 0 ? `<span class="over-tgt">▲ +${fmt(overDiff)}</span>` : '';
@@ -1143,7 +1154,7 @@ function renderKPIsAndChips(){
     return `<button type="button" class="dsec${act}${doneCls}" data-sec="${escAttr(s.sec)}">
       <div class="dsec-top"><span>${escHtml(s.sec)}</span><span>${badge}</span></div>
       <div class="dsec-metrics"><span>المتاح <b>${fmt(sAv)}</b></span><span class="dsec-sep">/</span><span>المستهدف <b>${fmt(sTg)}</b></span>${overBadge}</div>
-      <div class="dsec-cnt" style="opacity:.78;font-size:10.5px;margin-top:2px">جرد: ${d}/${tot} (${pct}%)${isManDone ? ' · مكتمل ✓' : ''}</div>
+      <div class="dsec-cnt" style="opacity:.82;font-size:10.5px;margin-top:2px">جرد: ${d}/${tot} (${pct}%) · ${sNoEnd > 0 ? `<span style="color:#d97706;font-weight:800">⏳ ناقص آخر جرد: ${sNoEnd}</span>` : '<span style="color:#16a34a;font-weight:800">✓ مقفل</span>'}${isManDone ? ' · مكتمل ✓' : ''}</div>
       <div class="dsec-bar"><i style="width:${pct}%"></i></div>
     </button>`;
   }).join('');
@@ -1256,6 +1267,7 @@ function getVisibleItems(){
       const c = calcItem(it, entries[it.key]);
       if(curFilter === 'req') return isReq(it.key);
       if(curFilter === 'todo') return !c.filled;
+      if(curFilter === 'noend') return c.e === null;
       return c.diag.code === curFilter;
     });
   }

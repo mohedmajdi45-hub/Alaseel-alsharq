@@ -616,6 +616,7 @@ body.subpage .hero-brand p{display:none}
     <button type="button" class="hl-btn" id="hl-refresh">🔄 تحديث لايف</button>
     <button type="button" class="hl-btn" id="hl-promote">📥 ترحيل اليوم للداشبورد</button>
     <button type="button" class="hl-btn" id="hl-dl-xlsx">📊 تحميل إكسيل</button>
+    <button type="button" class="hl-btn" id="hl-del-day" style="border-color:rgba(239,68,68,.45);color:#ef4444">🗑️ حذف يوم مرحّل</button>
   </div>
 </section>
 <div id="hl-rev-modal" hidden>
@@ -6301,6 +6302,31 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e
 
   const refBtn = document.getElementById('hl-refresh');
   if(refBtn) refBtn.addEventListener('click', loadLiveHomePulse);
+  const delDayBtn = document.getElementById('hl-del-day');
+  if(delDayBtn) delDayBtn.addEventListener('click', async () => {
+    if(typeof isUnlocked === 'function' && !isUnlocked()){
+      if(document.getElementById('pw-md')){
+        document.getElementById('pw-md').hidden = false;
+        const pin = document.getElementById('pw-in');
+        if(pin){ pin.value=''; setTimeout(()=>pin.focus(), 60); }
+      }
+      if(typeof showToast === 'function') showToast('افتح صلاحية الإدارة أولاً لحذف يوم مرحّل');
+      return;
+    }
+    const dayKey = todayISO();
+    const target = prompt('اكتب تاريخ اليوم المرحّل اللي عاوز تحذفه (بصيغة YYYY-MM-DD):', dayKey);
+    if(!target || !/^\d{4}-\d{2}-\d{2}$/.test(target.trim())) return;
+    const dk = target.trim();
+    if(!confirm(`متأكد إنك عاوز تحذف يوم ${dk} من الداشبورد؟`)) return;
+    try{
+      await fetch(`${LIVE_FB_DB}/customDays/${dk}.json`, {method:'DELETE'});
+      if(typeof customDays === 'object' && customDays){ delete customDays[dk]; }
+      if(typeof showToast === 'function') showToast(`✅ تم حذف يوم ${dk} من الداشبورد — جاري التحديث`);
+      setTimeout(() => location.reload(), 800);
+    }catch(e){
+      if(typeof showToast === 'function') showToast('تعذر حذف اليوم — تأكد من الاتصال بالإنترنت');
+    }
+  });
   setTimeout(loadLiveHomePulse, 600);
   setInterval(loadLiveHomePulse, 30000);
 })();
