@@ -531,6 +531,7 @@ button,input{font-family:inherit}
       <button type="button" class="fchip" data-f="wk">📉 ضعف بيع</button>
       <button type="button" class="fchip" data-f="ok">✅ محقق</button>
       <button type="button" class="fchip" data-f="noend">⏳ ناقص آخر المدة</button>
+      <button type="button" class="fchip" data-f="tiba">🚚 وارد طيبة</button>
     </div>
 
     <div class="sec-head">
@@ -1268,6 +1269,7 @@ function getVisibleItems(){
       if(curFilter === 'req') return isReq(it.key);
       if(curFilter === 'todo') return !c.filled;
       if(curFilter === 'noend') return c.e === null;
+      if(curFilter === 'tiba') return (c.t || 0) > 0;
       return c.diag.code === curFilter;
     });
   }
@@ -1285,7 +1287,13 @@ function renderCards(){
     if(c.filled){ _sAv += (c.avail||0); _sSd += (c.sold||0); }
     _sTg += (c.tg||0);
   });
-  $('#cur-sec-meta').textContent = `${list.length} صنف · المتاح: ${fmt(_sAv)} · المباع: ${fmt(_sSd)} · المستهدف: ${fmt(_sTg)}`;
+  if(curFilter === 'tiba'){
+    let _sTiba = 0;
+    list.forEach(it => { const rec = entries[it.key] || {}; _sTiba += (parseNum(rec.t) || 0); });
+    $('#cur-sec-meta').textContent = `${list.length} صنف من طيبة · إجمالي وارد طيبة: ${fmt(_sTiba)}`;
+  } else {
+    $('#cur-sec-meta').textContent = `${list.length} صنف · المتاح: ${fmt(_sAv)} · المباع: ${fmt(_sSd)} · المستهدف: ${fmt(_sTg)}`;
+  }
   const _sdBtn = $('#btn-sec-done');
   if(_sdBtn){
     const _isAll = (!searchQ && curFilter==='all' && curSec);

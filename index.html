@@ -633,6 +633,7 @@ body.subpage .hero-brand p{display:none}
       <span id="hl-rm-unavail">⛔ غير متاح: 0</span>
       <span id="hl-rm-sup">📦 قلة توريد: 0</span>
       <span id="hl-rm-wk">📉 ضعف بيع: 0</span>
+      <span id="hl-rm-tiba">🚚 وارد طيبة: 0</span>
     </div>
     <label for="hl-rm-note" style="display:block;font-size:12.5px;font-weight:800;margin-bottom:5px">📝 ملاحظات اليوم (اختياري)</label>
     <textarea id="hl-rm-note" class="hl-rm-note" placeholder="مثال: يوم ممطر، ضعف توريد في قسم البيكري، إقبال عالي بعد العصر…"></textarea>
@@ -6189,17 +6190,18 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e
         return;
       }
       const mapped = {};
-      let totAvail = 0, totSold = 0, unavail = 0, sup = 0, wk = 0;
+      let totAvail = 0, totSold = 0, totTiba = 0, tibaCnt = 0, unavail = 0, sup = 0, wk = 0;
       entries.forEach(([k, v]) => {
         const parts = k.split('__');
-        const sec = parts[0] || 'عام';
-        const nm = parts.slice(1).join('__') || k;
+        const sec = (v.sec || parts[0] || 'عام').trim();
+        const nm = (v.name || parts.slice(1).join('__') || k).trim();
         const o = parseFloat(v.o)||0, rr = parseFloat(v.r)||0, t = parseFloat(v.t)||0;
         const avail = o + rr + t;
         const hasE = (v.e!=='' && v.e!=null);
         const rem = hasE ? (parseFloat(v.e)||0) : avail;
         const sold = Math.max(0, avail - rem);
         totAvail += avail; totSold += sold;
+        if(t > 0){ totTiba += t; tibaCnt++; }
         if(avail <= 0) unavail++;
         else if(hasE){
           const pct = avail > 0 ? (sold / avail) * 100 : 0;
@@ -6219,6 +6221,7 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e
       document.getElementById('hl-rm-unavail').textContent = `⛔ غير متاح: ${unavail}`;
       document.getElementById('hl-rm-sup').textContent = `📦 قلة توريد: ${sup}`;
       document.getElementById('hl-rm-wk').textContent = `📉 ضعف بيع: ${wk}`;
+      const _tEl = document.getElementById('hl-rm-tiba'); if(_tEl) _tEl.textContent = `🚚 وارد طيبة: ${Math.round(totTiba*100)/100} (${tibaCnt} صنف)`;
       const existingNote = (typeof dayNotes !== 'undefined' && dayNotes[dayKey]) ? dayNotes[dayKey] : '';
       document.getElementById('hl-rm-note').value = existingNote;
       document.getElementById('hl-rev-modal').hidden = false;
