@@ -147,6 +147,9 @@ button,input{font-family:inherit}
 .sec-head h2{margin:0;font-size:15.5px;font-weight:900}
 .sec-done-btn{padding:5px 11px;border-radius:999px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.15s}
 .sec-done-btn.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.dsec-metrics{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11.5px;color:var(--tx);margin-top:3px}
+.dsec-metrics b{font-weight:900;color:var(--p)}
+.dsec-sep{opacity:.45}
 .over-tgt{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;background:rgba(245,158,11,.18);color:#d97706;border:1px solid rgba(245,158,11,.45);font-size:10.5px;font-weight:900}
 .sec-meta{font-size:12px;color:var(--mu);font-weight:700}
 
@@ -390,6 +393,34 @@ button,input{font-family:inherit}
 }
 
 [hidden]{display:none!important}
+
+/* === Compact Mobile Polish === */
+.cards{gap:8px}
+.card{padding:9px 10px;border-radius:13px}
+.card-top{gap:6px;margin-bottom:6px}
+.card-name{font-size:13.5px;line-height:1.25}
+.card-unit{font-size:10.5px}
+.num-grid,.inp-grid{gap:6px}
+.num-box input,.inp-box input,.card input[type="number"],.card input[type="text"]{
+  height:34px!important;padding:4px 6px!important;font-size:13.5px!important;border-radius:9px!important;
+}
+.num-box label,.inp-box label{font-size:10px!important;margin-bottom:2px!important}
+.card-foot,.card-stats{font-size:11px;margin-top:6px;padding-top:5px;gap:6px}
+.sec-head{margin:8px 2px 6px;gap:6px}
+.sec-head h2{font-size:14.5px}
+.sec-meta{font-size:11px}
+.sec-done-btn{padding:4px 9px;font-size:11px}
+.dsec{padding:7px 9px;border-radius:11px;gap:2px}
+.dsec-top{font-size:12.5px}
+.dsec-metrics{font-size:11px;gap:4px;margin-top:2px}
+.dsec-bar{height:4px;margin-top:3px}
+.over-tgt{padding:0 6px;font-size:10px;margin-inline-start:4px}
+
+.tbadge{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;white-space:nowrap}
+.tbadge.over{background:rgba(245,158,11,.18);color:#d97706;border:1px solid rgba(245,158,11,.45)}
+.tbadge.under{background:rgba(59,130,246,.16);color:#2563eb;border:1px solid rgba(59,130,246,.4)}
+.tbadge.zero{background:rgba(239,68,68,.16);color:#dc2626;border:1px solid rgba(239,68,68,.4)}
+.tbadge.eq{background:rgba(22,163,74,.16);color:#16a34a;border:1px solid rgba(22,163,74,.4)}
 </style>
 </head>
 <body>
@@ -1096,7 +1127,8 @@ function renderKPIsAndChips(){
     const tot = s.items.length;
     const pct = tot ? Math.round((d / tot) * 100) : 0;
     let sAv = 0, sTg = 0;
-    s.items.forEach(it => {
+    FLAT_ITEMS.forEach(it => {
+      if(it.sec !== s.sec) return;
       const rec = entries[it.key] || {};
       const o = parseFloat(rec.o)||0, r = parseFloat(rec.r)||0, t = parseFloat(rec.t)||0;
       sAv += (o + r + t);
@@ -1110,8 +1142,8 @@ function renderKPIsAndChips(){
     const badge = secReq[s.sec] ? '📣' : (isManDone ? '✅' : '');
     return `<button type="button" class="dsec${act}${doneCls}" data-sec="${escAttr(s.sec)}">
       <div class="dsec-top"><span>${escHtml(s.sec)}</span><span>${badge}</span></div>
-      <div class="dsec-cnt">المتاح: <b>${fmt(sAv)}</b> / المستهدف: <b>${fmt(sTg)}</b>${overBadge}</div>
-      <div class="dsec-cnt" style="opacity:.78;font-size:10.5px">جرد: ${d}/${tot} (${pct}%)${isManDone ? ' · مكتمل يدوياً' : ''}</div>
+      <div class="dsec-metrics"><span>المتاح <b>${fmt(sAv)}</b></span><span class="dsec-sep">/</span><span>المستهدف <b>${fmt(sTg)}</b></span>${overBadge}</div>
+      <div class="dsec-cnt" style="opacity:.78;font-size:10.5px;margin-top:2px">جرد: ${d}/${tot} (${pct}%)${isManDone ? ' · مكتمل ✓' : ''}</div>
       <div class="dsec-bar"><i style="width:${pct}%"></i></div>
     </button>`;
   }).join('');
@@ -1123,6 +1155,15 @@ function renderKPIsAndChips(){
     closeDrawer();
     renderAll();
   }));
+}
+
+function tgtBadgeHtml(c){
+  if(!c.filled) return '';
+  if(c.avail <= 0) return '<span class="tbadge zero">⛔ غير متاح</span>';
+  if(c.tg > 0 && c.avail > c.tg) return `<span class="tbadge over">▲ زيادة +${fmt(c.avail - c.tg)}</span>`;
+  if(c.tg > 0 && c.avail < c.tg) return `<span class="tbadge under">▼ أقل (-${fmt(c.tg - c.avail)})</span>`;
+  if(c.tg > 0 && c.avail === c.tg) return '<span class="tbadge eq">✓ مطابق</span>';
+  return '';
 }
 
 function renderMgrView(){
@@ -1182,7 +1223,7 @@ function renderMgrView(){
           <div class="item-name">${escHtml(it.name)}</div>
           <div class="item-sub">${escHtml(it.sec)} · ${escHtml(it.unit)} · مستهدف اليوم: <b>${c.tg}</b></div>
         </div>
-        ${bHtml}
+        ${tgtBadgeHtml(c)}${bHtml}
       </div>
       <div class="ro-grid">
         <div class="ro-box"><div class="l">أول اليوم</div><div class="v">${c.o??'—'}</div></div>
@@ -1256,6 +1297,13 @@ function renderCards(){
     const req = isReq(it.key);
     const barCls = c.pct >= 80 ? '' : (c.pct >= 50 ? ' low' : ' bad');
     const bHtml = c.diag.label ? `<span class="badge ${c.diag.cls}">${c.diag.label}</span>` : '';
+    let tHtml = '';
+    if(c.filled){
+      if(c.avail <= 0) tHtml = `<span class="tbadge zero">⛔ غير متاح</span>`;
+      else if(c.tg > 0 && c.avail > c.tg) tHtml = `<span class="tbadge over">▲ زيادة +${fmt(c.avail - c.tg)}</span>`;
+      else if(c.tg > 0 && c.avail < c.tg) tHtml = `<span class="tbadge under">▼ أقل (-${fmt(c.tg - c.avail)})</span>`;
+      else if(c.tg > 0 && c.avail === c.tg) tHtml = `<span class="tbadge eq">✓ مطابق</span>`;
+    }
     const reqObj = req ? (requests[it.key] || {}) : null;
     const curRep = reqObj ? (reqObj.reply || '') : '';
     const curNote = reqObj ? (reqObj.replyNote || '') : '';
@@ -1279,7 +1327,7 @@ function renderCards(){
           <div class="item-name">${escHtml(it.name)}</div>
           <div class="item-sub">${showSec ? escHtml(it.sec) + ' · ' : ''}${escHtml(it.unit)} · مستهدف اليوم: <b>${c.tg}</b></div>
         </div>
-        <span class="badge-slot">${bHtml}</span>
+        <span class="badge-slot"><span class="tbadge-wrap">${tgtBadgeHtml(c)}</span>${bHtml}</span>
       </div>
       <div class="inputs">
         <div class="fld">
