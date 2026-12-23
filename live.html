@@ -725,6 +725,29 @@ async function flushQueue(){
   try{ localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); }catch(e){}
 }
 
+const inFlightItems = {};
+function mergeRemoteItems(remoteItems){
+  const r = (remoteItems && typeof remoteItems==='object') ? remoteItems : {};
+  const next = {};
+  // Copy remote items unless local has a pending/in-flight/newer edit
+  Object.keys(r).forEach(k => {
+    if(saveTimers[k] || inFlightItems[k]){
+      if(entries[k]) next[k] = entries[k];
+    } else if(entries[k] && (entries[k].ts || 0) > (r[k]?.ts || 0)){
+      next[k] = entries[k];
+    } else {
+      next[k] = r[k];
+    }
+  });
+  // Keep any local pending/in-flight items not yet on server
+  Object.keys(entries).forEach(k => {
+    if((saveTimers[k] || inFlightItems[k]) && !next[k]){
+      next[k] = entries[k];
+    }
+  });
+  entries = next;
+}
+
 async function pushItem(key){
   const it = ITEM_BY_KEY[key];
   const rec = entries[key] || {};
@@ -734,6 +757,7 @@ async function pushItem(key){
   dayMeta = {...dayMeta, lastItem:it?.name||'', lastSec:it?.sec||'', lastTs:ts, status:dayMeta.status==='approved'?'approved':(dayMeta.status||'open')};
   saveLocal();
   renderPulse();
+  inFlightItems[key] = ts;
   setSyncState('saving', 'جاري الحفظ…');
   try{
     const [r1] = await Promise.all([
@@ -745,10 +769,12 @@ async function pushItem(key){
       })
     ]);
     if(!r1.ok) throw new Error('HTTP ' + r1.status);
+    if(inFlightItems[key] === ts) delete inFlightItems[key];
     const t = new Date();
     setSyncState('ok', `مباشر · حُفظ ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`);
     flushQueue();
   }catch(err){
+    if(inFlightItems[key] === ts) delete inFlightItems[key];
     queueWrite(`/liveReport/${curDate}/items/${key}`, payload);
     setSyncState('off', 'أوفلاين · محفوظ محلياً');
   }
@@ -794,7 +820,7 @@ async function pullDay(silent=false){
     const res = await fetch(`${FB_DB}/liveReport/${curDate}.json?t=${Date.now()}`);
     if(!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    entries = (data && data.items && typeof data.items==='object') ? data.items : {};
+    mergeRemoteItems(data && data.items);
     requests = (data && data.requests && typeof data.requests==='object') ? data.requests : {};
     dayMeta = (data && data.meta && typeof data.meta==='object') ? data.meta : {};
     saveLocal();
@@ -829,15 +855,19 @@ function startLiveStream(){
           const p = msg.path || '/';
           const d = msg.data;
           if(p === '/'){
-            entries = d?.items || {};
+            mergeRemoteItems(d?.items);
             requests = d?.requests || {};
             dayMeta = d?.meta || {};
           } else if(p.startsWith('/items/')){
             const k = p.slice(7).split('/')[0];
-            if(d === null) delete entries[k];
-            else entries[k] = d;
+            if(saveTimers[k] || inFlightItems[k]) return;
+            if(d === null){
+              if(!(entries[k] && (entries[k].ts || 0) > 0)) delete entries[k];
+            } else if(!entries[k] || (d.ts || 0) >= (entries[k].ts || 0)){
+              entries[k] = d;
+            }
           } else if(p === '/items'){
-            entries = (d && typeof d==='object') ? d : {};
+            mergeRemoteItems(d);
           } else if(p.startsWith('/requests/')){
             const k = p.slice(10).split('/')[0];
             if(d === null) delete requests[k];
@@ -1246,7 +1276,7 @@ function renderCards(){
       updateSingleCard(k);
       scheduleUiRefresh();
       clearTimeout(saveTimers[k]);
-      saveTimers[k] = setTimeout(() => pushItem(k), 420);
+      saveTimers[k] = setTimeout(() => { delete saveTimers[k]; pushItem(k); }, 150);
     });
     inp.addEventListener('keydown', e => {
       if(e.key === 'Enter'){
