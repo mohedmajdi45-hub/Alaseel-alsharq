@@ -69,7 +69,7 @@ button,input{font-family:inherit}
 .day-pill.fri{background:#E0457B;color:#fff}
 .sync-lbl{font-size:11.5px;opacity:.92;font-weight:600}
 
-.wrap{max-width:900px;margin:0 auto;padding:12px 12px 98px}
+.wrap{max-width:900px;margin:0 auto;padding:12px 12px 40px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 @media(max-width:520px){.kpis{grid-template-columns:repeat(2,1fr)}}
 .kpi{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;box-shadow:var(--sh)}
@@ -355,7 +355,16 @@ button,input{font-family:inherit}
   background:linear-gradient(155deg,#2A1A3F 0%,#4B2A7B 55%,#7B4FB0 100%);
   color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;
 }
-#lock-gate[hidden]{display:none!important}
+#lock-gate
+.drawer-foot{
+  border-top:1.5px solid var(--bd);padding:10px 12px 14px;background:var(--bg);
+  display:grid;grid-template-columns:repeat(2,1fr);gap:7px;
+}
+.drawer-foot .btn{padding:8px 6px;font-size:12px;border-radius:11px;justify-content:center}
+.drawer-foot .btn-full{grid-column:1 / -1}
+.undo-badge{opacity:.8;font-size:10.5px;margin-inline-start:3px}
+
+[hidden]{display:none!important}
 .lg-box{
   width:100%;max-width:340px;background:rgba(255,255,255,.1);
   backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);
@@ -498,14 +507,7 @@ button,input{font-family:inherit}
   </section>
 </main>
 
-<footer class="bottom-bar" id="bar-entry">
-  <div class="bottom-inner">
-    <button type="button" class="btn btn-s" id="btn-pull-yday">⇄ من أمس</button>
-    <button type="button" class="btn btn-ok" id="btn-submit-day">📤 تسليم الجرد</button>
-    <button type="button" class="btn btn-p" id="btn-copy">📋 ملخص</button>
-    <button type="button" class="btn btn-d" id="btn-clear" title="تفريغ مسودة اليوم">🗑️</button>
-  </div>
-</footer>
+<footer class="bottom-bar" id="bar-entry" hidden style="display:none!important"></footer>
 
 <footer class="bottom-bar" id="bar-mgr" hidden>
   <div class="bottom-inner">
@@ -522,6 +524,13 @@ button,input{font-family:inherit}
     <button type="button" class="drawer-close" id="btn-close-drawer">✕</button>
   </div>
   <div class="drawer-body" id="drawer-list"></div>
+  <div class="drawer-foot">
+    <button type="button" class="btn btn-s btn-full" id="btn-undo">↶ تراجع عن آخر تعديل <span class="undo-badge" id="undo-cnt"></span></button>
+    <button type="button" class="btn btn-s" id="btn-pull-yday">⇄ من أمس</button>
+    <button type="button" class="btn btn-ok" id="btn-submit-day">📤 تسليم الجرد</button>
+    <button type="button" class="btn btn-p" id="btn-copy">📋 ملخص</button>
+    <button type="button" class="btn btn-d" id="btn-clear" title="تفريغ مسودة اليوم">🗑️ مسح اليوم</button>
+  </div>
 </aside>
 
 <div class="modal-bg" id="batch-modal" hidden>
@@ -1150,7 +1159,13 @@ function renderCards(){
   const title = searchQ.trim() ? `نتائج البحث: "${searchQ.trim()}"` :
     (curFilter !== 'all' ? $$('#flt-chips .fchip').find(x=>x.dataset.f===curFilter)?.textContent : curSec);
   $('#cur-sec-title').textContent = title || '—';
-  $('#cur-sec-meta').textContent = `${list.length} صنف`;
+  let _sAv=0, _sSd=0, _sTg=0;
+  list.forEach(it => {
+    const c = calcItem(it, entries[it.key]);
+    if(c.filled){ _sAv += (c.avail||0); _sSd += (c.sold||0); }
+    _sTg += (c.tg||0);
+  });
+  $('#cur-sec-meta').textContent = `${list.length} صنف · المتاح: ${fmt(_sAv)} · المباع: ${fmt(_sSd)} · المستهدف: ${fmt(_sTg)}`;
 
   if(!list.length){
     $('#cards').innerHTML = `<div class="empty">مفيش أصناف مطابقة للفلتر ده حالياً.</div>`;
@@ -1219,8 +1234,10 @@ function renderCards(){
 
   const allInps = $$('#cards input');
   allInps.forEach((inp, idx) => {
+    inp.addEventListener('focus', () => { inp.dataset.undoSaved = ''; });
     inp.addEventListener('input', () => {
       const k = inp.dataset.k, f = inp.dataset.f;
+      if(!inp.dataset.undoSaved){ pushUndo(k); inp.dataset.undoSaved = '1'; }
       if(!entries[k]) entries[k] = {o:'', r:'', t:'', e:'', ts:Date.now()};
       entries[k][f] = inp.value;
       const _it = ITEM_BY_KEY[k];
@@ -1247,6 +1264,34 @@ function renderCards(){
 
 
 const ITEM_BY_KEY = Object.fromEntries(FLAT_ITEMS.map(x => [x.key, x]));
+
+const undoStack = [];
+function pushUndo(key){
+  const prev = entries[key] ? {...entries[key]} : null;
+  undoStack.push({key, prev});
+  if(undoStack.length > 40) undoStack.shift();
+  updateUndoBadge();
+}
+function updateUndoBadge(){
+  const el = $('#undo-cnt');
+  if(el) el.textContent = undoStack.length ? `(${undoStack.length})` : '';
+}
+function performUndo(){
+  if(!undoStack.length){ showToast('مفيش تعديلات للتراجع عنها'); return; }
+  const step = undoStack.pop();
+  if(step.prev) entries[step.key] = {...step.prev, ts:Date.now()};
+  else delete entries[step.key];
+  updateUndoBadge();
+  saveLocal();
+  updateSingleCard(step.key);
+  updateVisibleCardsValues();
+  renderPulse();
+  renderKPIsAndChips();
+  pushItem(step.key);
+  const it = ITEM_BY_KEY[step.key];
+  showToast(`↶ تم التراجع${it ? ' عن: ' + it.name : ''}`);
+}
+
 let uiRefreshTimer = null;
 function scheduleUiRefresh(){
   clearTimeout(uiRefreshTimer);
@@ -1291,8 +1336,13 @@ function updateVisibleCardsValues(){
 function renderAll(){
   renderPulse();
   renderKPIsAndChips();
-  if(curMode === 'mgr') renderMgrView();
-  else renderCards();
+  if(curMode === 'mgr'){ renderMgrView(); return; }
+  const active = document.activeElement;
+  if(active && active.tagName === 'INPUT' && active.closest && active.closest('#cards')){
+    updateVisibleCardsValues();
+  }else{
+    renderCards();
+  }
 }
 
 function escHtml(s){ return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
@@ -1381,6 +1431,7 @@ function closeBatchModal(){
   _bmState = null;
 }
 function applyBatchAdd(){
+  if(batchTarget && batchTarget.key) pushUndo(batchTarget.key);
   if(!_bmState) return;
   const addNum = parseNum($('#bm-inp').value);
   if(!addNum || addNum <= 0){ showToast('اكتب رقم أكبر من 0'); return; }
@@ -1469,6 +1520,7 @@ $('#btn-share-mgr').addEventListener('click', async () => {
   try{ await navigator.clipboard.writeText(u.toString()); showToast('تم نسخ رابط منظور الإدارة'); }
   catch(e){ prompt('رابط الإدارة:', u.toString()); }
 });
+if($('#btn-undo')) $('#btn-undo').addEventListener('click', performUndo);
 $('#btn-clear').addEventListener('click', async () => {
   if(!confirm(`متأكد إنك عاوز تفرّغ مسودة يوم ${curDate}؟`)) return;
   entries={}; requests={}; dayMeta={};
