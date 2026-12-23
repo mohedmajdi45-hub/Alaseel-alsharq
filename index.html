@@ -1728,12 +1728,12 @@ function renderHomeHero(){
   const periodSold=secStats.reduce((a,s)=>a+s.sold,0);
   const totAvailAll=D.daily.reduce((a,x)=>a+x[3],0), totSoldAll=D.daily.reduce((a,x)=>a+x[4],0);
 
-  let target, avail, sold, left, label;
+  let target, avail, sold, actualSold, left, label;
   if(homePeriodMode==='last' && lastD){
-    target=ltg.target; avail=lastD[3]; sold=ltg.sold||lastD[4]; left=Math.max(0,lastD[3]-lastD[4]);
+    target=ltg.target; avail=lastD[3]; sold=ltg.sold||lastD[4]; actualSold=lastD[4]; left=Math.max(0,lastD[3]-lastD[4]);
     label=`${lastD[1]} ${lastD[0]}`;
   }else{
-    target=periodTarget; avail=periodAvail||totAvailAll; sold=periodSold||totSoldAll;
+    target=periodTarget; avail=periodAvail||totAvailAll; sold=periodSold||totSoldAll; actualSold=totSoldAll;
     left=Math.max(0,totAvailAll-totSoldAll);
     label=`إجمالي ${D.daily.length} يوم`;
   }
@@ -1746,12 +1746,12 @@ function renderHomeHero(){
 
   $('#kp').innerHTML=`<div class="bento-hero">
     <div class="bento-main">
-      <small>المباع من المستهدف (${label})</small>
+      <small>إجمالي المباع الفعلي (${label})</small>
       <div class="bento-val-row">
-        <b>${f(sold)}</b>
+        <b>${f(actualSold)}</b>
         <span class="bento-pill ${pillCls}">${pct}%</span>
       </div>
-      <div class="bento-sub">${subTxt}</div>
+      <div class="bento-sub">المباع من المستهدف: <b>${f(sold)}</b> (${pct}%)${subTxt ? ' · ' + subTxt : ''}</div>
       ${homePeriodMode==='last'&&lastIdx>=0?renderWowBadge(lastIdx):''}
     </div>
     <div class="bento-rows">
