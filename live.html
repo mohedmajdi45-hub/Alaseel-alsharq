@@ -145,6 +145,9 @@ button,input{font-family:inherit}
 
 .sec-head{display:flex;align-items:center;justify-content:space-between;margin:10px 2px 8px;gap:8px;flex-wrap:wrap}
 .sec-head h2{margin:0;font-size:15.5px;font-weight:900}
+.sec-done-btn{padding:5px 11px;border-radius:999px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.15s}
+.sec-done-btn.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.over-tgt{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;background:rgba(245,158,11,.18);color:#d97706;border:1px solid rgba(245,158,11,.45);font-size:10.5px;font-weight:900}
 .sec-meta{font-size:12px;color:var(--mu);font-weight:700}
 
 .cards{display:grid;grid-template-columns:1fr;gap:10px}
@@ -500,7 +503,10 @@ button,input{font-family:inherit}
 
     <div class="sec-head">
       <h2 id="cur-sec-title">—</h2>
-      <span class="sec-meta" id="cur-sec-meta"></span>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="sec-meta" id="cur-sec-meta"></span>
+        <button type="button" id="btn-sec-done" class="sec-done-btn">☐ خلصت جرد القسم</button>
+      </div>
     </div>
 
     <div class="cards" id="cards"></div>
@@ -799,6 +805,25 @@ async function toggleRequest(key){
   }
 }
 
+async function toggleSecDone(sec){
+  if(!sec) return;
+  const doneSecs = (dayMeta.doneSecs && typeof dayMeta.doneSecs === 'object') ? {...dayMeta.doneSecs} : {};
+  const next = !doneSecs[sec];
+  if(next) doneSecs[sec] = true;
+  else delete doneSecs[sec];
+  dayMeta = {...dayMeta, doneSecs};
+  saveLocal();
+  renderAll();
+  try{
+    await fetch(`${FB_DB}/liveReport/${curDate}/meta/doneSecs.json`, {
+      method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(doneSecs)
+    });
+    showToast(next ? `✅ تم تأكيد انتهاء جرد قسم: ${sec}` : `تم إعادة فتح جرد قسم: ${sec}`);
+  }catch(e){
+    showToast('محفوظ محلياً (أوفلاين)');
+  }
+}
+
 async function setDayStatus(status){
   const ts = Date.now();
   const patch = status==='submitted' ? {status, submittedAt:ts} : {status, approvedAt:ts};
@@ -1065,16 +1090,28 @@ function renderKPIsAndChips(){
   FLAT_ITEMS.forEach(it => { if(isReq(it.key)) secReq[it.sec] = (secReq[it.sec]||0) + 1; });
 
   if(!$('#sec-drawer').classList.contains('open')) return;
+  const doneSecs = (dayMeta.doneSecs && typeof dayMeta.doneSecs === 'object') ? dayMeta.doneSecs : {};
   $('#drawer-list').innerHTML = CATALOG.map(s => {
     const d = st.secDone[s.sec] || 0;
     const tot = s.items.length;
     const pct = tot ? Math.round((d / tot) * 100) : 0;
+    let sAv = 0, sTg = 0;
+    s.items.forEach(it => {
+      const rec = entries[it.key] || {};
+      const o = parseFloat(rec.o)||0, r = parseFloat(rec.r)||0, t = parseFloat(rec.t)||0;
+      sAv += (o + r + t);
+      sTg += (getTarget(it.key) || 0);
+    });
+    const overDiff = (sTg > 0 && sAv > sTg) ? (sAv - sTg) : 0;
+    const overBadge = overDiff > 0 ? `<span class="over-tgt">▲ +${fmt(overDiff)}</span>` : '';
+    const isManDone = !!doneSecs[s.sec];
     const act = (!searchQ && curFilter==='all' && curSec === s.sec) ? ' act' : '';
-    const doneCls = d === tot && tot > 0 ? ' done' : '';
-    const badge = secReq[s.sec] ? '📣' : (d === tot && tot > 0 ? '✅' : '');
+    const doneCls = isManDone ? ' done' : '';
+    const badge = secReq[s.sec] ? '📣' : (isManDone ? '✅' : '');
     return `<button type="button" class="dsec${act}${doneCls}" data-sec="${escAttr(s.sec)}">
       <div class="dsec-top"><span>${escHtml(s.sec)}</span><span>${badge}</span></div>
-      <div class="dsec-cnt">${d}/${tot} (${pct}%)</div>
+      <div class="dsec-cnt">المتاح: <b>${fmt(sAv)}</b> / المستهدف: <b>${fmt(sTg)}</b>${overBadge}</div>
+      <div class="dsec-cnt" style="opacity:.78;font-size:10.5px">جرد: ${d}/${tot} (${pct}%)${isManDone ? ' · مكتمل يدوياً' : ''}</div>
       <div class="dsec-bar"><i style="width:${pct}%"></i></div>
     </button>`;
   }).join('');
@@ -1196,6 +1233,16 @@ function renderCards(){
     _sTg += (c.tg||0);
   });
   $('#cur-sec-meta').textContent = `${list.length} صنف · المتاح: ${fmt(_sAv)} · المباع: ${fmt(_sSd)} · المستهدف: ${fmt(_sTg)}`;
+  const _sdBtn = $('#btn-sec-done');
+  if(_sdBtn){
+    const _isAll = (!searchQ && curFilter==='all' && curSec);
+    _sdBtn.hidden = !_isAll;
+    if(_isAll){
+      const _done = !!(dayMeta.doneSecs && dayMeta.doneSecs[curSec]);
+      _sdBtn.classList.toggle('on', _done);
+      _sdBtn.textContent = _done ? '✅ تم جرد القسم' : '☐ خلصت جرد القسم';
+    }
+  }
 
   if(!list.length){
     $('#cards').innerHTML = `<div class="empty">مفيش أصناف مطابقة للفلتر ده حالياً.</div>`;
@@ -1524,6 +1571,7 @@ $('#live-date').addEventListener('change', () => {
 $$('#mgr-tabs .mgr-tab').forEach(b => b.addEventListener('click', () => {
   curMgrTab = b.dataset.mt; curMgrSec = null; renderMgrView();
 }));
+if($('#btn-sec-done')) $('#btn-sec-done').addEventListener('click', () => { if(curSec) toggleSecDone(curSec); });
 $('#q').addEventListener('input', e => { searchQ = e.target.value; $('#q-clr').hidden = !searchQ; renderAll(); });
 $('#q-clr').addEventListener('click', () => { searchQ=''; $('#q').value=''; $('#q-clr').hidden=true; renderAll(); });
 $$('#flt-chips .fchip').forEach(b => b.addEventListener('click', () => {

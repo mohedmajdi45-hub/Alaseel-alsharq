@@ -6066,37 +6066,53 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e
       statusEl.className = 'hl-pill ' + (st === 'approved' ? 'approved' : st === 'submitted' ? 'submitted' : '');
       statusEl.textContent = st === 'approved' ? '🔒 معتمد' : st === 'submitted' ? '✅ تم تسليم الجرد' : '⏳ قيد الجرد';
 
-      let done = 0, unavail = 0, sup = 0, wk = 0;
+      let entered = 0, closed = 0, unavail = 0, sup = 0, wk = 0;
+      const unavailNames = [], supNames = [], wkNames = [];
       let latestName = meta.lastItem || '', latestSec = meta.lastSec || '', latestTs = meta.lastTs || 0;
+      const escL = s => String(s||'').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
       Object.entries(items).forEach(([k, v]) => {
         if(!v) return;
         const hasAny = (v.o!=='' && v.o!=null) || (v.r!=='' && v.r!=null) || (v.t!=='' && v.t!=null) || (v.e!=='' && v.e!=null);
         if(!hasAny) return;
+        entered++;
+        const parts = k.split('__');
+        const nm = v.name || (parts.length > 1 ? parts[parts.length-1] : k);
+        const sc = v.sec || (parts.length > 1 ? parts[0] : '');
+        const label = sc ? `${escL(nm)} <small style="opacity:.75">(${escL(sc)})</small>` : escL(nm);
         const o = parseFloat(v.o)||0, rr = parseFloat(v.r)||0, t = parseFloat(v.t)||0;
         const avail = o + rr + t;
         const hasE = (v.e!=='' && v.e!=null);
-        if(hasE) done++;
-        if(avail <= 0) unavail++;
+        if(hasE) closed++;
+        if(avail <= 0){ unavail++; unavailNames.push(label); }
         else if(hasE){
           const sold = Math.max(0, avail - (parseFloat(v.e)||0));
           const pct = avail > 0 ? (sold / avail) * 100 : 0;
-          if(pct < 50) wk++;
-          else if(avail < 3 && sold >= avail) sup++;
+          if(pct < 50){ wk++; wkNames.push(`${label} [${Math.round(pct)}%]`); }
+          else if(avail < 3 && sold >= avail){ sup++; supNames.push(label); }
         }
         if((v.ts||0) > latestTs){
           latestTs = v.ts;
-          const parts = k.split('__');
-          if(!latestSec && parts.length > 1) latestSec = parts[0];
-          if(!latestName) latestName = parts[parts.length-1];
+          if(sc) latestSec = sc;
+          if(nm) latestName = nm;
         }
       });
-      const reqList = Object.values(reqs).filter(x => x && x.requested !== false);
-      const reqReplied = reqList.filter(x => x.reply || x.replyNote).length;
-      const pctDone = Math.round((done / TOTAL_ITEMS) * 100);
-      const missing = Math.max(0, TOTAL_ITEMS - done);
+      const reqEntries = Object.entries(reqs).filter(([,x]) => x && x.active !== false && x.requested !== false);
+      const reqReplied = reqEntries.filter(([,x]) => x.reply || x.replyNote).length;
+      const reqNames = reqEntries.slice(0, 5).map(([k]) => {
+        const it = items[k];
+        const parts = k.split('__');
+        return escL(it?.name || (parts.length > 1 ? parts[parts.length-1] : k));
+      });
+      const doneSecsCount = (meta.doneSecs && typeof meta.doneSecs === 'object')
+        ? Object.values(meta.doneSecs).filter(Boolean).length : 0;
+      const pctEntered = Math.round((entered / TOTAL_ITEMS) * 100);
+      const missing = Math.max(0, TOTAL_ITEMS - entered);
+      const fmtList = (arr, max=5) => arr.slice(0, max).join('، ') + (arr.length > max ? ` (+${arr.length - max} أخرى)` : '');
 
-      fillEl.style.width = Math.min(100, pctDone) + '%';
-      progEl.textContent = `تم جرد ${done} من ${TOTAL_ITEMS} صنف (${pctDone}%)`;
+      fillEl.style.width = Math.min(100, pctEntered) + '%';
+      progEl.textContent = `تم تسجيل ${entered} من ${TOTAL_ITEMS} صنف (${pctEntered}%)`
+        + (closed > 0 ? ` · مقفل بالمتبقي: ${closed}` : '')
+        + (doneSecsCount > 0 ? ` · أقسام مكتملة: ${doneSecsCount}` : '');
       lastEl.textContent = latestName
         ? `آخر تعديل: ${latestName}${latestSec ? ' ('+latestSec+')' : ''}`
         : `تاريخ اليوم: ${dayKey}`;
@@ -6104,14 +6120,14 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e
       document.getElementById('hl-unavail').textContent = String(unavail);
       document.getElementById('hl-sup').textContent = String(sup);
       document.getElementById('hl-wk').textContent = String(wk);
-      document.getElementById('hl-req').textContent = String(reqList.length);
+      document.getElementById('hl-req').textContent = String(reqEntries.length);
 
       const tips = [];
-      if(unavail > 0) tips.push(`⛔ يوجد <b>${unavail} صنف غير متاح (المتاح 0)</b> — يُنصح بطلب توريد عاجل من المصنع أو طيبة.`);
-      if(sup > 0) tips.push(`📦 يوجد <b>${sup} صنف قلة توريد</b> (نفد بالكامل بكمية قليلة) — زوّد الكمية في الدفعة الجاية.`);
-      if(wk > 0) tips.push(`📉 يوجد <b>${wk} صنف بيعه ضعيف</b> (أقل من 50% من المتاح) — راجع عرضه أو قلّل طلبه بكره.`);
-      if(reqList.length > 0) tips.push(`📣 يوجد <b>${reqList.length} طلب تعزيز</b> مفتوح (${reqReplied} تم الرد عليه من القائم بالجرد).`);
-      if(missing > 0) tips.push(`⏳ باقي <b>${missing} صنف</b> لسه ماتجردش — تابع مع القائم بالجرد لاستكمال اليوم.`);
+      if(unavail > 0) tips.push(`⛔ <b>غير متاح (${unavail}):</b> ${fmtList(unavailNames)} — اطلب توريد عاجل من المصنع أو طيبة.`);
+      if(sup > 0) tips.push(`📦 <b>قلة توريد (${sup}):</b> ${fmtList(supNames)} — نفد بالكامل بكمية قليلة، زوّد الطلب في الدفعة الجاية.`);
+      if(wk > 0) tips.push(`📉 <b>ضعف بيع (${wk}):</b> ${fmtList(wkNames)} — أقل من 50% من المتاح، راجع العرض أو قلّل طلبه بكره.`);
+      if(reqEntries.length > 0) tips.push(`📣 <b>طلبات تعزيز (${reqEntries.length}):</b> ${reqNames.join('، ')}${reqEntries.length>5?'…':''} (${reqReplied} تم الرد عليه).`);
+      if(missing > 0) tips.push(`⏳ باقي <b>${missing} صنف</b> لسه مادخلش أي رقم له اليوم.`);
       if(!tips.length) tips.push('✅ الجرد مكتمل وحالة الأصناف ممتازة — مفيش تنبيهات عاجلة حاليًا.');
       tipsEl.innerHTML = tips.map(t => `<li>${t}</li>`).join('');
     }catch(e){
