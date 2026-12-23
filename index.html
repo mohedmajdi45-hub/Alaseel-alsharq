@@ -1426,6 +1426,7 @@ async function _patchXlsxDateC2(b64, serial, liveItems, rowMap){
       try{
         const rawXmlBytes=method===8?await _deflateRaw(payload,'de'):payload;
         let xml=td.decode(rawXmlBytes);
+        const origXml=xml;
         if(name==='xl/worksheets/sheet1.xml' && liveItems && typeof liveItems==='object' && rowMap){
           Object.entries(liveItems).forEach(([k, v])=>{
             if(!v || typeof v!=='object') return;
@@ -1446,7 +1447,7 @@ async function _patchXlsxDateC2(b64, serial, liveItems, rowMap){
         const replaced=(name==='xl/workbook.xml')
           ? (xml.includes('fullCalcOnLoad=')?xml:xml.replace(/<calcPr([^>]*?)\/>/,`<calcPr$1 fullCalcOnLoad="1"/>`))
           : xml.replace(/<c r="C2"([^>]*)><v>\d+<\/v><\/c>/,`<c r="C2"$1><v>${serial}<\/v><\/c>`);
-        if(replaced!==xml){
+        if(replaced!==origXml){
           const newRaw=te.encode(replaced);
           outRawSz=newRaw.length;
           outCrc=_crc32(newRaw);

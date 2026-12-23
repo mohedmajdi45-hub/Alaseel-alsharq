@@ -1100,7 +1100,7 @@ function renderKPIsAndChips(){
       const rec = entries[it.key] || {};
       const o = parseFloat(rec.o)||0, r = parseFloat(rec.r)||0, t = parseFloat(rec.t)||0;
       sAv += (o + r + t);
-      sTg += (getTarget(it.key) || 0);
+      sTg += (getTarget(it) || 0);
     });
     const overDiff = (sTg > 0 && sAv > sTg) ? (sAv - sTg) : 0;
     const overBadge = overDiff > 0 ? `<span class="over-tgt">▲ +${fmt(overDiff)}</span>` : '';
