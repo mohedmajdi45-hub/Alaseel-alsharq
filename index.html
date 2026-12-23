@@ -6235,7 +6235,7 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e
           else if(avail < 3 && sold >= avail) sup++;
         }
         mapped[sec] ??= {};
-        mapped[sec][nm] = [avail, sold, rem, t, o, rr];
+        mapped[sec][nm] = [avail, sold, t, (avail > 0 && sold >= avail), o, rr];
       });
       const pctAll = totAvail > 0 ? Math.round((totSold / totAvail) * 100) : 0;
       _pendingPromote = { dayKey, mapped, count: entries.length };
