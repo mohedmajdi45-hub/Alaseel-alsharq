@@ -571,7 +571,11 @@ body.subpage .hero-brand p{display:none}
   </div>
   <div class="sc"><table class="tb" id="cmp-tb" style="min-width:680px"></table></div>
 </section>
-<section class="card rv" id="scs" data-page="scs"><h2>تحليل أداء الأقسام</h2><p class="n">رتّبناهم من الأعلى للأقل · اضغط على أي قسم لتفاصيله</p><div class="seg" id="sg"><button class="on" data-m="0">نسبة البيع</button><button data-m="1">معدل أيام النفاد</button><button data-m="2">تحقيق المستهدف %</button></div><div id="sec"></div><div class="sec-share-wrap" id="sec-share"></div></section>
+<section class="card rv" id="scs" data-page="scs"><h2>تحليل أداء الأقسام</h2><p class="n">رتّبناهم من الأعلى للأقل · اضغط على أي قسم لتفاصيله</p><div class="ord-bar" style="margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+  <label for="scs-day" style="font-size:12px;font-weight:800;opacity:.85">📅 الفترة / اليوم:</label>
+  <select id="scs-day" style="flex:1;min-width:170px"></select>
+</div>
+<div class="seg" id="sg"><button class="on" data-m="0">نسبة البيع</button><button data-m="1">معدل أيام النفاد</button><button data-m="2">تحقيق المستهدف %</button></div><div id="sec"></div><div class="sec-share-wrap" id="sec-share"></div></section>
 <section class="card rv" id="heatmap-card" data-page="dly"><h2>خريطة نشاط الأقسام حسب أيام الأسبوع</h2><p class="n">متوسط المبيعات اليومي لكل قسم في كل يوم أسبوع · اللون الأغمق يوضح يوم الذروة للقسم</p><div class="sc"><table class="hm-tb" id="hm-tb"></table></div></section>
 <section class="card rv" id="exp" data-page="scs"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px"><h2 style="margin:0">تفاصيل القسم المختار</h2><button type="button" class="pb" id="exp-pdf" style="flex:none;padding:7px 14px;font-size:12.5px">📄 تصدير PDF</button></div><p class="n">اختار القسم وشوف كل صنف: بيتسحب ولا ضعيف ولا بيخلص، وكام يوم كان متوفر، ومبيعاته يوم بيوم</p><div class="srch"><input id="q" type="search" placeholder="ابحث عن صنف في كل الأقسام…" autocomplete="off"><div id="qr"></div></div><div class="chips" id="ch"></div><div class="exk" id="ek"></div><div class="two" id="ex2" style="margin-bottom:14px"></div><div class="seg" id="fl"><button class="on" data-f="0">الكل</button><button data-f="1">بتتسحب</button><button data-f="2">بتخلص</button><button data-f="3">ضعيفة</button><button data-f="4">🔴 ناقص أول اليوم</button></div><div class="sc"><table class="tb" id="tb"></table></div></section>
 <section class="card rv ty" id="ty" data-page="ty">
@@ -3278,7 +3282,8 @@ function exportOrdPDF(){
         <div><b>تاريخ الطباعة:</b> ${nowStr}</div>
       </div>
     </div>
-    <div class="pr-kpis" style="grid-template-columns:repeat(5,1fr)">
+    <div class="pr-kpis" style="grid-template-columns:repeat(6,1fr)">
+      <div class="pr-k"><small>إجمالي المتوفر</small><b>${f(d[3])}</b></div>
       <div class="pr-k"><small>إجمالي الكمية المقترحة</small><b>${f(totQty)}</b></div>
       <div class="pr-k"><small>إجمالي المستهدف</small><b>${f(totTg)}</b></div>
       <div class="pr-k"><small>أصناف تم رفعها</small><b>${boostCnt} صنف</b></div>
@@ -4445,17 +4450,22 @@ function exportDayPDF(){
   const secFilter=$('#dv-sec').value||'ALL';
   const allItems=[];
   const secMap={};
+  const dayIso=d[5]||'';
+  const dayRec=(dayIso && customDays && customDays[dayIso] && customDays[dayIso].items) ? customDays[dayIso].items : null;
+  const dayNoteTxt=(dayIso && typeof dayNotes==='object' && dayNotes && dayNotes[dayIso]) ? String(dayNotes[dayIso]).trim() : '';
   Object.entries(D.items).forEach(([sec,arr])=>{
     if(secFilter!=='ALL' && sec!==secFilter) return;
-    let sSold=0, sSo=0, sCnt=0;
+    let sSold=0, sAvail=0, sSo=0, sCnt=0;
     arr.forEach(r=>{
       const ch=r[5][idx], sl=r[6][idx]||0;
-      if(ch!=='.'){
-        sCnt++; sSold+=sl; if(ch==='x') sSo++;
-        allItems.push({sec,name:r[0],unit:UNITS[sec+'::'+r[0]]||'وحدة',sold:sl,ch});
+      const cv=(dayRec && dayRec[sec] && Array.isArray(dayRec[sec][r[0]])) ? dayRec[sec][r[0]] : null;
+      const av=cv ? (+cv[0]||0) : sl;
+      if(ch!=='.' || av>0){
+        sCnt++; sSold+=sl; sAvail+=av; if(ch==='x') sSo++;
+        allItems.push({sec,name:r[0],unit:UNITS[sec+'::'+r[0]]||'وحدة',sold:sl,avail:av,ch});
       }
     });
-    if(sCnt>0) secMap[sec]={sec,sold:sSold,so:sSo,cnt:sCnt};
+    if(sCnt>0) secMap[sec]={sec,sold:sSold,avail:sAvail,so:sSo,cnt:sCnt};
   });
   const secRows=Object.values(secMap).sort((a,b)=>b.sold-a.sold);
   const top5=[...allItems].filter(x=>x.sold>0).sort((a,b)=>b.sold-a.sold).slice(0,8);
@@ -4494,10 +4504,11 @@ function exportDayPDF(){
       <div class="pr-k"><small>الوصل من طيبة</small><b>${f(tayDay)}</b></div>
       <div class="pr-k"><small>أصناف خلصت</small><b>${soItems.length} صنف</b></div>
     </div>
+    ${dayNoteTxt?`<div class="pr-box" style="margin:10px 0 12px;background:#FAF7FE;border-inline-start:4px solid #7B4FB0"><h4>📝 ملاحظات اليوم</h4><div style="white-space:pre-wrap">${dayNoteTxt.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</div></div>`:''}
     <h3 class="pr-sec-t">ملخص المبيعات حسب القسم</h3>
     <table class="pr-tbl">
-      <thead><tr><th>القسم</th><th>عدد الأصناف النشطة</th><th>إجمالي المباع</th><th>أصناف خلصت</th></tr></thead>
-      <tbody>${secRows.map(s=>`<tr><td><b>${s.sec}</b></td><td>${s.cnt}</td><td>${f(s.sold)}</td><td>${s.so}</td></tr>`).join('')}</tbody>
+      <thead><tr><th>القسم</th><th>عدد الأصناف النشطة</th><th>المتوفر (المتاح)</th><th>إجمالي المباع</th><th>أصناف خلصت</th></tr></thead>
+      <tbody>${secRows.map(s=>`<tr><td><b>${s.sec}</b></td><td>${s.cnt}</td><td><b>${f(s.avail)}</b></td><td>${f(s.sold)}</td><td>${s.so}</td></tr>`).join('')}</tbody>
     </table>
     <div class="pr-two">
       <div class="pr-box">
@@ -4516,8 +4527,8 @@ function exportDayPDF(){
     </div>`:''}
     <h3 class="pr-sec-t">تفاصيل الأصناف (${allItems.length} صنف)</h3>
     <table class="pr-tbl">
-      <thead><tr><th>الصنف</th><th>القسم</th><th>الوحدة</th><th>المباع</th><th>المستهدف</th><th>للمستهدف %</th><th>الحالة</th></tr></thead>
-      <tbody>${allItems.sort((a,b)=>b.sold-a.sold).map(x=>{const tg=getItemTarget(x.sec,x.name,d[2]);return `<tr><td>${x.name}</td><td>${x.sec}</td><td>${x.unit}</td><td><b>${f(x.sold)}</b></td><td>${tg?f(tg):'—'}</td><td>${tg?Math.round(x.sold/tg*100)+'%':'—'}</td><td>${x.ch==='x'?'خلص':'متوفر'}</td></tr>`}).join('')}</tbody>
+      <thead><tr><th>الصنف</th><th>القسم</th><th>الوحدة</th><th>المتاح</th><th>المباع</th><th>المستهدف</th><th>للمستهدف %</th><th>الحالة</th></tr></thead>
+      <tbody>${allItems.sort((a,b)=>b.sold-a.sold).map(x=>{const tg=getItemTarget(x.sec,x.name,d[2]);return `<tr><td>${x.name}</td><td>${x.sec}</td><td>${x.unit}</td><td>${f(x.avail)}</td><td><b>${f(x.sold)}</b></td><td>${tg?f(tg):'—'}</td><td>${tg?Math.round(x.sold/tg*100)+'%':'—'}</td><td>${x.ch==='x'?'خلص':'متوفر'}</td></tr>`}).join('')}</tbody>
     </table>
     <div class="pr-ft">تم إنشاء التقرير تلقائياً عبر نظام كنترول الشرق · الأرقام بوحدة كل صنف</div>`;
   triggerPrintHTML(html);
@@ -6362,5 +6373,78 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e
 })();
 
 
+</script>
+
+<script>
+(function(){
+  function fillScsDays(){
+    const sel = document.getElementById('scs-day');
+    if(!sel || typeof D === 'undefined' || !D.daily) return;
+    const prev = sel.value || 'ALL';
+    const opts = [
+      '<option value="ALL">كل الفترة</option>',
+      '<option value="LAST7">آخر 7 أيام</option>',
+      '<option value="LAST">آخر يوم (' + (D.daily.length ? D.daily[D.daily.length-1][1] + ' ' + D.daily[D.daily.length-1][0] : '—') + ')</option>'
+    ];
+    D.daily.slice().reverse().forEach((d, ri) => {
+      const idx = D.daily.length - 1 - ri;
+      opts.push('<option value="DAY:' + idx + '">' + d[1] + ' ' + d[0] + ' (' + d[2] + ')</option>');
+    });
+    sel.innerHTML = opts.join('');
+    if([...sel.options].some(o => o.value === prev)) sel.value = prev;
+  }
+  function renderScsFiltered(){
+    const sel = document.getElementById('scs-day');
+    const secEl = document.getElementById('sec');
+    if(!sel || !secEl || typeof D === 'undefined' || !D.items) return;
+    const val = sel.value || 'ALL';
+    if(val === 'ALL'){
+      if(typeof sec === 'function') sec();
+      return;
+    }
+    let idxs = [];
+    if(val === 'LAST7'){
+      const st = Math.max(0, D.daily.length - 7);
+      for(let i=st; i<D.daily.length; i++) idxs.push(i);
+    } else if(val === 'LAST'){
+      if(D.daily.length) idxs.push(D.daily.length - 1);
+    } else if(val.startsWith('DAY:')){
+      const k = parseInt(val.slice(4), 10);
+      if(!isNaN(k) && k >= 0 && k < D.daily.length) idxs.push(k);
+    }
+    const rows = Object.entries(D.items).map(([sName, arr]) => {
+      let sold = 0, avail = 0, so = 0, cnt = 0;
+      arr.forEach(r => {
+        idxs.forEach(i => {
+          const ch = r[5][i];
+          const sl = r[6][i] || 0;
+          const iso = D.daily[i] && D.daily[i][5];
+          const cv = (iso && typeof customDays === 'object' && customDays[iso] && customDays[iso].items && customDays[iso].items[sName] && Array.isArray(customDays[iso].items[sName][r[0]])) ? customDays[iso].items[sName][r[0]] : null;
+          const av = cv ? (+cv[0] || 0) : sl;
+          if(ch !== '.' || av > 0){
+            cnt++; sold += sl; avail += av;
+            if(ch === 'x') so++;
+          }
+        });
+      });
+      const pct = avail > 0 ? Math.round((sold / avail) * 100) : 0;
+      return {sec: sName, sold, avail, pct, so, cnt};
+    }).filter(x => x.cnt > 0 || x.sold > 0 || x.avail > 0).sort((a,b) => b.sold - a.sold);
+    const maxS = Math.max(1, ...rows.map(r => r.sold));
+    secEl.innerHTML = rows.map(r =>
+      '<div class="br" style="display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid rgba(123,79,176,.14)">' +
+        '<div style="min-width:110px;font-weight:800;font-size:13px">' + r.sec + '</div>' +
+        '<div style="flex:1;height:8px;border-radius:99px;background:rgba(123,79,176,.15);overflow:hidden"><i style="display:block;height:100%;width:' + Math.round(r.sold/maxS*100) + '%;background:linear-gradient(90deg,#7B4FB0,#4B2A7B)"></i></div>' +
+        '<div style="font-size:11.5px;font-weight:700;white-space:nowrap">مباع <b>' + r.sold + '</b> · متاح <b>' + r.avail + '</b> (' + r.pct + '%)</div>' +
+      '</div>'
+    ).join('') || '<div class="n">مفيش بيانات للفترة المختارة.</div>';
+  }
+  const sel = document.getElementById('scs-day');
+  if(sel){
+    sel.addEventListener('change', renderScsFiltered);
+    setTimeout(fillScsDays, 500);
+    setTimeout(fillScsDays, 1800);
+  }
+})();
 </script>
 </body></html>

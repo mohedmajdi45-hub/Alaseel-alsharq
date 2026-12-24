@@ -1576,7 +1576,7 @@ function closeBatchModal(){
   _bmState = null;
 }
 function applyBatchAdd(){
-  if(batchTarget && batchTarget.key) pushUndo(batchTarget.key);
+  if(_bmState && _bmState.key) pushUndo(_bmState.key);
   if(!_bmState) return;
   const addNum = parseNum($('#bm-inp').value);
   if(!addNum || addNum <= 0){ showToast('اكتب رقم أكبر من 0'); return; }
