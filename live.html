@@ -421,6 +421,30 @@ button,input{font-family:inherit}
 .tbadge.under{background:rgba(59,130,246,.16);color:#2563eb;border:1px solid rgba(59,130,246,.4)}
 .tbadge.zero{background:rgba(239,68,68,.16);color:#dc2626;border:1px solid rgba(239,68,68,.4)}
 .tbadge.eq{background:rgba(22,163,74,.16);color:#16a34a;border:1px solid rgba(22,163,74,.4)}
+
+/* === EXPIRY / BATCH TRACKING (Option 2: Thin Segmented Bar + Counts) === */
+.exp-wrap{margin-top:8px;padding:6px 8px 5px;border-radius:10px;background:rgba(123,79,176,.08);border:1px solid rgba(123,79,176,.2);cursor:pointer;transition:background .15s}
+.exp-wrap:active{background:rgba(123,79,176,.16)}
+.exp-bar{display:flex;height:5px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.08);gap:2px}
+.exp-seg{height:100%;border-radius:999px;min-width:6px}
+.exp-seg.today{background:#ef4444}
+.exp-seg.soon{background:#f59e0b}
+.exp-seg.ok{background:#10b981}
+.exp-nums{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:5px;font-size:10.5px;font-weight:700}
+.exp-num{display:inline-flex;align-items:center;gap:4px}
+.exp-num i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.exp-num.today{color:#ef4444}.exp-num.today i{background:#ef4444}
+.exp-num.soon{color:#f59e0b}.exp-num.soon i{background:#f59e0b}
+.exp-num.ok{color:#10b981}.exp-num.ok i{background:#10b981}
+.exp-life-tag{margin-right:auto;font-size:9.5px;font-weight:600;opacity:.65}
+.bm-dates{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
+.bm-dchip{flex:1;min-width:62px;padding:8px 6px;border-radius:9px;border:1.2px solid #D8CBEF;background:#F5F1FB;color:#3B1E66;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;text-align:center}
+.bm-dchip.act{background:linear-gradient(135deg,#4B2A7B,#7B4FB0);border-color:#7B4FB0;color:#fff}
+.exp-row{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);margin-bottom:6px;font-size:12px}
+.exp-row.today{border-color:rgba(239,68,68,.55);background:rgba(239,68,68,.1)}
+.exp-row.soon{border-color:rgba(245,158,11,.55);background:rgba(245,158,11,.1)}
+.exp-row.ok{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.08)}
+
 </style>
 </head>
 <body>
@@ -493,6 +517,9 @@ button,input{font-family:inherit}
       <button type="button" class="mgr-tab" data-mt="sup"><div class="n" id="mt-sup">0</div><div class="t">📦 قلة توريد</div></button>
       <button type="button" class="mgr-tab" data-mt="wk"><div class="n" id="mt-wk">0</div><div class="t">📉 ضعف بيع</div></button>
       <button type="button" class="mgr-tab" data-mt="missing"><div class="n" id="mt-missing">0</div><div class="t">⏳ لسه ماتجردش</div></button>
+      <button type="button" class="mgr-tab" data-mt="exp_today"><div class="n" id="mt-exp-today" style="color:#ef4444">0</div><div class="t">🔴 هينتهي اليوم</div></button>
+      <button type="button" class="mgr-tab" data-mt="exp_soon"><div class="n" id="mt-exp-soon" style="color:#f59e0b">0</div><div class="t">🟠 قرب ينتهي</div></button>
+      <button type="button" class="mgr-tab" data-mt="tiba"><div class="n" id="mt-tiba" style="color:#7B4FB0">0</div><div class="t">🚚 وارد طيبة</div></button>
     </div>
     <div id="mgr-sec-grid-wrap" hidden>
       <div class="sec-head"><h2>تقدم الأقسام</h2><span class="sec-meta">اضغط على أي قسم لعرض نواقصه</span></div>
@@ -531,7 +558,9 @@ button,input{font-family:inherit}
       <button type="button" class="fchip" data-f="wk">📉 ضعف بيع</button>
       <button type="button" class="fchip" data-f="ok">✅ محقق</button>
       <button type="button" class="fchip" data-f="noend">⏳ ناقص آخر المدة</button>
-      <button type="button" class="fchip" data-f="tiba">🚚 وارد طيبة</button>
+      <button type="button" class="fchip" data-f="exp_today">🔴 هينتهي اليوم</button>
+    <button type="button" class="fchip" data-f="exp_soon">🟠 قرب ينتهي</button>
+    <button type="button" class="fchip" data-f="tiba">🚚 وارد طيبة</button>
     </div>
 
     <div class="sec-head">
@@ -584,6 +613,16 @@ button,input{font-family:inherit}
       <button type="button" class="qadd" data-qa="20">+20</button>
     </div>
     <input type="number" inputmode="decimal" min="0" step="any" id="bm-inp" class="modal-inp" placeholder="اكتب العدد…">
+    <div id="bm-date-sec" hidden>
+      <div style="font-size:11px;font-weight:700;opacity:.8;margin-top:8px">تاريخ إنتاج الدفعة <span id="bm-life-hint" style="opacity:.7"></span></div>
+      <div class="bm-dates" id="bm-dates">
+        <button type="button" class="bm-dchip act" data-d="0">اليوم</button>
+        <button type="button" class="bm-dchip" data-d="-1">أمس</button>
+        <button type="button" class="bm-dchip" data-d="-2">أول أمس</button>
+        <button type="button" class="bm-dchip" data-d="custom">📅 آخر</button>
+      </div>
+      <input type="date" id="bm-date-inp" class="modal-inp" style="margin-top:4px;font-size:13px" hidden>
+    </div>
     <div class="modal-prev" id="bm-prev">الحالي: <b>0</b></div>
     <div class="modal-acts">
       <button type="button" class="btn btn-p" id="bm-ok">✅ إضافة</button>
@@ -592,6 +631,18 @@ button,input{font-family:inherit}
   </div>
 </div>
 
+
+
+<div class="modal-bg" id="expiry-modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <h3 id="em-title">📅 تفاصيل الصلاحية</h3>
+    <div class="modal-sub" id="em-sub">—</div>
+    <div id="em-list" style="max-height:52vh;overflow-y:auto;margin:10px 0"></div>
+    <div class="modal-acts">
+      <button type="button" class="btn btn-s" id="em-close" style="flex:1">إغلاق</button>
+    </div>
+  </div>
+</div>
 
 <div class="modal-bg" id="pass-modal" hidden>
   <div class="modal-box" role="dialog" aria-modal="true">
@@ -792,6 +843,7 @@ async function pushItem(key){
   const rec = entries[key] || {};
   const ts = Date.now();
   const payload = {o:rec.o??'', r:rec.r??'', t:rec.t??'', e:rec.e??'', ts, name:it?.name||'', sec:it?.sec||''};
+  if(Array.isArray(rec.batches) && rec.batches.length) payload.batches = rec.batches;
   entries[key] = payload;
   dayMeta = {...dayMeta, lastItem:it?.name||'', lastSec:it?.sec||'', lastTs:ts, status:dayMeta.status==='approved'?'approved':(dayMeta.status||'open')};
   saveLocal();
@@ -1169,6 +1221,177 @@ function renderKPIsAndChips(){
   }));
 }
 
+
+/* === EXPIRY / SHELF-LIFE ENGINE (Option 2: Exact Counts + FIFO) === */
+function getShelfLife(it){
+  if(!it) return null;
+  const sec = (it.sec || '').trim();
+  const nm = (it.name || '').trim();
+  if(sec === 'النواشف') return null;
+  if(sec === 'التورت'){
+    if(nm.includes('السبشيال') || nm.includes('سبيشيال')) return 3;
+    return 2; // الكلاسيك & الهاي كلاسيك
+  }
+  if(sec === 'باقي الغربي'){
+    if(nm.includes('سابليه') || nm.includes('كيك بوبس')) return 7;
+    return 3; // كرامبل، رطب شوكليت، رطب وايت
+  }
+  if(sec === 'أطباق الشرقي') return 10;
+  if(sec.startsWith('الشرقي')){
+    if(nm === 'كنافة مانجا') return 2;
+    if(['كنافة كريمة','بسبوسة كريمة','مدلعة','كنافة مهلبية','لينزا','كونو كريمة','رواني'].includes(nm)) return 3;
+    if(nm.includes('كنافة اساور') || nm === 'جلاش اساور نوتيلا' || nm === 'جلاش اساور كيندر' || nm === 'كونو نوتيلا') return 7;
+    return 15;
+  }
+  // الجاتوه الكلاسيك، القطع السبشيال، القطع الإيطالي، السواريه، الملفيه، الاكلير، التشيز كيك،
+  // الألبان، القشطوطة بالرز، الكبسة، الكبات السبشيال، البيكري، الساليزونات، العصائر، سويسرول
+  return 3;
+}
+function addDaysISO(iso, days){
+  const [y,m,d] = iso.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m-1, d + days));
+  return dt.toISOString().slice(0,10);
+}
+function diffDaysISO(fromIso, toIso){
+  const [y1,m1,d1] = fromIso.split('-').map(Number);
+  const [y2,m2,d2] = toIso.split('-').map(Number);
+  return Math.round((Date.UTC(y2,m2-1,d2) - Date.UTC(y1,m1-1,d1)) / 86400000);
+}
+function normalizeBatches(raw){
+  if(!Array.isArray(raw)) return [];
+  const map = {};
+  raw.forEach(b => {
+    if(!b || !b.d) return;
+    const q = parseFloat(b.q) || 0;
+    if(q <= 0) return;
+    map[b.d] = (map[b.d] || 0) + q;
+  });
+  return Object.keys(map).sort().map(d => ({d, q: Math.round(map[d]*100)/100}));
+}
+function computeExpiryInfo(it, rec, refDate){
+  const life = getShelfLife(it);
+  if(life === null) return {life:null, hasBatches:false, todayQty:0, soonQty:0, okQty:0, totalQty:0, batches:[]};
+  const r = rec || {};
+  const todayIso = refDate || curDate;
+  let batches = normalizeBatches(r.batches);
+  if(!batches.length) return {life, hasBatches:false, todayQty:0, soonQty:0, okQty:0, totalQty:0, batches:[]};
+  const o = parseNum(r.o)||0, rr = parseNum(r.r)||0, t = parseNum(r.t)||0;
+  const e = parseNum(r.e);
+  const avail = o + rr + t;
+  const sold = (e !== null && avail >= e) ? (avail - e) : 0;
+  // Auto FIFO deduction: subtract sold from oldest batches first
+  let remSold = sold;
+  const rem = [];
+  for(const b of batches){
+    if(remSold <= 0){ rem.push({d:b.d, q:b.q}); continue; }
+    if(b.q <= remSold){ remSold -= b.q; continue; }
+    rem.push({d:b.d, q: Math.round((b.q - remSold)*100)/100});
+    remSold = 0;
+  }
+  let todayQty=0, soonQty=0, okQty=0;
+  const enriched = rem.map(b => {
+    const expDate = addDaysISO(b.d, Math.max(0, life - 1));
+    const daysLeft = diffDaysISO(todayIso, expDate);
+    let cls = 'ok', lbl = 'إنتاج اليوم';
+    if(daysLeft <= 0){ cls='today'; lbl='هينتهي اليوم'; todayQty += b.q; }
+    else if(b.d === todayIso){ cls='ok'; lbl='إنتاج اليوم'; okQty += b.q; }
+    else if(daysLeft === 1){ cls='soon'; lbl='قرب ينتهي'; soonQty += b.q; }
+    else { okQty += b.q; }
+    return {d:b.d, q:b.q, expDate, daysLeft, cls, lbl};
+  });
+  const totalQty = Math.round((todayQty + soonQty + okQty)*100)/100;
+  return {
+    life,
+    hasBatches: enriched.length > 0 && totalQty > 0,
+    todayQty: Math.round(todayQty*100)/100,
+    soonQty: Math.round(soonQty*100)/100,
+    okQty: Math.round(okQty*100)/100,
+    totalQty,
+    batches: enriched
+  };
+}
+function expBarHtml(it, rec){
+  const info = computeExpiryInfo(it, rec, curDate);
+  if(!info.hasBatches) return '';
+  const tot = info.totalQty || 1;
+  const wT = info.todayQty ? Math.max(4, (info.todayQty/tot)*100) : 0;
+  const wS = info.soonQty ? Math.max(4, (info.soonQty/tot)*100) : 0;
+  const wO = info.okQty ? Math.max(4, (info.okQty/tot)*100) : 0;
+  const segs = (wT?`<i class="exp-seg today" style="width:${wT}%"></i>`:'')
+             + (wS?`<i class="exp-seg soon" style="width:${wS}%"></i>`:'')
+             + (wO?`<i class="exp-seg ok" style="width:${wO}%"></i>`:'');
+  const nums = (info.todayQty?`<span class="exp-num today"><i></i>${fmt(info.todayQty)} هينتهي اليوم</span>`:'')
+             + (info.soonQty?`<span class="exp-num soon"><i></i>${fmt(info.soonQty)} قرب ينتهي</span>`:'')
+             + (info.okQty?`<span class="exp-num ok"><i></i>${fmt(info.okQty)} إنتاج اليوم</span>`:'');
+  return `<div class="exp-wrap" data-exp-key="${escAttr(it.key)}" title="اضغط لعرض تفاصيل الدفعات">
+    <div class="exp-bar">${segs}</div>
+    <div class="exp-nums">${nums}<span class="exp-life-tag">صلاحية ${info.life}ي</span></div>
+  </div>`;
+}
+function openExpiryModal(key){
+  const it = FLAT_ITEMS.find(x => x.key === key);
+  if(!it) return;
+  const info = computeExpiryInfo(it, entries[key], curDate);
+  $('#em-title').textContent = `📅 صلاحية: ${it.name}`;
+  $('#em-sub').textContent = `${it.sec} · مدة الصلاحية: ${info.life} يوم`;
+  if(!info.batches.length){
+    $('#em-list').innerHTML = `<div style="text-align:center;opacity:.7;padding:18px 0">مفيش دفعات متبقية حالياً</div>`;
+  } else {
+    $('#em-list').innerHTML = info.batches.map(b => `
+      <div class="exp-row ${b.cls}">
+        <div>
+          <div style="font-weight:800">${fmt(b.q)} قطعة — ${b.lbl}</div>
+          <div style="font-size:10.5px;opacity:.78">إنتاج: ${b.d} · ينتهي: ${b.expDate}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:11px;font-weight:800">${b.cls==='today'?'🔴':(b.cls==='soon'?'🟠':'🟢')}</span>
+          <button type="button" data-del-exp-k="${escAttr(key)}" data-del-exp-d="${escAttr(b.d)}" title="حذف الدفعة" style="border:0;background:rgba(239,68,68,.18);color:#ef4444;border-radius:7px;padding:4px 7px;font-size:11px;cursor:pointer">🗑️</button>
+        </div>
+      </div>`).join('');
+  }
+  $('#expiry-modal').hidden = false;
+}
+document.addEventListener('click', e => {
+  const w = e.target.closest('.exp-wrap');
+  if(w && w.dataset.expKey) openExpiryModal(w.dataset.expKey);
+  
+  const delBtn = e.target.closest('[data-del-exp-k]');
+  if(delBtn){
+    const dk = delBtn.dataset.delExpK;
+    const dd = delBtn.dataset.delExpD;
+    if(entries[dk] && Array.isArray(entries[dk].batches)){
+      const _delBatch = entries[dk].batches.find(b => b.d === dd);
+      const _delQ = _delBatch ? (parseFloat(_delBatch.q) || 0) : 0;
+      entries[dk].batches = entries[dk].batches.filter(b => b.d !== dd);
+      if(_delQ > 0){
+        let _remDel = _delQ;
+        for(const _f of ['r','t','o']){
+          if(_remDel <= 0) break;
+          const _cv = parseNum(entries[dk][_f]) || 0;
+          if(_cv <= 0) continue;
+          const _take = Math.min(_cv, _remDel);
+          const _nv = Math.round((_cv - _take)*100)/100;
+          entries[dk][_f] = _nv > 0 ? String(_nv) : '';
+          _remDel = Math.round((_remDel - _take)*100)/100;
+          const _inpEl = document.querySelector(`.card[data-key="${cssEsc(dk)}"] input[data-f="${_f}"]`);
+          if(_inpEl) _inpEl.value = entries[dk][_f];
+        }
+      }
+      entries[dk].ts = Date.now();
+      saveLocal();
+      updateSingleCard(dk);
+      const _esd = document.querySelector(`.exp-slot[data-exp-slot="${cssEsc(dk)}"]`);
+      if(_esd){ const _dIt = FLAT_ITEMS.find(x => x.key === dk); _esd.innerHTML = _dIt ? expBarHtml(_dIt, entries[dk]) : ''; }
+      renderKPIsAndChips();
+      pushItem(dk);
+      openExpiryModal(dk);
+      showToast('تم حذف الدفعة');
+    }
+    return;
+  }
+  if(e.target.id === 'em-close' || e.target.id === 'expiry-modal') $('#expiry-modal').hidden = true;
+});
+
 function tgtBadgeHtml(c){
   if(!c.filled) return '';
   if(c.avail <= 0) return '<span class="tbadge zero">⛔ غير متاح</span>';
@@ -1183,6 +1406,16 @@ function renderMgrView(){
   $('#mt-unavail').textContent = st.unavail;
   $('#mt-sup').textContent = st.sup;
   $('#mt-wk').textContent = st.wk;
+  let _mExpT = 0, _mExpS = 0, _mTiba = 0;
+  FLAT_ITEMS.forEach(it => {
+    const _ei = computeExpiryInfo(it, entries[it.key], curDate);
+    if(_ei.todayQty > 0) _mExpT++;
+    if(_ei.soonQty > 0) _mExpS++;
+    if((parseNum(entries[it.key]?.t) || 0) > 0) _mTiba++;
+  });
+  if($('#mt-exp-today')) $('#mt-exp-today').textContent = _mExpT;
+  if($('#mt-exp-soon')) $('#mt-exp-soon').textContent = _mExpS;
+  if($('#mt-tiba')) $('#mt-tiba').textContent = _mTiba;
   $('#mt-missing').textContent = st.missing;
   $$('#mgr-tabs .mgr-tab').forEach(b => b.classList.toggle('act', b.dataset.mt === curMgrTab));
 
@@ -1207,6 +1440,9 @@ function renderMgrView(){
 
   const list = FLAT_ITEMS.filter(it => {
     const c = calcItem(it, entries[it.key]);
+    if(curMgrTab === 'exp_today') return computeExpiryInfo(it, entries[it.key], curDate).todayQty > 0;
+    if(curMgrTab === 'exp_soon') return computeExpiryInfo(it, entries[it.key], curDate).soonQty > 0;
+    if(curMgrTab === 'tiba') return (parseNum(entries[it.key]?.t) || 0) > 0;
     if(curMgrTab === 'missing') return !c.filled && (!curMgrSec || it.sec === curMgrSec);
     return c.filled && c.diag.code === curMgrTab;
   });
@@ -1255,6 +1491,8 @@ function renderMgrView(){
           : '⏳ في انتظار رد القائم بالجرد'}</span>
         <button type="button" class="req-done-btn" data-req-done="${escAttr(it.key)}">✔️ إنهاء</button>
       </div>` : ''}
+    
+      <div class="exp-slot" data-exp-slot="${escAttr(it.key)}">${expBarHtml(it, entries[it.key])}</div>
     </article>`;
   }).join('');
   $$('#mgr-cards .req-btn').forEach(b => b.addEventListener('click', () => toggleRequest(b.dataset.reqk)));
@@ -1351,7 +1589,7 @@ function renderCards(){
       </div>
       <div class="inputs">
         <div class="fld">
-          <label>أول اليوم</label>
+          <label>أول اليوم <button type="button" class="add-btn" data-add="${escAttr(it.key)}" data-af="o" title="إضافة دفعة بتاريخ لأول اليوم">+ دفعة</button></label>
           <input type="number" inputmode="decimal" min="0" step="any" data-k="${escAttr(it.key)}" data-f="o" value="${rec.o??''}" placeholder="—">
         </div>
         <div class="fld">
@@ -1374,6 +1612,7 @@ function renderCards(){
         <span>النسبة: <b class="c-pct">${c.filled && c.avail>0 && c.sold!==null ? c.pct+'%' : '—'}</b></span>
       </div>
       <div class="bar${barCls}"><i class="c-bar" style="width:${Math.min(100,c.pct)}%"></i></div>
+          <div class="exp-slot" data-exp-slot="${escAttr(it.key)}">${expBarHtml(it, rec)}</div>
     </article>`;
   }).join('');
 
@@ -1461,6 +1700,8 @@ function updateSingleCard(key){
   const bar = card.querySelector('.bar');
   bar.className = 'bar' + (c.pct >= 80 ? '' : (c.pct >= 50 ? ' low' : ' bad'));
   card.querySelector('.c-bar').style.width = Math.min(100, c.pct) + '%';
+  const _expSlot = card.querySelector('.exp-slot');
+  if(_expSlot) _expSlot.innerHTML = expBarHtml(it, entries[key]);
   card.querySelector('.badge-slot').innerHTML = c.diag.label ? `<span class="badge ${c.diag.cls}">${c.diag.label}</span>` : '';
   card.querySelector('.warn-slot').innerHTML = c.invalid ? `<div class="warn-line">⚠️ جرد آخر اليوم أكبر من المتاح — راجع الرقم!</div>` : '';
 }
@@ -1542,6 +1783,13 @@ async function pullFromYesterday(){
     if(!entries[k]) entries[k] = {o:'', r:'', e:'', ts:Date.now()};
     if(entries[k].o === '' || entries[k].o === null || entries[k].o === undefined){
       entries[k].o = String(endV);
+      const _pIt = FLAT_ITEMS.find(x => x.key === k);
+      if(_pIt && getShelfLife(_pIt) !== null && Array.isArray(rec?.batches) && rec.batches.length){
+        const _yInfo = computeExpiryInfo(_pIt, rec, yIso);
+        if(_yInfo.batches.length){
+          entries[k].batches = normalizeBatches(_yInfo.batches.map(b => ({d:b.d, q:b.q})));
+        }
+      }
       entries[k].ts = Date.now();
       count++;
       pushItem(k);
@@ -1562,8 +1810,19 @@ function _updateBatchPreview(){
 function openBatchModal(key, field){
   const it = FLAT_ITEMS.find(x => x.key === key);
   if(!it) return;
-  _bmState = {key, field};
-  const fLabel = field === 't' ? 'وصل من طيبة' : 'وصل المصنع';
+  _bmState = {key, field, prodDate: curDate};
+  const _life = getShelfLife(it);
+  const _dSec = $('#bm-date-sec');
+  if(_dSec){
+    _dSec.hidden = (_life === null);
+    if(_life !== null){
+      $('#bm-life-hint').textContent = `(الصلاحية: ${_life} يوم)`;
+      $$('#bm-dates .bm-dchip').forEach(b => b.classList.toggle('act', b.dataset.d === '0'));
+      const _di = $('#bm-date-inp');
+      if(_di){ _di.hidden = true; _di.value = curDate; }
+    }
+  }
+  const fLabel = field === 't' ? 'وصل من طيبة' : (field === 'o' ? 'أول اليوم' : 'وصل المصنع');
   $('#bm-title').textContent = `إضافة دفعة — ${fLabel}`;
   $('#bm-sub').textContent = `${it.name} (${it.sec})`;
   $('#bm-inp').value = '';
@@ -1585,6 +1844,11 @@ function applyBatchAdd(){
   const curV = parseNum(entries[key][field]) || 0;
   const nextV = curV + addNum;
   entries[key][field] = String(nextV);
+  const _bLife = getShelfLife(FLAT_ITEMS.find(x => x.key === key));
+  if(_bLife !== null){
+    const _pd = (_bmState && _bmState.prodDate) ? _bmState.prodDate : curDate;
+    entries[key].batches = normalizeBatches([...(entries[key].batches||[]), {d: _pd, q: addNum}]);
+  }
   const _it = FLAT_ITEMS.find(x => x.key === key);
   entries[key].ts = Date.now();
   dayMeta = {...dayMeta, lastItem:_it?.name||'', lastSec:_it?.sec||'', lastTs:entries[key].ts};
@@ -1592,10 +1856,12 @@ function applyBatchAdd(){
   if(inp) inp.value = entries[key][field];
   saveLocal();
   updateSingleCard(key);
+  const _es = document.querySelector(`.exp-slot[data-exp-slot="${cssEsc(key)}"]`);
+  if(_es){ const _eIt = FLAT_ITEMS.find(x => x.key === key); _es.innerHTML = _eIt ? expBarHtml(_eIt, entries[key]) : ''; }
   renderPulse();
   renderKPIsAndChips();
   pushItem(key);
-  const fLabel = field === 't' ? 'وصل من طيبة' : 'وصل المصنع';
+  const fLabel = field === 't' ? 'وصل من طيبة' : (field === 'o' ? 'أول اليوم' : 'وصل المصنع');
   closeBatchModal();
   showToast(`+${fmt(addNum)} على ${fLabel} — الإجمالي الآن ${fmt(nextV)}`);
 }
@@ -1603,6 +1869,53 @@ $('#bm-inp').addEventListener('input', _updateBatchPreview);
 $('#bm-inp').addEventListener('keydown', e => { if(e.key==='Enter'){ e.preventDefault(); applyBatchAdd(); } if(e.key==='Escape') closeBatchModal(); });
 $('#bm-ok').addEventListener('click', applyBatchAdd);
 $('#bm-cancel').addEventListener('click', closeBatchModal);
+
+// Delegated listeners for batch date chips & custom date input (100% reliable)
+document.addEventListener('click', e => {
+  const btn = e.target.closest('#bm-dates .bm-dchip');
+  if(!btn) return;
+  if(!_bmState) return;
+  $$('#bm-dates .bm-dchip').forEach(b => b.classList.toggle('act', b === btn));
+  const v = btn.dataset.d;
+  const _di = $('#bm-date-inp');
+  if(v === 'custom'){
+    if(_di){ _di.hidden = false; _bmState.prodDate = _di.value || curDate; _di.focus(); }
+  } else {
+    if(_di) _di.hidden = true;
+    _bmState.prodDate = addDaysISO(curDate, parseInt(v, 10) || 0);
+  }
+  const _lh = $('#bm-life-hint');
+  const _it = FLAT_ITEMS.find(x => x.key === _bmState.key);
+  const _lf = _it ? getShelfLife(_it) : null;
+  if(_lh && _lf !== null){
+    const _exp = addDaysISO(_bmState.prodDate, Math.max(0, _lf - 1));
+    _lh.textContent = `(الصلاحية: ${_lf} يوم · ينتهي ${_exp})`;
+  }
+});
+
+// Tap directly on o / r / t input boxes -> open batch modal directly (keep + دفعة button too!)
+document.addEventListener('click', e => {
+  const inp = e.target.closest('.card input[data-f="o"], .card input[data-f="r"], .card input[data-f="t"]');
+  if(!inp) return;
+  const k = inp.dataset.k, f = inp.dataset.f;
+  const it = FLAT_ITEMS.find(x => x.key === k);
+  if(!it || getShelfLife(it) === null) return;
+  inp.blur();
+  openBatchModal(k, f);
+});
+
+document.addEventListener('change', e => {
+  if(e.target && e.target.id === 'bm-date-inp' && _bmState && e.target.value){
+    _bmState.prodDate = e.target.value;
+    const _lh = $('#bm-life-hint');
+    const _it = FLAT_ITEMS.find(x => x.key === _bmState.key);
+    const _lf = _it ? getShelfLife(_it) : null;
+    if(_lh && _lf !== null){
+      _lh.textContent = `(الصلاحية: ${_lf} يوم · ينتهي ${addDaysISO(_bmState.prodDate, Math.max(0, _lf - 1))})`;
+    }
+  }
+});
+
 $('#batch-modal').addEventListener('click', e => { if(e.target.id==='batch-modal') closeBatchModal(); });
 $$('.qadd').forEach(b => b.addEventListener('click', () => {
   const cur = parseNum($('#bm-inp').value) || 0;
