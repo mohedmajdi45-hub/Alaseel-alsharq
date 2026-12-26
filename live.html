@@ -445,6 +445,10 @@ button,input{font-family:inherit}
 .exp-row.soon{border-color:rgba(245,158,11,.55);background:rgba(245,158,11,.1)}
 .exp-row.ok{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.08)}
 
+
+.fifo-warn{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 8px;border-radius:999px;background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.5);color:#f59e0b;font-size:10px;font-weight:800}
+.em-inp{width:58px;padding:5px 6px;border-radius:8px;border:1.2px solid #D8CBEF;background:#fff;color:#2D1B4E;font-family:inherit;font-size:14px;font-weight:800;text-align:center}
+
 </style>
 </head>
 <body>
@@ -638,8 +642,11 @@ button,input{font-family:inherit}
     <h3 id="em-title">📅 تفاصيل الصلاحية</h3>
     <div class="modal-sub" id="em-sub">—</div>
     <div id="em-list" style="max-height:52vh;overflow-y:auto;margin:10px 0"></div>
-    <div class="modal-acts">
-      <button type="button" class="btn btn-s" id="em-close" style="flex:1">إغلاق</button>
+    <div id="em-fifo-warn" class="fifo-warn" style="display:none;width:100%;justify-content:center;padding:6px 10px;margin:4px 0 8px;font-size:11.5px">⚠️ تنبيه: تبقى من القديم رغم بيع الجديد</div>
+    <div class="modal-acts" style="gap:8px">
+      <button type="button" class="btn btn-p" id="em-save" style="flex:1">حفظ التوزيع</button>
+      <button type="button" class="btn btn-s" id="em-auto" style="flex:1">تلقائي (FIFO)</button>
+      <button type="button" class="btn btn-s" id="em-close" style="flex:none;padding:0 12px">إغلاق</button>
     </div>
   </div>
 </div>
@@ -844,6 +851,7 @@ async function pushItem(key){
   const ts = Date.now();
   const payload = {o:rec.o??'', r:rec.r??'', t:rec.t??'', e:rec.e??'', ts, name:it?.name||'', sec:it?.sec||''};
   if(Array.isArray(rec.batches) && rec.batches.length) payload.batches = rec.batches;
+  if(Array.isArray(rec.endBatches) && rec.endBatches.length) payload.endBatches = rec.endBatches;
   entries[key] = payload;
   dayMeta = {...dayMeta, lastItem:it?.name||'', lastSec:it?.sec||'', lastTs:ts, status:dayMeta.status==='approved'?'approved':(dayMeta.status||'open')};
   saveLocal();
@@ -1279,14 +1287,38 @@ function computeExpiryInfo(it, rec, refDate){
   const e = parseNum(r.e);
   const avail = o + rr + t;
   const sold = (e !== null && avail >= e) ? (avail - e) : 0;
-  // Auto FIFO deduction: subtract sold from oldest batches first
-  let remSold = sold;
-  const rem = [];
-  for(const b of batches){
-    if(remSold <= 0){ rem.push({d:b.d, q:b.q}); continue; }
-    if(b.q <= remSold){ remSold -= b.q; continue; }
-    rem.push({d:b.d, q: Math.round((b.q - remSold)*100)/100});
-    remSold = 0;
+  // Manual end-of-day override (if user edited remaining per batch) OR auto FIFO
+  let rem = [];
+  let fifoWarn = false;
+  const hasManual = Array.isArray(r.endBatches) && r.endBatches.length > 0;
+  if(hasManual){
+    const manMap = {};
+    r.endBatches.forEach(mb => { if(mb && mb.d) manMap[mb.d] = Math.max(0, parseFloat(mb.q)||0); });
+    let sawOlderRem = false;
+    batches.forEach(b => {
+      const rq = (b.d in manMap) ? manMap[b.d] : 0;
+      if(rq > 0) sawOlderRem = true;
+      if(sawOlderRem && rq < b.q && b.d !== batches[0].d) fifoWarn = true;
+      if(rq > 0) rem.push({d:b.d, q: Math.round(rq*100)/100});
+    });
+    // Also warn if oldest batch still has remaining while ANY newer batch decreased
+    if(batches.length >= 2){
+      const oldestRem = (batches[0].d in manMap) ? manMap[batches[0].d] : 0;
+      if(oldestRem > 0){
+        for(let i = 1; i < batches.length; i++){
+          const nr = (batches[i].d in manMap) ? manMap[batches[i].d] : 0;
+          if(nr < batches[i].q){ fifoWarn = true; break; }
+        }
+      }
+    }
+  } else {
+    let remSold = sold;
+    for(const b of batches){
+      if(remSold <= 0){ rem.push({d:b.d, q:b.q}); continue; }
+      if(b.q <= remSold){ remSold -= b.q; continue; }
+      rem.push({d:b.d, q: Math.round((b.q - remSold)*100)/100});
+      remSold = 0;
+    }
   }
   let todayQty=0, soonQty=0, okQty=0;
   const enriched = rem.map(b => {
@@ -1307,6 +1339,7 @@ function computeExpiryInfo(it, rec, refDate){
     soonQty: Math.round(soonQty*100)/100,
     okQty: Math.round(okQty*100)/100,
     totalQty,
+    fifoWarn,
     batches: enriched
   };
 }
@@ -1325,10 +1358,50 @@ function expBarHtml(it, rec){
              + (info.okQty?`<span class="exp-num ok"><i></i>${fmt(info.okQty)} إنتاج اليوم</span>`:'');
   return `<div class="exp-wrap" data-exp-key="${escAttr(it.key)}" title="اضغط لعرض تفاصيل الدفعات">
     <div class="exp-bar">${segs}</div>
-    <div class="exp-nums">${nums}<span class="exp-life-tag">صلاحية ${info.life}ي</span></div>
+    <div class="exp-nums">${nums}<span class="exp-life-tag">صلاحية ${info.life}ي</span></div>${info.fifoWarn?'<div class="fifo-warn">⚠️ تبقى من القديم رغم بيع الجديد</div>':''}
   </div>`;
 }
+
+let _emCurKey = null;
+document.addEventListener('click', e => {
+  if(e.target && e.target.id === 'em-save' && _emCurKey){
+    const inputs = [...document.querySelectorAll('#em-list .em-inp')];
+    const eb = [];
+    let sum = 0;
+    inputs.forEach(inp => {
+      const q = Math.max(0, parseFloat(inp.value) || 0);
+      sum += q;
+      eb.push({d: inp.dataset.d, q});
+    });
+    if(!entries[_emCurKey]) entries[_emCurKey] = {o:'', r:'', t:'', e:'', ts:Date.now()};
+    entries[_emCurKey].endBatches = eb;
+    entries[_emCurKey].e = String(Math.round(sum*100)/100);
+    entries[_emCurKey].ts = Date.now();
+    const eInp = document.querySelector(`.card[data-key="${cssEsc(_emCurKey)}"] input[data-f="e"]`);
+    if(eInp) eInp.value = entries[_emCurKey].e;
+    saveLocal();
+    updateSingleCard(_emCurKey);
+    renderKPIsAndChips();
+    pushItem(_emCurKey);
+    $('#expiry-modal').hidden = true;
+    showToast('تم حفظ توزيع المتبقي الفعلي');
+  }
+  if(e.target && e.target.id === 'em-auto' && _emCurKey){
+    if(entries[_emCurKey]){
+      delete entries[_emCurKey].endBatches;
+      entries[_emCurKey].ts = Date.now();
+      saveLocal();
+      updateSingleCard(_emCurKey);
+      renderKPIsAndChips();
+      pushItem(_emCurKey);
+    }
+    $('#expiry-modal').hidden = true;
+    showToast('تم الرجوع للخصم التلقائي (FIFO)');
+  }
+});
+
 function openExpiryModal(key){
+  _emCurKey = key;
   const it = FLAT_ITEMS.find(x => x.key === key);
   if(!it) return;
   const info = computeExpiryInfo(it, entries[key], curDate);
@@ -1340,7 +1413,7 @@ function openExpiryModal(key){
     $('#em-list').innerHTML = info.batches.map(b => `
       <div class="exp-row ${b.cls}">
         <div>
-          <div style="font-weight:800">${fmt(b.q)} قطعة — ${b.lbl}</div>
+          <div style="font-weight:800;display:flex;align-items:center;gap:6px"><input type="number" inputmode="decimal" min="0" step="any" class="em-inp" data-d="${escAttr(b.d)}" value="${b.q}"> <span>${b.lbl}</span></div>
           <div style="font-size:10.5px;opacity:.78">إنتاج: ${b.d} · ينتهي: ${b.expDate}</div>
         </div>
         <div style="display:flex;align-items:center;gap:8px">
@@ -1349,6 +1422,7 @@ function openExpiryModal(key){
         </div>
       </div>`).join('');
   }
+  if($('#em-fifo-warn')) $('#em-fifo-warn').style.display = info.fifoWarn ? 'flex' : 'none';
   $('#expiry-modal').hidden = false;
 }
 document.addEventListener('click', e => {
@@ -1838,14 +1912,14 @@ function applyBatchAdd(){
   if(_bmState && _bmState.key) pushUndo(_bmState.key);
   if(!_bmState) return;
   const addNum = parseNum($('#bm-inp').value);
-  if(!addNum || addNum <= 0){ showToast('اكتب رقم أكبر من 0'); return; }
+  if(addNum === null || isNaN(addNum) || addNum < 0){ showToast('اكتب رقم 0 أو أكبر'); return; }
   const {key, field} = _bmState;
   if(!entries[key]) entries[key] = {o:'', r:'', t:'', e:'', ts:Date.now()};
   const curV = parseNum(entries[key][field]) || 0;
   const nextV = curV + addNum;
   entries[key][field] = String(nextV);
   const _bLife = getShelfLife(FLAT_ITEMS.find(x => x.key === key));
-  if(_bLife !== null){
+  if(_bLife !== null && addNum > 0){
     const _pd = (_bmState && _bmState.prodDate) ? _bmState.prodDate : curDate;
     entries[key].batches = normalizeBatches([...(entries[key].batches||[]), {d: _pd, q: addNum}]);
   }
@@ -1863,7 +1937,7 @@ function applyBatchAdd(){
   pushItem(key);
   const fLabel = field === 't' ? 'وصل من طيبة' : (field === 'o' ? 'أول اليوم' : 'وصل المصنع');
   closeBatchModal();
-  showToast(`+${fmt(addNum)} على ${fLabel} — الإجمالي الآن ${fmt(nextV)}`);
+  showToast(addNum === 0 ? `تم تسجيل 0 في ${fLabel}` : `+${fmt(addNum)} على ${fLabel} — الإجمالي الآن ${fmt(nextV)}`);
 }
 $('#bm-inp').addEventListener('input', _updateBatchPreview);
 $('#bm-inp').addEventListener('keydown', e => { if(e.key==='Enter'){ e.preventDefault(); applyBatchAdd(); } if(e.key==='Escape') closeBatchModal(); });
