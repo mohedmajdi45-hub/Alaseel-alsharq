@@ -3366,7 +3366,6 @@ function exportOrdPDF(){
       </div>
     </div>
     <div class="pr-kpis" style="grid-template-columns:repeat(6,1fr)">
-      <div class="pr-k"><small>إجمالي المتوفر</small><b>${f(d[3])}</b></div>
       <div class="pr-k"><small>إجمالي الكمية المقترحة</small><b>${f(totQty)}</b></div>
       <div class="pr-k"><small>إجمالي المستهدف</small><b>${f(totTg)}</b></div>
       <div class="pr-k"><small>أصناف تم رفعها</small><b>${boostCnt} صنف</b></div>
@@ -4587,7 +4586,7 @@ function exportDayPDF(){
       <div class="pr-k"><small>الوصل من طيبة</small><b>${f(tayDay)}</b></div>
       <div class="pr-k"><small>أصناف خلصت</small><b>${soItems.length} صنف</b></div>
     </div>
-    ${dayNoteTxt?`<div class="pr-box" style="margin:10px 0 12px;background:#FAF7FE;border-inline-start:4px solid #7B4FB0"><h4>📝 ملاحظات اليوم</h4><div style="white-space:pre-wrap">${dayNoteTxt.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</div></div>` + (window._lastDayExpiryHtml || ''):''}
+    ${dayNoteTxt?`<div class="pr-box" style="margin:10px 0 12px;background:#FAF7FE;border-inline-start:4px solid #7B4FB0"><h4>📝 ملاحظات اليوم</h4><div style="white-space:pre-wrap">${dayNoteTxt.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</div></div>`:''}${window._lastDayExpiryHtml || ''}
     <h3 class="pr-sec-t">ملخص المبيعات حسب القسم</h3>
     <table class="pr-tbl">
       <thead><tr><th>القسم</th><th>عدد الأصناف النشطة</th><th>المتوفر (المتاح)</th><th>إجمالي المباع</th><th>أصناف خلصت</th></tr></thead>
